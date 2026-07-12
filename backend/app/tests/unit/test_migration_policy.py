@@ -621,3 +621,224 @@ def upgrade() -> None:
     op.execute("SELECT 1")
 """
     assert check_source(source, "m.py") == []
+
+
+# ---------------------------------------------------------------------------
+# Rev4 Finding 4: alter_column / Column type enforcement
+# Positive money/temporal allowlists, recursive canonical type validation,
+# effective-name, *args/**kwargs + unknown-keyword rejection, safe-literal
+# server_default, postgresql_using rejection. Every case is permanent.
+# ---------------------------------------------------------------------------
+
+_F4_HEAD = (
+    "import sqlalchemy as sa\nfrom sqlalchemy.dialects import postgresql\nfrom alembic import op\n"
+)
+
+
+def _f4(stmt: str, extra: str = "") -> set[str]:
+    src = _F4_HEAD + extra + "\n\ndef upgrade() -> None:\n    " + stmt + "\n"
+    return {v.rule for v in check_source(src, "m.py")}
+
+
+def _f4_batch(inner: str) -> set[str]:
+    src = (
+        _F4_HEAD
+        + "\n\ndef upgrade() -> None:\n"
+        + '    with op.batch_alter_table("trades") as batch_op:\n        '
+        + inner
+        + "\n"
+    )
+    return {v.rule for v in check_source(src, "m.py")}
+
+
+F4_REJECTIONS = [
+    # (statement, extra_import, expected_rule)
+    # numeric precision/scale (monetary column "price")
+    ('op.alter_column("trades", "price", type_=sa.Numeric())', "", "MONEY_TYPE"),
+    ('op.alter_column("trades", "price", type_=sa.Numeric(18))', "", "MONEY_TYPE"),
+    ('op.alter_column("trades", "price", type_=sa.Numeric(0, 0))', "", "MONEY_TYPE"),
+    ('op.alter_column("trades", "price", type_=sa.Numeric(18, 20))', "", "MONEY_TYPE"),
+    ('op.alter_column("trades", "price", type_=sa.Numeric(-1, 2))', "", "MONEY_TYPE"),
+    ('op.alter_column("trades", "price", type_=sa.Numeric(18, -2))', "", "MONEY_TYPE"),
+    ('op.alter_column("trades", "price", type_=sa.Numeric("18", 8))', "", "MONEY_TYPE"),
+    ('op.alter_column("trades", "price", type_=sa.Numeric(18.5, 8))', "", "MONEY_TYPE"),
+    (
+        'op.alter_column("trades", "price", type_=sa.Numeric(18, 8, asdecimal=False))',
+        "",
+        "MONEY_TYPE",
+    ),
+    ('op.alter_column("trades", "price", type_=sa.Numeric(pp, 8))', "", "UNRESOLVED_TYPE"),
+    # money type (positive allowlist)
+    ('op.alter_column("trades", "price", type_=sa.Float())', "", "MONEY_FLOAT"),
+    ('op.alter_column("trades", "price", type_=sa.REAL())', "", "MONEY_FLOAT"),
+    ('op.alter_column("trades", "price", type_=sa.Text())', "", "MONEY_TYPE"),
+    ('op.alter_column("trades", "price", type_=sa.Boolean())', "", "MONEY_TYPE"),
+    ('op.alter_column("trades", "price", type_=postgresql.JSONB())', "", "MONEY_TYPE"),
+    ('op.alter_column("trades", "price", type_=sa.Integer())', "", "MONEY_TYPE"),
+    ('op.alter_column("trades", "price", type_=sa.DateTime(timezone=True))', "", "MONEY_TYPE"),
+    (
+        'op.alter_column("trades", "price", type_=F())',
+        "from sqlalchemy import Float as F\n",
+        "MONEY_FLOAT",
+    ),
+    (
+        'op.alter_column("trades", "amount", type_=MoneyType())',
+        "MoneyType = sa.Float\n",
+        "MONEY_FLOAT",
+    ),
+    # temporal positive allowlist (column "created_at")
+    ('op.alter_column("trades", "created_at", type_=sa.DateTime())', "", "NAIVE_TIMESTAMP"),
+    (
+        'op.alter_column("trades", "created_at", type_=sa.DateTime(timezone=False))',
+        "",
+        "NAIVE_TIMESTAMP",
+    ),
+    ('op.alter_column("trades", "created_at", type_=sa.DateTime)', "", "NAIVE_TIMESTAMP"),
+    ('op.alter_column("trades", "created_at", type_=sa.Text())', "", "TEMPORAL_TYPE"),
+    ('op.alter_column("trades", "created_at", type_=sa.Date())', "", "TEMPORAL_TYPE"),
+    ('op.alter_column("trades", "created_at", type_=sa.Float())', "", "TEMPORAL_TYPE"),
+    ('op.alter_column("trades", "created_at", type_=WeirdType())', "", "UNRESOLVED_TYPE"),
+    # recursive type validation
+    (
+        'op.alter_column("trades", "price", type_=postgresql.ARRAY(WeirdType()))',
+        "",
+        "UNRESOLVED_TYPE",
+    ),
+    ('op.alter_column("trades", "ratio", type_=WeirdType())', "", "UNRESOLVED_TYPE"),
+    ('op.alter_column("trades", "ratio", type_=build_type())', "", "UNRESOLVED_TYPE"),
+    ('op.alter_column("trades", "price", type_=MyType())', "", "UNRESOLVED_TYPE"),
+    # effective final name (new_column_name)
+    (
+        'op.alter_column("t", "ratio", new_column_name="price", type_=sa.Float())',
+        "",
+        "MONEY_FLOAT",
+    ),
+    (
+        'op.alter_column("t", "ratio", new_column_name="created_at", type_=sa.Text())',
+        "",
+        "TEMPORAL_TYPE",
+    ),
+    ('op.alter_column("t", "ratio", new_column_name="price")', "", "ALTER_AMBIGUOUS"),
+    ('op.alter_column("t", "ratio", new_column_name="created_at")', "", "ALTER_AMBIGUOUS"),
+    (
+        'op.alter_column("t", "x", new_column_name=nv, type_=sa.Numeric(18, 8))',
+        "",
+        "ALTER_AMBIGUOUS",
+    ),
+    ('op.alter_column("t", colv, type_=sa.Float())', "", "ALTER_AMBIGUOUS"),
+    # arg expansion + unknown keywords
+    ("op.alter_column(*args)", "", "ALTER_AMBIGUOUS"),
+    ('op.alter_column("t", "price", **options)', "", "ALTER_AMBIGUOUS"),
+    (
+        'op.alter_column("t", "price", type_=sa.Numeric(18, 8), mysql_using="x")',
+        "",
+        "ALTER_AMBIGUOUS",
+    ),
+    (
+        'op.alter_column("t", "price", type_=sa.Numeric(18, 8), custom_using="x")',
+        "",
+        "ALTER_AMBIGUOUS",
+    ),
+    ('op.alter_column("t", "price", type_=sa.Numeric(18, 8), foo=1)', "", "ALTER_AMBIGUOUS"),
+    # postgresql_using + invalid type sentinel
+    (
+        'op.alter_column("t", "ts", type_=sa.DateTime(timezone=True), '
+        'postgresql_using="ts::timestamptz")',
+        "",
+        "RAW_SQL_FORBIDDEN",
+    ),
+    ('op.alter_column("t", "price", type_=False)', "", "UNRESOLVED_TYPE"),
+    # server_default (alter_column)
+    ('op.alter_column("t", "x", server_default=0.1)', "", "RAW_SQL_FORBIDDEN"),
+    ('op.alter_column("t", "x", server_default=1e309)', "", "RAW_SQL_FORBIDDEN"),
+    ('op.alter_column("t", "x", server_default="evil_function()")', "", "RAW_SQL_FORBIDDEN"),
+    ('op.alter_column("t", "x", server_default="now()")', "", "RAW_SQL_FORBIDDEN"),
+    ('op.alter_column("t", "x", server_default="0; DROP TABLE x")', "", "RAW_SQL_FORBIDDEN"),
+    ('op.alter_column("t", "x", server_default=sa.text("0"))', "", "RAW_SQL_FORBIDDEN"),
+    ('op.alter_column("t", "x", server_default=somevar)', "", "RAW_SQL_FORBIDDEN"),
+    # Column custom type + Column server_default (create-time)
+    ('op.create_table("t", sa.Column("x", MyType()))', "", "UNRESOLVED_TYPE"),
+    (
+        'op.create_table("t", sa.Column("x", sa.Text(), '
+        'server_default=sa.text("evil_function()")))',
+        "",
+        "RAW_SQL_FORBIDDEN",
+    ),
+    # protected table
+    ('op.alter_column("audit_events", "payload", type_=sa.Text())', "", "PROTECTED_TABLE"),
+]
+
+
+@pytest.mark.parametrize("stmt, extra, rule", F4_REJECTIONS)
+def test_f4_rejections(stmt: str, extra: str, rule: str) -> None:
+    got = _f4(stmt, extra)
+    assert rule in got, (rule, sorted(got), stmt)
+
+
+F4_ACCEPTANCES = [
+    'op.alter_column("trades", "price", type_=sa.Numeric(18, 8))',
+    'op.alter_column("trades", "price", type_=sa.DECIMAL(18, 2))',
+    'op.alter_column("trades", "price", type_=sa.Numeric(precision=18, scale=8))',
+    'op.alter_column("trades", "created_at", type_=sa.DateTime(timezone=True))',
+    'op.alter_column("trades", "created_at", type_=postgresql.TIMESTAMP(timezone=True))',
+    'op.alter_column("trades", "created_at", existing_type=sa.DateTime(timezone=False), '
+    "type_=sa.DateTime(timezone=True))",
+    'op.alter_column("trades", "amount", existing_type=sa.Float(), type_=sa.Numeric(18, 8))',
+    'op.alter_column("trades", "created_at", existing_type=sa.DateTime(timezone=False), '
+    "nullable=False)",
+    'op.alter_column("trades", "price", nullable=False)',
+    'op.alter_column("trades", "price", server_default="0")',
+    'op.alter_column("trades", "price", server_default="0.1")',
+    'op.alter_column("trades", "active", server_default="true")',
+    'op.alter_column("trades", "note", server_default=None)',
+    'op.alter_column("trades", "note", server_default=False)',
+    'op.alter_column("trades", "note", type_=sa.Text())',
+    'op.alter_column("trades", "x", new_column_name="y")',
+    'op.alter_column("trades", "x", type_=None, nullable=False)',
+    'op.create_table("t", sa.Column("x", sa.Text()))',
+]
+
+
+@pytest.mark.parametrize("stmt", F4_ACCEPTANCES)
+def test_f4_acceptances(stmt: str) -> None:
+    got = _f4(stmt)
+    assert got == set(), sorted(got)
+
+
+@pytest.mark.parametrize(
+    "inner, rule",
+    [
+        ('batch_op.alter_column("price", type_=sa.Float())', "MONEY_FLOAT"),
+        ('batch_op.alter_column("created_at", type_=sa.DateTime())', "NAIVE_TIMESTAMP"),
+        ('batch_op.alter_column("price", type_=sa.Numeric())', "MONEY_TYPE"),
+        ("batch_op.alter_column(*args)", "ALTER_AMBIGUOUS"),
+        ('batch_op.alter_column("price", **opts)', "ALTER_AMBIGUOUS"),
+        (
+            'batch_op.alter_column("price", type_=sa.Numeric(18, 8), mysql_using="x")',
+            "ALTER_AMBIGUOUS",
+        ),
+    ],
+)
+def test_f4_batch_alter_column(inner: str, rule: str) -> None:
+    got = _f4_batch(inner)
+    assert rule in got, (rule, sorted(got))
+
+
+def test_f4_batch_good_numeric_is_clean() -> None:
+    assert _f4_batch('batch_op.alter_column("price", type_=sa.Numeric(18, 8))') == set()
+
+
+@pytest.mark.parametrize(
+    "stmt, extra",
+    [
+        ('op.alter_column("trades", "price", type_=sa.Float())', ""),
+        ('alembic.op.alter_column("trades", "price", type_=sa.Float())', "import alembic\n"),
+        ('ao.alter_column("trades", "price", type_=sa.Float())', "import alembic.op as ao\n"),
+        (
+            'ac("trades", "price", type_=sa.Float())',
+            "from alembic.op import alter_column as ac\n",
+        ),
+    ],
+)
+def test_f4_every_call_path_reaches_enforcement(stmt: str, extra: str) -> None:
+    assert "MONEY_FLOAT" in _f4(stmt, extra)
