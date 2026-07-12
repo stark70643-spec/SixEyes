@@ -12,8 +12,11 @@ import pytest
 
 from app.infrastructure.database.migration_guard import (
     AmbiguousDestructiveSql,
+    DataModifyingCteForbidden,
+    DisallowedFunctionSql,
     ProceduralSqlForbidden,
     ProtectedTableViolation,
+    RawSqlForbidden,
     SqlTokenizeError,
     assert_operation_allowed,
     assert_statement_allowed,
@@ -379,11 +382,23 @@ def test_dollar_quoted_body_is_not_treated_as_sql() -> None:
         "INSERT INTO audit_events (id) VALUES ('A') ON CONFLICT (id) DO UPDATE SET payload = 'x'",
         "DELETE FROM audit_events",
         "DELETE FROM ONLY trade_fills WHERE x",
-        "COPY audit_events FROM '/tmp/x.csv'",
     ],
 )
 def test_in_place_mutation_of_append_only_table_is_rejected(sql: str) -> None:
     with pytest.raises(ProtectedTableViolation):
+        assert_statement_allowed(sql)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "COPY audit_events FROM '/tmp/x.csv'",
+        "COPY t FROM '/tmp/x.csv'",
+        "COPY (SELECT 1) TO '/tmp/x'",
+    ],
+)
+def test_copy_is_refused(sql: str) -> None:
+    with pytest.raises(RawSqlForbidden):
         assert_statement_allowed(sql)
 
 
@@ -421,4 +436,99 @@ def test_copy_program_is_refused_as_dynamic_execution(sql: str) -> None:
     ],
 )
 def test_permitted_appends_and_mutable_state_writes_are_allowed(sql: str) -> None:
+    assert_statement_allowed(sql)
+
+
+# --- Rev4 Finding 2: arbitrary function / cast / operator / CTE execution -----
+# Verified end-to-end in the prototype matrix; every string is a permanent case so a
+# future refactor cannot silently reopen one.
+
+
+LISTENER_FUNCTION_VECTORS = [
+    "SELECT dblink_exec('h', 'x')",
+    "SELECT * FROM dblink('c', 'x') AS t(a int)",
+    "SELECT lo_import('/etc/passwd')",
+    "SELECT pg_read_file('/etc/passwd')",
+    "SELECT pg_terminate_backend(1)",
+    "UPDATE signals SET x = lo_import('/etc/passwd')",
+    "SELECT nextval('s')",
+    "SELECT public.lower(name) FROM t",  # user schema
+    "SELECT evil.count(*) FROM t",  # user schema
+    'SELECT "lower"(name) FROM t',  # quoted fn name
+    'SELECT pg_catalog."lower"(name) FROM t',  # quoted even under pg_catalog
+    "SELECT foo.bar(1)",  # unknown schema-qualified
+    "SELECT db.pg_catalog.lower(x)",  # multi-part name
+    "SELECT lower(name) FROM t",  # unqualified allowlisted (shadowable)
+    "SELECT count(*) FROM t",  # unqualified aggregate
+    "SELECT pg_catalog.now()",  # pg_catalog but not allowlisted (nondeterministic)
+    "SELECT public.coalesce(a, b) FROM t",  # qualified special-form
+    "SELECT evil.substring(x, 1, 2) FROM t",  # qualified special-form
+    'SELECT "coalesce"(a, b) FROM t',  # quoted special-form
+    "SELECT pg_catalog.coalesce(a, b) FROM t",  # pg_catalog special-form, not allowlisted
+    "SELECT pg_catalog.coalesce(pg_catalog.lower(x), dblink_exec('a', 'b'))",  # nested unknown
+    "SELECT coalesce(dblink_exec('a', 'b'), 1) FROM t",  # nested unknown in keyword form
+    "VALUES (dblink_exec('a', 'b'))",  # top-level VALUES
+    "INSERT INTO t (a) VALUES (dblink_exec('a', 'b'))",
+    "SELECT 1 OPERATOR(public.@@) 2",  # user-defined operator
+    # cast type policy (§7 no binary floats, §6 tz-aware only)
+    "SELECT cast(x AS double precision) FROM t",
+    "SELECT cast(x AS real) FROM t",
+    "SELECT cast(x AS timestamp) FROM t",
+    "SELECT cast(x AS timestamp without time zone) FROM t",
+    "SELECT cast(x AS time) FROM t",
+    "SELECT cast(x AS public.evil_type) FROM t",
+    'SELECT cast(x AS "evil_type") FROM t',
+    "SELECT x::public.evil_type FROM t",
+    "SELECT x::unknown_type FROM t",
+    "SELECT x::timestamp FROM t",
+    "SELECT x::double precision FROM t",
+]
+
+
+@pytest.mark.parametrize("sql", LISTENER_FUNCTION_VECTORS)
+def test_listener_rejects_execution_vectors(sql: str) -> None:
+    with pytest.raises(DisallowedFunctionSql):
+        assert_statement_allowed(sql)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "WITH x AS (DELETE FROM audit_events RETURNING *) SELECT * FROM x",
+        "WITH x AS (UPDATE audit_events SET p = '1' RETURNING *) SELECT 1",
+        "WITH x AS (INSERT INTO t SELECT 1) SELECT 1",
+    ],
+)
+def test_listener_rejects_data_modifying_ctes(sql: str) -> None:
+    with pytest.raises(DataModifyingCteForbidden):
+        assert_statement_allowed(sql)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        # Alembic's own bookkeeping SQL must pass
+        "SELECT 1",
+        "SELECT alembic_version.version_num FROM alembic_version",
+        "UPDATE alembic_version SET version_num = '2' WHERE version_num = '1'",
+        "INSERT INTO alembic_version (version_num) VALUES ('0001')",
+        "DELETE FROM alembic_version",
+        # safe, reviewed forms
+        "SELECT pg_catalog.count(*) FROM t",
+        "SELECT pg_catalog.lower(name), pg_catalog.upper(x) FROM t",
+        "SELECT coalesce(a, b) FROM t",  # bare grammar special-form
+        "SELECT nullif(a, b), greatest(a, b), least(a, b) FROM t",
+        "SELECT substring(x FROM 1 FOR 2) FROM t",
+        "SELECT cast(x AS numeric(18, 2)) FROM t",
+        "SELECT cast(x AS text) FROM t",
+        "SELECT cast(x AS timestamptz) FROM t",
+        "SELECT cast(x AS timestamp with time zone) FROM t",
+        "SELECT cast(x AS timestamp(6) with time zone) FROM t",
+        "SELECT x::numeric FROM t",
+        "SELECT x::timestamptz FROM t",
+        # the listener cannot see view logic in text; the static gate defends that vector
+        "SELECT * FROM some_view",
+    ],
+)
+def test_listener_allows_alembic_and_safe_dml(sql: str) -> None:
     assert_statement_allowed(sql)

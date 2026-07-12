@@ -174,3 +174,131 @@ def upgrade() -> None:
     )
 """
     assert check_source(source, "m.py") == []
+
+
+# --- Rev4 Finding 2: authored raw SQL — narrow reviewed templates -------------
+# Reads/CTEs/VALUES/COPY/SET refused; permitted DML forbids subqueries, unreviewed
+# casts, OPERATOR(), and non-pg_catalog functions. Verified in the prototype matrix.
+
+
+AUTHORED_REFUSED_FORMS = [
+    # standalone reads / CTEs / VALUES / view logic
+    "SELECT dblink_exec('h', 'x')",
+    "SELECT * FROM some_view",
+    "VALUES (dblink_exec('a', 'b'))",
+    "WITH x AS (SELECT 1) SELECT * FROM x",
+    "WITH x AS (DELETE FROM audit_events) SELECT 1",
+    "INSERT INTO t SELECT * FROM evil_view",
+    "UPDATE t SET x = (SELECT dblink_exec('a', 'b'))",
+    # execution vectors in permitted DML
+    "INSERT INTO t (a) VALUES (dblink_exec('a', 'b'))",
+    "INSERT INTO t (a) VALUES (public.coalesce(1, 2))",
+    "SELECT 1 OPERATOR(public.@@) 2",
+    "CREATE INDEX ix ON t (evil_fn(x))",
+    # bulk I/O and command execution
+    "COPY (SELECT 1) TO '/tmp/x'",
+    "COPY t FROM PROGRAM 'x'",
+    # security-sensitive session changes
+    "SET ROLE admin",
+    "SET SESSION AUTHORIZATION bob",
+    "SET session_replication_role = replica",
+    "SET search_path = public, evil",
+    "SET statement_timeout = 0",
+    # raw schema DDL bypasses the typed money/UTC checks
+    "CREATE TABLE payments (amount FLOAT)",
+]
+
+
+@pytest.mark.parametrize("sql", AUTHORED_REFUSED_FORMS)
+def test_authored_forms_are_refused(sql: str) -> None:
+    # DisallowedFunctionSql / DataModifyingCteForbidden subclass RawSqlForbidden;
+    # COPY ... FROM PROGRAM is ProceduralSqlForbidden.
+    with pytest.raises((RawSqlForbidden, ProceduralSqlForbidden)):
+        assert_raw_sql_allowed(sql)
+
+
+@pytest.mark.parametrize("sql", AUTHORED_REFUSED_FORMS)
+def test_authored_forms_are_refused_by_the_static_gate(sql: str) -> None:
+    source = f'from alembic import op\n\n\ndef upgrade() -> None:\n    op.execute("""{sql}""")\n'
+    violations = check_source(source, "m.py")
+    assert any(v.rule in ("RAW_SQL_FORBIDDEN", "PROCEDURAL_SQL") for v in violations), violations
+
+
+# cast / :: type policy on the authored path (in a permitted UPDATE expression context)
+CAST_TYPE_CASES = [
+    ("cast(x AS numeric(18, 2))", False),
+    ("cast(x AS text)", False),
+    ("cast(x AS timestamptz)", False),
+    ("cast(x AS timestamp with time zone)", False),
+    ("cast(x AS timestamp(6) with time zone)", False),
+    ("cast(x AS double precision)", True),
+    ("cast(x AS real)", True),
+    ("cast(x AS timestamp)", True),
+    ("cast(x AS timestamp without time zone)", True),
+    ("cast(x AS time)", True),
+    ("cast(x AS public.evil_type)", True),
+    ('cast(x AS "evil_type")', True),
+    ("x::numeric", False),
+    ("x::timestamptz", False),
+    ("x::timestamp", True),
+    ("x::double precision", True),
+    ("x::public.evil_type", True),
+    ("x::unknown_type", True),
+    ('x::"evil"', True),
+]
+
+
+@pytest.mark.parametrize("expr, reject", CAST_TYPE_CASES)
+def test_authored_cast_type_policy(expr: str, reject: bool) -> None:
+    sql = f"UPDATE signals SET v = {expr} WHERE id = 1"
+    if reject:
+        with pytest.raises(RawSqlForbidden):
+            assert_raw_sql_allowed(sql)
+    else:
+        assert_raw_sql_allowed(sql)
+
+
+# function / special-form qualification on the authored path
+KEYWORD_QUAL_CASES = [
+    ("coalesce(a, b)", False),
+    ("nullif(a, b)", False),
+    ("greatest(a, b)", False),
+    ("least(a, b)", False),
+    ("substring(x FROM 1 FOR 2)", False),
+    ("pg_catalog.lower(x)", False),
+    ("public.coalesce(a, b)", True),
+    ("evil.substring(x, 1, 2)", True),
+    ('"coalesce"(a, b)', True),
+    ("pg_catalog.coalesce(a, b)", True),
+    ("coalesce(dblink_exec('a', 'b'), 1)", True),
+    ("lower(x)", True),  # unqualified allowlisted still refused
+    ("count(x)", True),
+]
+
+
+@pytest.mark.parametrize("expr, reject", KEYWORD_QUAL_CASES)
+def test_authored_function_and_special_form_policy(expr: str, reject: bool) -> None:
+    sql = f"UPDATE signals SET v = {expr} WHERE id = 1"
+    if reject:
+        with pytest.raises(RawSqlForbidden):
+            assert_raw_sql_allowed(sql)
+    else:
+        assert_raw_sql_allowed(sql)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "SELECT 1",  # the one reviewed read template
+        "INSERT INTO audit_events (id) VALUES ('AUD-1')",
+        "UPDATE signals SET note = 'x' WHERE id = 1",
+        "DELETE FROM signal_candidates WHERE stale",
+        "CREATE INDEX ix_signals_created_at ON signals (created_at)",
+        "CREATE UNIQUE INDEX uq_x ON signals (a, b)",
+        "COMMENT ON TABLE signals IS 'trade signals'",
+        "INSERT INTO myschema.t (a, b) VALUES (1, 2)",
+        "UPDATE signals SET v = cast(x AS numeric(18, 2)) WHERE id = 1",
+    ],
+)
+def test_authored_narrow_templates_are_allowed(sql: str) -> None:
+    assert_raw_sql_allowed(sql)

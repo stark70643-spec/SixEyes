@@ -87,6 +87,23 @@ class RawSqlForbidden(RuntimeError):
     """Raised when hand-written raw SQL is not on the narrow allowlist (fail closed)."""
 
 
+class DisallowedFunctionSql(RawSqlForbidden):
+    """A DML statement calls a function that is not on the reviewed positive allowlist.
+
+    Arbitrary function execution (``dblink_exec``, ``lo_import``, ``pg_read_file``,
+    ``pg_terminate_backend``, user-defined functions, ...) is refused by default. Only
+    explicitly reviewed, deterministic, non-procedural functions are permitted.
+    """
+
+
+class DataModifyingCteForbidden(RawSqlForbidden):
+    """A ``WITH`` statement contains a data-modifying CTE (INSERT/UPDATE/DELETE/MERGE).
+
+    A data-modifying CTE can mutate a protected table from inside a query whose leading
+    keyword is the innocuous ``WITH``. Refused outright (fail closed).
+    """
+
+
 class SqlTokenizeError(AmbiguousDestructiveSql):
     """The SQL could not be tokenized (unterminated literal, etc.) — fail closed."""
 
@@ -359,27 +376,188 @@ PROCEDURAL_CONSTRUCTS: Final[tuple[tuple[str, ...], ...]] = (
     ("CREATE", "OR"),  # CREATE OR REPLACE {FUNCTION,PROCEDURE,RULE,TRIGGER}
 )
 
-#: The ONLY raw-SQL statement forms an ordinary migration may execute via
-#: ``op.execute()``. Anything not on this list fails closed.
+#: Leading forms an ordinary migration may execute via **hand-written** ``op.execute()``.
+#: Anything not here fails closed.
 #:
-#: Schema changes (CREATE TABLE, ALTER TABLE, type changes) are **deliberately absent**.
-#: They must go through Alembic/SQLAlchemy operations, where the money (§7) and UTC (§6)
-#: policies are enforced against typed column objects. Raw DDL bypasses that entirely:
-#: `CREATE TABLE payments (amount FLOAT, created_at TIMESTAMP WITHOUT TIME ZONE)` is
-#: invisible to a type-level checker. Rather than build a second, weaker type checker
-#: that operates on SQL text, raw schema DDL is refused.
+#: ``SELECT``, ``WITH``, ``VALUES``, ``COPY`` and ``SET`` are **deliberately absent**
+#: (Rev4 Finding 2). A standalone read/CTE/values/bulk-load can invoke arbitrary functions,
+#: casts, operators, or view logic that no text inspection can bound; and an arbitrary
+#: ``SET`` can change ``role``, ``search_path``, ``session_replication_role`` and other
+#: security-sensitive session behavior. The only permitted reads/session changes are the
+#: exact reviewed templates in ``_RAW_SQL_TEMPLATES``.
+#:
+#: Schema DDL (CREATE TABLE, ALTER TABLE, type changes) is also absent: it must go through
+#: Alembic ops, where the money (§7) and UTC (§6) policies are enforced against typed
+#: column objects. Raw DDL bypasses that entirely.
 RAW_SQL_ALLOWLIST: Final[tuple[tuple[str, ...], ...]] = (
-    ("SELECT",),
     ("INSERT",),
     ("UPDATE",),
-    ("DELETE",),  # protected tables still rejected by the destructive analysis below
-    ("WITH",),
+    ("DELETE",),  # protected/append-only tables still rejected by the analysis below
     ("CREATE", "INDEX"),
     ("CREATE", "UNIQUE"),
     ("DROP", "INDEX"),  # protected-table indexes still rejected below
     ("COMMENT",),
     ("ANALYZE",),
-    ("SET",),
+)
+
+#: Reads / CTEs / VALUES / SET are refused in authored SQL unless the whole statement
+#: matches one of these exact reviewed templates (normalized token signature). Kept minimal
+#: by design; ``SET`` has **no** approved template (arbitrary SET is security-sensitive).
+_RAW_SQL_TEMPLATES: Final[frozenset[str]] = frozenset({"SELECT 1"})
+
+#: DML leading keywords whose bodies are scanned for arbitrary execution vectors (F2). DDL
+#: is deliberately excluded on the connection listener: Alembic legitimately compiles
+#: ``DEFAULT now()`` and functional indexes into DDL, which the listener must let through.
+DML_LEADING: Final[frozenset[str]] = frozenset(
+    {"SELECT", "WITH", "INSERT", "UPDATE", "DELETE", "MERGE", "VALUES"}
+)
+
+#: The ONLY functions raw DML may call, and ONLY as ``pg_catalog.<name>`` (unquoted).
+#: pg_catalog qualification defeats search_path shadowing: unqualified ``lower()`` can
+#: resolve to attacker-defined ``public.lower()``, but ``pg_catalog.lower()`` cannot.
+#: Deterministic and side-effect-free (§11: no now/random/gen_random_uuid), non-procedural
+#: (no dblink/lo_*/pg_read_file/pg_*_backend/setval). Extend only under review (Decision 1).
+FUNCTION_ALLOWLIST: Final[frozenset[str]] = frozenset(
+    {
+        "count",
+        "sum",
+        "min",
+        "max",
+        "avg",
+        "lower",
+        "upper",
+        "length",
+        "char_length",
+        "character_length",
+        "btrim",
+        "ltrim",
+        "rtrim",
+        "replace",
+        "concat",
+        "concat_ws",
+        "split_part",
+        "left",
+        "right",
+        "reverse",
+        "strpos",
+        "abs",
+        "ceil",
+        "ceiling",
+        "floor",
+        "round",
+        "mod",
+        "sign",
+        "trunc",
+        "div",
+    }
+)
+
+#: Reviewed built-in scalar cast targets, aligned with §7 (money: no binary floating point)
+#: and §6 (timestamps are timezone-aware UTC). Binary floats (real/double precision/float4/
+#: float8) are ABSENT. Bare ``timestamp``/``time`` are NOT here: they are handled specially
+#: and accepted ONLY as ``WITH TIME ZONE``. User-defined/unknown/naive types are refused.
+ALLOWED_CAST_TYPES: Final[frozenset[str]] = frozenset(
+    {
+        "smallint",
+        "integer",
+        "int",
+        "int2",
+        "int4",
+        "int8",
+        "bigint",
+        "numeric",
+        "decimal",
+        "boolean",
+        "bool",
+        "text",
+        "varchar",
+        "char",
+        "character",
+        "bpchar",
+        "date",
+        "timestamptz",
+        "timetz",
+        "interval",
+        "uuid",
+        "bytea",
+        "json",
+        "jsonb",
+    }
+)
+
+#: Cast target types that CAN be spelled naive; accepted only when WITH TIME ZONE (§6).
+_NAIVE_CAPABLE_TEMPORAL: Final[frozenset[str]] = frozenset({"timestamp", "time"})
+
+#: A WORD immediately before ``(`` that is SQL grammar, not a schema-qualifiable function:
+#: clause keywords, non-shadowable special-form expressions (COALESCE/NULLIF/GREATEST/
+#: LEAST/EXTRACT/TRIM/SUBSTRING/POSITION/OVERLAY — these cannot be written ``schema.fn()``
+#: and invoke no user code), and cast target type names. Skipped ONLY when the occurrence
+#: is unqualified and unquoted; a qualified/quoted spelling is treated as a function call.
+#: ``CAST`` is deliberately absent (handled by the cast type-check); ``OPERATOR`` is refused.
+_NON_FUNCTION_KEYWORDS: Final[frozenset[str]] = frozenset(
+    {
+        "VALUES",
+        "IN",
+        "EXISTS",
+        "ANY",
+        "ALL",
+        "SOME",
+        "ARRAY",
+        "ROW",
+        "OVER",
+        "PARTITION",
+        "GROUPING",
+        "DISTINCT",
+        "WHEN",
+        "AND",
+        "OR",
+        "NOT",
+        "ON",
+        "USING",
+        "UNION",
+        "INTERSECT",
+        "EXCEPT",
+        "RETURNING",
+        "WHERE",
+        "HAVING",
+        "BY",
+        "FROM",
+        "SELECT",
+        "WITH",
+        "SET",
+        "AS",
+        "CASE",
+        "BETWEEN",
+        "SIMILAR",
+        "COLLATE",
+        "TABLE",
+        "LATERAL",
+        "ORDINALITY",
+        "CONFLICT",  # INSERT ... ON CONFLICT (col) conflict-target column list
+        "COALESCE",
+        "NULLIF",
+        "GREATEST",
+        "LEAST",
+        "EXTRACT",
+        "TRIM",
+        "SUBSTRING",
+        "POSITION",
+        "OVERLAY",
+        "NORMALIZE",
+        "NUMERIC",
+        "DECIMAL",
+        "VARCHAR",
+        "CHARACTER",
+        "CHAR",
+        "BIT",
+        "VARBIT",
+        "TIMESTAMP",
+        "TIME",
+        "INTERVAL",
+        "NUMBER",
+        "DECFLOAT",
+        "FLOAT",
+    }
 )
 
 
@@ -518,6 +696,252 @@ def _reject_append_only(target: str, what: str) -> None:
         )
 
 
+# ---------------------------------------------------------------------------
+# F2: arbitrary function / cast / operator / CTE execution vectors in DML
+# ---------------------------------------------------------------------------
+
+
+def _signature(tokens: list[Token]) -> str:
+    """Normalized token signature for template matching: WORD upper-cased, else literal
+    value. Whitespace and keyword case collapse; token structure is preserved."""
+    return " ".join(t.upper if t.kind == WORD and not t.quoted else t.value for t in tokens)
+
+
+def _kw_at(tokens: list[Token], k: int) -> str | None:
+    if 0 <= k < len(tokens) and tokens[k].kind == WORD and not tokens[k].quoted:
+        return tokens[k].upper
+    return None
+
+
+def _skip_paren_group(tokens: list[Token], k: int) -> int:
+    """If tokens[k] opens a ``(...)`` (e.g. a type precision), return the index after its
+    matching ``)``; otherwise return k unchanged."""
+    if k >= len(tokens) or not (tokens[k].kind == PUNCT and tokens[k].value == "("):
+        return k
+    depth = 0
+    for j in range(k, len(tokens)):
+        if tokens[j].kind == PUNCT and tokens[j].value == "(":
+            depth += 1
+        elif tokens[j].kind == PUNCT and tokens[j].value == ")":
+            depth -= 1
+            if depth == 0:
+                return j + 1
+    return len(tokens)
+
+
+def _collist_paren(tokens: list[Token], head: tuple[str, ...]) -> set[int]:
+    """Index of the ``(`` that opens a table column list — the paren right after a table
+    reference in ``INSERT INTO t (...)`` or ``CREATE [UNIQUE] INDEX ... ON t (...)``. It is
+    a column list, not a function call."""
+    anchor: int | None = None
+    if head and head[0] == "INSERT":
+        anchor = _keyword_index(tokens, "INTO")
+    elif head and head[0] == "CREATE" and "INDEX" in head:
+        anchor = _keyword_index(tokens, "ON")
+    if anchor is None:
+        return set()
+    name, j = _parse_qualified_name(tokens, anchor + 1)
+    if name is None:
+        return set()
+    if j < len(tokens) and tokens[j].kind == PUNCT and tokens[j].value == "(":
+        return {j}
+    return set()
+
+
+def _check_cast_target(tokens: list[Token], idx: int) -> None:
+    """Validate the type reference beginning at ``idx`` (right after ``AS`` or ``::``).
+
+    Must be an unqualified, unquoted, reviewed built-in scalar type. ``timestamp``/``time``
+    are accepted only ``WITH TIME ZONE`` (§6); binary floats are absent (§7); user-defined,
+    quoted and unknown types are refused.
+    """
+    if idx >= len(tokens):
+        raise DisallowedFunctionSql("cast with no target type; rejected (fail closed).")
+    t = tokens[idx]
+    if t.kind != WORD:
+        raise DisallowedFunctionSql("cast target is not a plain type name; rejected (fail closed).")
+    if t.quoted:
+        raise DisallowedFunctionSql(f'quoted cast type "{t.value}" refused; fail closed.')
+    nxt = tokens[idx + 1] if idx + 1 < len(tokens) else None
+    if nxt is not None and nxt.kind == PUNCT and nxt.value == ".":
+        raise DisallowedFunctionSql(
+            f"schema-qualified cast type {t.value}.<...> refused (user-defined type); fail closed."
+        )
+    name = t.value.lower()
+    if name in _NAIVE_CAPABLE_TEMPORAL:
+        j = _skip_paren_group(tokens, idx + 1)  # optional precision, e.g. timestamp(6)
+        if (
+            _kw_at(tokens, j) == "WITH"
+            and _kw_at(tokens, j + 1) == "TIME"
+            and _kw_at(tokens, j + 2) == "ZONE"
+        ):
+            return
+        raise DisallowedFunctionSql(
+            f"naive cast to {name.upper()} refused: all database timestamps are "
+            "timezone-aware UTC (SIXEYES-DATA-DB-001 §6). Use timestamptz / WITH TIME ZONE."
+        )
+    if name not in ALLOWED_CAST_TYPES:
+        raise DisallowedFunctionSql(f"cast to unreviewed type {t.value!r} refused; fail closed.")
+
+
+def _cast_as_index(tokens: list[Token], open_idx: int) -> int | None:
+    """Index of the top-level ``AS`` inside a ``CAST(`` whose ``(`` is at ``open_idx``."""
+    depth = 0
+    for j in range(open_idx, len(tokens)):
+        tok = tokens[j]
+        if tok.kind == PUNCT and tok.value == "(":
+            depth += 1
+        elif tok.kind == PUNCT and tok.value == ")":
+            depth -= 1
+            if depth == 0:
+                return None
+        elif depth == 1 and tok.kind == WORD and not tok.quoted and tok.upper == "AS":
+            return j
+    return None
+
+
+def _check_casts(tokens: list[Token]) -> None:
+    """Type-check every ``x::T`` and ``CAST(x AS T)`` in the statement."""
+    for idx in range(len(tokens)):
+        t = tokens[idx]
+        if (
+            t.kind == PUNCT
+            and t.value == ":"
+            and idx + 1 < len(tokens)
+            and tokens[idx + 1].kind == PUNCT
+            and tokens[idx + 1].value == ":"
+        ):
+            _check_cast_target(tokens, idx + 2)
+        if (
+            t.kind == WORD
+            and not t.quoted
+            and t.upper == "CAST"
+            and idx + 1 < len(tokens)
+            and tokens[idx + 1].kind == PUNCT
+            and tokens[idx + 1].value == "("
+        ):
+            as_idx = _cast_as_index(tokens, idx + 1)
+            if as_idx is None:
+                raise DisallowedFunctionSql("CAST(...) with no AS <type>; rejected (fail closed).")
+            _check_cast_target(tokens, as_idx + 1)
+
+
+def _reject_function_call(tokens: list[Token], idx: int, fname: Token) -> None:
+    """A genuine function call must be exactly ``pg_catalog.<allowlisted>``, unquoted."""
+    if fname.quoted:
+        raise DisallowedFunctionSql(
+            f"quoted function name {fname.value!r} refused (may name a user function); fail closed."
+        )
+    dot = tokens[idx - 1] if idx >= 1 else None
+    schema = tokens[idx - 2] if idx >= 2 else None
+    if (
+        dot is None
+        or dot.kind != PUNCT
+        or dot.value != "."
+        or schema is None
+        or schema.kind != WORD
+    ):
+        raise DisallowedFunctionSql(
+            f"unqualified function {fname.value!r} could be shadowed via search_path; write "
+            "pg_catalog.<fn>; fail closed."
+        )
+    third = tokens[idx - 3] if idx >= 3 else None
+    if third is not None and third.kind == PUNCT and third.value == ".":
+        raise DisallowedFunctionSql(f"multi-part function name ...{fname.value!r}; fail closed.")
+    if schema.quoted or schema.value.lower() != "pg_catalog":
+        raise DisallowedFunctionSql(
+            f"function {schema.value}.{fname.value} is not pg_catalog-qualified; fail closed."
+        )
+    if fname.value.lower() not in FUNCTION_ALLOWLIST:
+        raise DisallowedFunctionSql(
+            f"pg_catalog.{fname.value} is not on the reviewed function allowlist; fail closed."
+        )
+
+
+def _reject_unsafe_expressions(tokens: list[Token], head: tuple[str, ...]) -> None:
+    """Reject every execution vector in an expression: casts (type-checked), CAST(),
+    OPERATOR(), and any function call not written ``pg_catalog.<allowlisted>``. The whole
+    token stream is scanned, so nested calls are inspected independently of their wrappers.
+    """
+    _check_casts(tokens)
+    collist = _collist_paren(tokens, head)
+    for idx in range(len(tokens) - 1):
+        t, nxt = tokens[idx], tokens[idx + 1]
+        if not (nxt.kind == PUNCT and nxt.value == "("):
+            continue
+        if t.kind != WORD:
+            continue
+        if (idx + 1) in collist:  # table column list, not a call
+            continue
+        prev = tokens[idx - 1] if idx > 0 else None
+        if prev is not None and prev.kind == WORD and not prev.quoted and prev.upper == "AS":
+            continue  # AS alias (column-def list)
+        qualified = prev is not None and prev.kind == PUNCT and prev.value == "."
+        up = t.upper if not t.quoted else None
+        if up == "CAST":
+            continue  # type-checked in _check_casts
+        if up == "OPERATOR":
+            raise DisallowedFunctionSql(
+                "OPERATOR(...) invokes a possibly user-defined operator function; refused "
+                "(fail closed)."
+            )
+        # A special-form grammar keyword is safe ONLY unqualified and unquoted; a qualified
+        # (public.coalesce) or quoted ("coalesce") spelling is a real function call.
+        if up is not None and up in _NON_FUNCTION_KEYWORDS and not qualified:
+            continue
+        _reject_function_call(tokens, idx, t)
+
+
+def _reject_data_modifying_cte(tokens: list[Token], head: tuple[str, ...]) -> None:
+    """Refuse ``WITH ... (INSERT/UPDATE/DELETE/MERGE ...)`` outright (fail closed)."""
+    if not head or head[0] != "WITH":
+        return
+    for word in _keywords(tokens):
+        if word in ("INSERT", "UPDATE", "DELETE", "MERGE"):
+            raise DataModifyingCteForbidden(
+                "a data-modifying CTE (WITH ... INSERT/UPDATE/DELETE/MERGE) is refused in an "
+                "ordinary migration: it can mutate protected data from inside a query whose "
+                "leading keyword is the innocuous WITH. Rejected (fail closed)."
+            )
+
+
+def _reject_subquery(tokens: list[Token], head: tuple[str, ...]) -> None:
+    """Authored-only: a nested SELECT inside INSERT/UPDATE/DELETE can read a view whose
+    logic is not in the text (fail closed on view execution)."""
+    if not head or head[0] not in ("INSERT", "UPDATE", "DELETE"):
+        return
+    if any(w == "SELECT" for w in _keywords(tokens)):
+        raise RawSqlForbidden(
+            "a subquery/SELECT inside authored migration DML is refused: it can invoke view "
+            "or function logic not visible in this SQL text. Rejected (fail closed)."
+        )
+
+
+def _reject_copy(tokens: list[Token], head: tuple[str, ...]) -> None:
+    """COPY is never emitted by Alembic and is not permitted in a migration; ``COPY ...
+    FROM/TO PROGRAM`` is arbitrary command execution."""
+    if not head or head[0] != "COPY":
+        return
+    words = _keywords(tokens)
+    for i, word in enumerate(words):
+        if word in ("FROM", "TO") and i + 1 < len(words) and words[i + 1] == "PROGRAM":
+            raise ProceduralSqlForbidden(
+                "COPY ... FROM/TO PROGRAM executes an arbitrary shell command; refused "
+                "(fail closed)."
+            )
+    raise RawSqlForbidden("COPY is not permitted in an ordinary migration; fail closed.")
+
+
+def _analyze_dml_safety(tokens: list[Token], head: tuple[str, ...]) -> None:
+    """F2 on the connection listener: reject data-modifying CTEs and unsafe expressions in
+    DML. DDL is out of scope, so Alembic-compiled ``DEFAULT now()`` / functional indexes pass.
+    """
+    if not head or head[0] not in DML_LEADING:
+        return
+    _reject_data_modifying_cte(tokens, head)  # BEFORE expression analysis
+    _reject_unsafe_expressions(tokens, head)
+
+
 def _keyword_index(tokens: list[Token], word: str, start: int = 0) -> int | None:
     for index in range(start, len(tokens)):
         if _is_keyword(tokens[index], word):
@@ -561,9 +985,10 @@ def _next_keyword_index(words: list[str | None], word: str, start: int) -> int |
 def _analyze_in_place_mutation(tokens: list[Token], head: tuple[str, ...]) -> None:
     """Reject in-place mutation of an append-only table (SIXEYES-DATA-DB-001 §8).
 
-    Covers UPDATE, MERGE, INSERT ... ON CONFLICT DO UPDATE, and COPY. Plain INSERT and
+    Covers UPDATE, MERGE, and INSERT ... ON CONFLICT DO UPDATE. Plain INSERT and
     ON CONFLICT DO NOTHING are appends and remain allowed. The *write target* governs:
     ``UPDATE t SET ... FROM audit_events`` writes ``t`` and only reads ``audit_events``.
+    (COPY is handled wholesale by :func:`_reject_copy`.)
     """
     if not head:
         return
@@ -582,40 +1007,11 @@ def _analyze_in_place_mutation(tokens: list[Token], head: tuple[str, ...]) -> No
         _reject_append_only(_target_after(tokens, into + 1), "MERGE")
         return
 
-    if verb == "COPY":
-        if _copy_from_or_to_program(tokens):
-            raise ProceduralSqlForbidden(
-                "COPY ... FROM/TO PROGRAM executes an arbitrary shell command and is "
-                "refused in an ordinary migration (dynamic execution; fail closed)."
-            )
-        # COPY into a table is a bulk load that bypasses the typed column checks; refuse it
-        # when it targets protected data. `COPY (SELECT ...) TO` reads and has no table
-        # target here (starts with '('), so it is not caught as a write.
-        if not (len(tokens) > 1 and tokens[1].kind == PUNCT and tokens[1].value == "("):
-            target = _target_after(tokens, 1)
-            if is_protected(target):
-                raise ProtectedTableViolation(
-                    f"COPY into protected table {target!r} is forbidden in an ordinary "
-                    "migration: it bypasses the typed money/UTC column checks and can "
-                    "replace append-only data. See docs/MIGRATION_POLICY.md."
-                )
-        return
-
     if verb == "INSERT" and _insert_has_conflict_do_update(tokens):
         into = _keyword_index(tokens, "INTO")
         if into is None:
             raise AmbiguousDestructiveSql("INSERT without INTO; rejected (fail closed).")
         _reject_append_only(_target_after(tokens, into + 1), "INSERT ... ON CONFLICT DO UPDATE")
-
-
-def _copy_from_or_to_program(tokens: list[Token]) -> bool:
-    words = _keywords(tokens)
-    for index, word in enumerate(words):
-        if word in ("FROM", "TO"):
-            nxt = words[index + 1] if index + 1 < len(words) else None
-            if nxt == "PROGRAM":
-                return True
-    return False
 
 
 def _analyze_statement(tokens: list[Token]) -> None:
@@ -624,7 +1020,9 @@ def _analyze_statement(tokens: list[Token]) -> None:
 
     _reject_procedural(tokens)
 
-    head = _leading(tokens, 3)
+    head = _leading(tokens, 4)
+
+    _reject_copy(tokens, head)
 
     for forbidden in FORBIDDEN_INDIRECT:
         if head[: len(forbidden)] == forbidden:
@@ -636,7 +1034,10 @@ def _analyze_statement(tokens: list[Token]) -> None:
                 "docs/MIGRATION_POLICY.md."
             )
 
-    # In-place mutation of append-only tables (§8) — UPDATE / MERGE / upsert / COPY.
+    # F2: arbitrary function / cast / operator execution and data-modifying CTEs in DML.
+    _analyze_dml_safety(tokens, head)
+
+    # In-place mutation of append-only tables (§8) — UPDATE / MERGE / upsert.
     _analyze_in_place_mutation(tokens, head)
 
     if not _has_destructive_construct(tokens):
@@ -696,27 +1097,34 @@ def assert_statement_allowed(sql: str) -> None:
 
 
 def assert_raw_sql_allowed(sql: str) -> None:
-    """Raise unless every statement is on the narrow raw-SQL allowlist.
+    """Raise unless every statement is a narrow, reviewed form of authored raw SQL.
 
     This is **stricter** than :func:`assert_statement_allowed` and governs raw SQL a
-    migration author writes by hand via ``op.execute()``.
+    migration author writes by hand via ``op.execute()``. The distinction matters:
+    :func:`assert_statement_allowed` runs on the *connection*, where it sees DDL that
+    Alembic itself compiled from typed operations — it must let a legitimate
+    ``op.create_table()`` through. This function runs on *hand-written SQL text*, which is
+    fully reviewable and therefore held to the strictest bar.
 
-    The distinction matters. :func:`assert_statement_allowed` runs on the *connection*,
-    where it sees DDL that Alembic itself compiled from typed operations — it must let
-    a legitimate ``op.create_table()`` through. This function runs on *hand-written SQL
-    text*, where schema DDL is refused outright, because raw DDL bypasses the money (§7)
-    and UTC (§6) policies that are enforced against typed column objects:
+    Refused outright (fail closed):
 
-        CREATE TABLE payments (amount FLOAT, created_at TIMESTAMP WITHOUT TIME ZONE)
+    * ``SELECT``/``WITH``/``VALUES`` — any standalone read/CTE can invoke arbitrary
+      functions, casts, operators, or *view logic not visible in the text*. The only
+      permitted read is the exact reviewed template in ``_RAW_SQL_TEMPLATES``.
+    * ``COPY`` — bulk I/O; ``COPY ... FROM/TO PROGRAM`` is command execution.
+    * ``SET`` — an arbitrary ``SET`` can change ``role``, ``search_path``,
+      ``session_replication_role`` and other security-sensitive session behavior.
+    * schema DDL (CREATE TABLE, ALTER TABLE, type changes) — must go through Alembic ops,
+      where the money (§7) and UTC (§6) policies are enforced against typed columns.
 
-    is invisible to a type-level checker. The answer is not to build a second, weaker
-    type checker over SQL text; it is to require schema changes to go through Alembic
-    operations, where the real checker already works.
+    Permitted forms (``INSERT``/``UPDATE``/``DELETE``/index/comment) are further restricted
+    to forbid subqueries, ``::``/``CAST`` to non-reviewed types, ``OPERATOR(...)``, and any
+    function not written ``pg_catalog.<allowlisted>``.
 
     Raises:
-        RawSqlForbidden: the statement form is not on the allowlist (fail closed).
+        RawSqlForbidden: the statement form / an expression is not permitted (fail closed).
         ProceduralSqlForbidden: procedural / dynamic execution.
-        ProtectedTableViolation / AmbiguousDestructiveSql: as per the destructive analysis.
+        ProtectedTableViolation / AmbiguousDestructiveSql: per the destructive analysis.
     """
     if not sql or not sql.strip():
         return
@@ -726,22 +1134,34 @@ def assert_raw_sql_allowed(sql: str) -> None:
             continue
 
         _reject_procedural(tokens)
+        head = _leading(tokens, 4)
+        _reject_copy(tokens, head)
 
-        head = _leading(tokens, 2)
+        if _signature(tokens) in _RAW_SQL_TEMPLATES:
+            continue
+
+        if head[:1] and head[0] in ("SELECT", "WITH", "VALUES", "TABLE", "SET"):
+            raise RawSqlForbidden(
+                f"{head[0]} is not permitted in authored migration SQL (reviewed templates "
+                "only): a standalone read/CTE/VALUES can invoke arbitrary functions, casts, "
+                "operators, or view logic that static analysis cannot bound, and an arbitrary "
+                "SET can change role/search_path/session_replication_role. Fail closed."
+            )
+
         if not any(head[: len(allowed)] == allowed for allowed in RAW_SQL_ALLOWLIST):
             form = " ".join(head) if head else "<unrecognized>"
             raise RawSqlForbidden(
-                f"raw SQL statement form {form!r} is not permitted in an ordinary "
-                "migration (fail closed). Schema changes (CREATE TABLE, ALTER TABLE, type "
-                "changes) MUST use Alembic/SQLAlchemy operations so that the "
-                "fixed-precision money policy (SIXEYES-DATA-DB-001 §7) and the "
-                "timezone-aware UTC policy (§6) are enforced against typed columns. Raw "
-                "DDL bypasses both. Permitted raw forms are limited to safe data "
-                "statements and index operations; see docs/MIGRATION_POLICY.md."
+                f"raw SQL statement form {form!r} is not permitted in an ordinary migration "
+                "(fail closed). Schema changes (CREATE TABLE, ALTER TABLE, type changes) MUST "
+                "use Alembic/SQLAlchemy operations so that the fixed-precision money policy "
+                "(SIXEYES-DATA-DB-001 §7) and the timezone-aware UTC policy (§6) are enforced "
+                "against typed columns; see docs/MIGRATION_POLICY.md."
             )
 
-        # Allowlisted form: still subject to the full destructive analysis (e.g. a
-        # permitted DELETE must still not target a protected table).
+        # Permitted form: refuse view-reading subqueries and every expression execution
+        # vector, then run the full destructive/append-only analysis.
+        _reject_subquery(tokens, head)
+        _reject_unsafe_expressions(tokens, head)
         _analyze_statement(tokens)
 
 
