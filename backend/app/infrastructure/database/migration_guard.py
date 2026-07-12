@@ -54,6 +54,7 @@ from typing import TYPE_CHECKING, Final
 
 from app.infrastructure.database.protected_tables import (
     PROTECTED_SCHEMAS,
+    is_append_only,
     is_protected,
     is_protected_schema,
 )
@@ -195,9 +196,7 @@ def tokenize(sql: str) -> list[Token]:
                 buf.append(sql[i])
                 i += 1
             if not closed:
-                raise SqlTokenizeError(
-                    "unterminated quoted identifier; rejected (fail closed)"
-                )
+                raise SqlTokenizeError("unterminated quoted identifier; rejected (fail closed)")
             i += 1
             tokens.append(Token(WORD, "".join(buf), quoted=True))
             continue
@@ -432,9 +431,7 @@ def _analyze_alter_table(tokens: list[Token]) -> None:
             break
 
     if action is None:
-        raise AmbiguousDestructiveSql(
-            "ALTER TABLE with no parsable action; rejected (fail closed)"
-        )
+        raise AmbiguousDestructiveSql("ALTER TABLE with no parsable action; rejected (fail closed)")
 
     for name in names:
         if is_protected(name) and action not in PROTECTED_ALTER_ALLOWLIST:
@@ -462,8 +459,7 @@ def _reject_move_into_protected(tokens: list[Token], i: int, action: str) -> Non
                 new_name, _ = _parse_qualified_name(tokens, index + 1)
                 if new_name is None:
                     raise AmbiguousDestructiveSql(
-                        "ALTER TABLE ... RENAME TO has an unparsable target; "
-                        "rejected (fail closed)"
+                        "ALTER TABLE ... RENAME TO has an unparsable target; rejected (fail closed)"
                     )
                 if is_protected(new_name):
                     raise ProtectedTableViolation(
@@ -511,6 +507,117 @@ def _reject_procedural(tokens: list[Token]) -> None:
             )
 
 
+def _reject_append_only(target: str, what: str) -> None:
+    if is_append_only(target):
+        raise ProtectedTableViolation(
+            f"{what} performs in-place mutation of append-only table {target!r}. Forbidden "
+            "in an ordinary migration (SIXEYES-DATA-DB-001 §8): append-only history is "
+            "corrected only by new versions or compensating records, never mutated, "
+            "deleted, or replaced in place. Plain INSERT (and ON CONFLICT DO NOTHING) is "
+            "the supported append. See docs/MIGRATION_POLICY.md."
+        )
+
+
+def _keyword_index(tokens: list[Token], word: str, start: int = 0) -> int | None:
+    for index in range(start, len(tokens)):
+        if _is_keyword(tokens[index], word):
+            return index
+    return None
+
+
+def _target_after(tokens: list[Token], start: int) -> str:
+    """Parse a table target at ``start``, honouring a leading ``ONLY``. Fail closed."""
+    i = start
+    if i < len(tokens) and _is_keyword(tokens[i], "ONLY"):
+        i += 1
+    name, _ = _parse_qualified_name(tokens, i)
+    if name is None:
+        raise AmbiguousDestructiveSql(
+            "an in-place-mutation statement has a table target that could not be parsed; "
+            "rejected (fail closed)."
+        )
+    return name
+
+
+def _insert_has_conflict_do_update(tokens: list[Token]) -> bool:
+    """True for ``INSERT ... ON CONFLICT ... DO UPDATE`` (an in-place upsert)."""
+    words = _keywords(tokens)
+    for index, word in enumerate(words):
+        if word == "CONFLICT":
+            do_index = _next_keyword_index(words, "DO", index + 1)
+            if do_index is not None:
+                after = words[do_index + 1] if do_index + 1 < len(words) else None
+                return after == "UPDATE"
+    return False
+
+
+def _next_keyword_index(words: list[str | None], word: str, start: int) -> int | None:
+    for index in range(start, len(words)):
+        if words[index] == word:
+            return index
+    return None
+
+
+def _analyze_in_place_mutation(tokens: list[Token], head: tuple[str, ...]) -> None:
+    """Reject in-place mutation of an append-only table (SIXEYES-DATA-DB-001 §8).
+
+    Covers UPDATE, MERGE, INSERT ... ON CONFLICT DO UPDATE, and COPY. Plain INSERT and
+    ON CONFLICT DO NOTHING are appends and remain allowed. The *write target* governs:
+    ``UPDATE t SET ... FROM audit_events`` writes ``t`` and only reads ``audit_events``.
+    """
+    if not head:
+        return
+    verb = head[0]
+
+    if verb == "UPDATE":
+        _reject_append_only(_target_after(tokens, 1), "UPDATE")
+        return
+
+    if verb == "MERGE":
+        into = _keyword_index(tokens, "INTO")
+        if into is None:
+            raise AmbiguousDestructiveSql("MERGE without INTO; rejected (fail closed).")
+        # MERGE's purpose is conditional UPDATE/DELETE; refuse it on an append-only table
+        # outright rather than parse its WHEN clauses (fail closed on ambiguity).
+        _reject_append_only(_target_after(tokens, into + 1), "MERGE")
+        return
+
+    if verb == "COPY":
+        if _copy_from_or_to_program(tokens):
+            raise ProceduralSqlForbidden(
+                "COPY ... FROM/TO PROGRAM executes an arbitrary shell command and is "
+                "refused in an ordinary migration (dynamic execution; fail closed)."
+            )
+        # COPY into a table is a bulk load that bypasses the typed column checks; refuse it
+        # when it targets protected data. `COPY (SELECT ...) TO` reads and has no table
+        # target here (starts with '('), so it is not caught as a write.
+        if not (len(tokens) > 1 and tokens[1].kind == PUNCT and tokens[1].value == "("):
+            target = _target_after(tokens, 1)
+            if is_protected(target):
+                raise ProtectedTableViolation(
+                    f"COPY into protected table {target!r} is forbidden in an ordinary "
+                    "migration: it bypasses the typed money/UTC column checks and can "
+                    "replace append-only data. See docs/MIGRATION_POLICY.md."
+                )
+        return
+
+    if verb == "INSERT" and _insert_has_conflict_do_update(tokens):
+        into = _keyword_index(tokens, "INTO")
+        if into is None:
+            raise AmbiguousDestructiveSql("INSERT without INTO; rejected (fail closed).")
+        _reject_append_only(_target_after(tokens, into + 1), "INSERT ... ON CONFLICT DO UPDATE")
+
+
+def _copy_from_or_to_program(tokens: list[Token]) -> bool:
+    words = _keywords(tokens)
+    for index, word in enumerate(words):
+        if word in ("FROM", "TO"):
+            nxt = words[index + 1] if index + 1 < len(words) else None
+            if nxt == "PROGRAM":
+                return True
+    return False
+
+
 def _analyze_statement(tokens: list[Token]) -> None:
     if not tokens:
         return
@@ -529,6 +636,9 @@ def _analyze_statement(tokens: list[Token]) -> None:
                 "docs/MIGRATION_POLICY.md."
             )
 
+    # In-place mutation of append-only tables (§8) — UPDATE / MERGE / upsert / COPY.
+    _analyze_in_place_mutation(tokens, head)
+
     if not _has_destructive_construct(tokens):
         return
 
@@ -545,8 +655,10 @@ def _analyze_statement(tokens: list[Token]) -> None:
         return
 
     if head[:2] == ("DELETE", "FROM"):
+        # DELETE is in-place removal (§8 append-only concern), not destruction (§11): it
+        # is rejected on the append-only tier, permitting DELETE on mutable-state tables.
         for name in _parse_table_list(tokens, 2)[0]:
-            _reject_protected(name, "DELETE FROM")
+            _reject_append_only(name, "DELETE FROM")
         return
 
     if head[:2] == ("ALTER", "TABLE"):
