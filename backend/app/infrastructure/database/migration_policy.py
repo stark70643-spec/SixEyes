@@ -82,18 +82,90 @@ SAFE_OPS: frozenset[str] = frozenset(
         "create_primary_key",
         "create_table_comment",
         "bulk_insert",
-        "get_bind",
-        "get_context",
     }
 )
 
 #: Ops handled by dedicated logic.
 SPECIAL_OPS: frozenset[str] = frozenset({"execute", "batch_alter_table"})
 
+#: Bind/connection accessors — grabbing the raw connection is an escape hatch around the
+#: typed operations and the raw-SQL policy (F3). `get_context` also enables non-deterministic
+#: dialect branching (§11). Both are refused.
+BIND_OPS: frozenset[str] = frozenset({"get_bind", "get_context"})
+
 KNOWN_OPS: frozenset[str] = frozenset(DESTRUCTIVE_OPS) | SAFE_OPS | SPECIAL_OPS
 
 #: Batch operations permitted on a protected table (additive only).
 SAFE_BATCH_PREFIXES: tuple[str, ...] = ("add_", "create_")
+
+# --- F3: imports, dynamic execution, bind escape, indirection ---------------
+
+#: Migrations may import ONLY these exact modules (not "any sqlalchemy/alembic submodule").
+ALLOWED_MODULES: frozenset[str] = frozenset(
+    {
+        "__future__",
+        "typing",
+        "collections",
+        "collections.abc",
+        "decimal",
+        "datetime",
+        "uuid",
+        "sqlalchemy",
+        "sqlalchemy.dialects",
+        "sqlalchemy.dialects.postgresql",
+        "sqlalchemy.types",
+        "sqlalchemy.sql",
+        "alembic",
+        "alembic.op",
+    }
+)
+
+#: Symbols refused even from an allowed module: engine/connection factories are a direct
+#: bind-escape vector.
+DENIED_IMPORT_SYMBOLS: frozenset[str] = frozenset(
+    {"create_engine", "create_async_engine", "create_mock_engine", "engine_from_config"}
+)
+
+#: Dynamic-dispatch / reflection builtins — refused wherever their name is referenced.
+DYNAMIC_BUILTINS: frozenset[str] = frozenset(
+    {
+        "eval",
+        "exec",
+        "compile",
+        "__import__",
+        "getattr",
+        "setattr",
+        "delattr",
+        "globals",
+        "locals",
+        "vars",
+    }
+)
+
+#: Side-effectful builtins that have no place in a deterministic migration.
+SIDE_EFFECT_BUILTINS: frozenset[str] = frozenset({"open", "breakpoint", "input", "exit", "quit"})
+
+#: Connection/cursor methods; a call to any of these on a non-``op`` receiver is a bind
+#: escape. (``op.execute`` is the one legitimate ``execute`` and is routed to the raw-SQL
+#: policy instead.)
+BIND_ESCAPE_METHODS: frozenset[str] = frozenset(
+    {
+        "execute",
+        "exec_driver_sql",
+        "executemany",
+        "cursor",
+        "raw_connection",
+        "connect",
+        "execution_options",
+        "scalar",
+        "scalars",
+        "mappings",
+    }
+)
+
+
+def _is_dunder(name: str) -> bool:
+    return len(name) > 4 and name.startswith("__") and name.endswith("__")
 
 
 @dataclass(frozen=True)
@@ -136,10 +208,26 @@ class _MigrationChecker(ast.NodeVisitor):
         self.op_names: set[str] = set()
         # names bound to a SQLAlchemy-ish module (sa, sqlalchemy, postgresql, ...)
         self.module_names: set[str] = set()
+        # names bound to the `alembic` module (for alembic.op.<method> resolution)
+        self.alembic_names: set[str] = set()
+        # names bound to the `alembic.op` module (import alembic.op as ao -> ao.<method>)
+        self.op_module_names: set[str] = set()
+        # local name -> canonical op method (from alembic.op import drop_table as dt)
+        self.op_bound_methods: dict[str, str] = {}
         # local name -> canonical SQLAlchemy type name (Float, DateTime, Numeric, ...)
         self.type_names: dict[str, str] = {}
         # batch context variable -> table it was opened on (None = unresolved)
         self.batch_tables: dict[str, str | None] = {}
+
+    def _is_trusted_name(self, name: str) -> bool:
+        """True if ``name`` is a tracked alias whose meaning the checker relies on."""
+        return (
+            name in self.op_names
+            or name in self.module_names
+            or name in self.alembic_names
+            or name in self.op_module_names
+            or name in self.op_bound_methods
+        )
 
     # -- reporting -----------------------------------------------------------
 
@@ -157,22 +245,87 @@ class _MigrationChecker(ast.NodeVisitor):
 
     def visit_Import(self, node: ast.Import) -> None:
         for alias in node.names:
-            root = alias.name.split(".")[0]
-            if root in ("sqlalchemy", "alembic"):
-                self.module_names.add(alias.asname or root)
+            module = alias.name
+            if module not in ALLOWED_MODULES:
+                self._add(
+                    node,
+                    "FORBIDDEN_IMPORT",
+                    f"import of {module!r} is not permitted in a migration. Ordinary "
+                    "migrations may import only Alembic op, SQLAlchemy, and a small set of "
+                    "stdlib modules; database drivers, subprocess/os, importlib, ctypes and "
+                    "similar are refused (fail closed).",
+                )
+                continue
+            # `import X.Y [as z]` binds `z` (if aliased) else the root package name `X`.
+            bound = alias.asname or module.split(".")[0]
+            root = module.split(".")[0]
+            if root == "sqlalchemy":
+                self.module_names.add(bound)
+            if module == "alembic":
+                self.alembic_names.add(bound)
+            elif module == "alembic.op":
+                # `import alembic.op` (no alias) binds `alembic`; `... as ao` binds `ao`.
+                if alias.asname:
+                    self.op_module_names.add(alias.asname)
+                else:
+                    self.alembic_names.add("alembic")
         self.generic_visit(node)
 
     def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
         module = node.module or ""
+        if node.level > 0:
+            self._add(
+                node,
+                "FORBIDDEN_IMPORT",
+                "relative imports are not permitted in a migration (fail closed).",
+            )
+            return
+        if any(alias.name == "*" for alias in node.names):
+            self._add(
+                node,
+                "FORBIDDEN_IMPORT",
+                f"`from {module} import *` is not permitted: a star import defeats symbol "
+                "tracking and hides what a migration can call (fail closed).",
+            )
+            return
+        if module not in ALLOWED_MODULES:
+            self._add(
+                node,
+                "FORBIDDEN_IMPORT",
+                f"import from {module!r} is not permitted in a migration (fail closed).",
+            )
+            return
+
         for alias in node.names:
             local = alias.asname or alias.name
 
-            if module == "alembic" and alias.name == "op":
-                self.op_names.add(local)
+            if alias.name in DENIED_IMPORT_SYMBOLS:
+                self._add(
+                    node,
+                    "FORBIDDEN_IMPORT",
+                    f"importing {alias.name!r} is refused: engine/connection factories are a "
+                    "bind-escape around the typed operations (fail closed).",
+                )
+                continue
+
+            if module == "alembic":
+                if alias.name == "op":
+                    self.op_names.add(local)
+                else:
+                    self._add(
+                        node,
+                        "FORBIDDEN_IMPORT",
+                        f"`from alembic import {alias.name}` is not permitted; a migration "
+                        "uses only `op` (fail closed).",
+                    )
+                continue
+
+            if module == "alembic.op":
+                # e.g. `from alembic.op import drop_table as dt` -> dt maps to drop_table.
+                self.op_bound_methods[local] = alias.name
                 continue
 
             if module.startswith("sqlalchemy"):
-                # a submodule (e.g. `from sqlalchemy.dialects import postgresql`)
                 if alias.name in ("dialects", "postgresql", "types", "sql"):
                     self.module_names.add(local)
                 else:
@@ -186,6 +339,16 @@ class _MigrationChecker(ast.NodeVisitor):
         resolved = self._resolve_type(node.value)
         for target in node.targets:
             if not isinstance(target, ast.Name):
+                continue
+            # Rebinding an already-trusted alias (op, sa, ao, an imported op-method, ...)
+            # subverts the checker's assumptions. Refuse it (fail closed).
+            if self._is_trusted_name(target.id):
+                self._add(
+                    node,
+                    "TRUSTED_REBIND",
+                    f"rebinding the trusted alias {target.id!r} is not permitted: it would "
+                    "let a migration point a checked name at arbitrary code (fail closed).",
+                )
                 continue
             if resolved is not None:
                 # e.g. MoneyType = sa.Float
@@ -217,12 +380,26 @@ class _MigrationChecker(ast.NodeVisitor):
     # -- Alembic op resolution ----------------------------------------------
 
     def _op_call_name(self, node: ast.Call) -> str | None:
-        """Return the Alembic operation name if this call targets the op object."""
+        """Return the Alembic operation name if this call targets the op object.
+
+        Resolves ``op.method`` (op bound name), ``ao.method`` (``import alembic.op as ao``),
+        and ``alembic.op.method`` (``import alembic``) so none of these bypass the checks.
+        """
         func = node.func
+        if not isinstance(func, ast.Attribute):
+            return None
+        base = func.value
+        # op.method  /  ao.method
+        if isinstance(base, ast.Name) and (
+            base.id in self.op_names or base.id in self.op_module_names
+        ):
+            return func.attr
+        # alembic.op.method
         if (
-            isinstance(func, ast.Attribute)
-            and isinstance(func.value, ast.Name)
-            and func.value.id in self.op_names
+            isinstance(base, ast.Attribute)
+            and base.attr == "op"
+            and isinstance(base.value, ast.Name)
+            and base.value.id in self.alembic_names
         ):
             return func.attr
         return None
@@ -275,7 +452,66 @@ class _MigrationChecker(ast.NodeVisitor):
 
         self.generic_visit(node)
 
+    def _visit_args_only(self, node: ast.Call) -> None:
+        """Recurse into a call's arguments but NOT its ``func``.
+
+        A recognized trusted call (op.method, a dynamic builtin, ...) has already been
+        judged; visiting its ``func`` would make :meth:`visit_Attribute` / :meth:`visit_Name`
+        re-flag the *direct* callable as an escaping reference. Arguments are still walked so
+        a nested ``eval``/``op.drop_table`` inside them is caught.
+        """
+        for arg in node.args:
+            self.visit(arg)
+        for keyword in node.keywords:
+            self.visit(keyword.value)
+
     def visit_Call(self, node: ast.Call) -> None:
+        func = node.func
+
+        # --- dunder reflection: op.__getattribute__(...), object.__getattribute__(op, ...)
+        if isinstance(func, ast.Attribute) and _is_dunder(func.attr):
+            self._add(
+                node,
+                "DYNAMIC_EXECUTION",
+                f"dunder attribute call {func.attr!r} is refused: reflection can dispatch a "
+                "forbidden operation dynamically (fail closed).",
+            )
+            self._visit_args_only(node)
+            return
+
+        # --- dynamic / side-effect builtins invoked directly: eval(...), open(...), ...
+        if isinstance(func, ast.Name):
+            if func.id in DYNAMIC_BUILTINS or func.id == "__builtins__":
+                self._add(
+                    node,
+                    "DYNAMIC_EXECUTION",
+                    f"{func.id}(...) is refused in a migration: dynamic execution / reflection "
+                    "cannot be checked against policy (fail closed).",
+                )
+                self._visit_args_only(node)
+                return
+            if func.id in SIDE_EFFECT_BUILTINS:
+                self._add(
+                    node,
+                    "FORBIDDEN_BUILTIN",
+                    f"{func.id}(...) is a side-effectful builtin with no place in a "
+                    "deterministic migration (fail closed).",
+                )
+                self._visit_args_only(node)
+                return
+            # --- bare op-method call: drop_table("x")  (from alembic.op import drop_table)
+            if func.id in self.op_bound_methods:
+                self._check_op_call(node, self.op_bound_methods[func.id])
+                self._visit_args_only(node)
+                return
+
+        # --- op.method / ao.method / alembic.op.method ---
+        op_name = self._op_call_name(node)
+        if op_name is not None:
+            self._check_op_call(node, op_name)
+            self._visit_args_only(node)
+            return
+
         # --- batch_op.<operation>(...) ---
         batch = self._batch_call(node)
         if batch is not None:
@@ -295,36 +531,92 @@ class _MigrationChecker(ast.NodeVisitor):
                     f"{table!r} is forbidden. Only additive batch operations "
                     "(add_*/create_*) are permitted (SIXEYES-DATA-DB-001 §11/§8).",
                 )
+            self._visit_args_only(node)
+            return
 
-        # --- op.<operation>(...) ---
-        op_name = self._op_call_name(node)
-        if op_name is not None:
-            self._check_op_call(node, op_name)
-
-        # --- getattr(op, "...")(...) — an unresolvable operation style ---
-        if (
-            isinstance(node.func, ast.Call)
-            and isinstance(node.func.func, ast.Name)
-            and node.func.func.id == "getattr"
-            and node.func.args
-        ):
-            first = node.func.args[0]
-            if isinstance(first, ast.Name) and first.id in self.op_names:
-                self._add(
-                    node,
-                    "UNKNOWN_OP_STYLE",
-                    "Alembic operation invoked dynamically via getattr(); it cannot be "
-                    "checked against policy; rejected (fail closed).",
-                )
+        # --- bind escape: conn.execute(...), op.get_bind().execute(...), .cursor(), ... ---
+        # (op.execute was already handled by _op_call_name above and returned.)
+        if isinstance(func, ast.Attribute) and func.attr in BIND_ESCAPE_METHODS:
+            self._add(
+                node,
+                "BIND_EXECUTION",
+                f".{func.attr}(...) reaches the raw database connection, bypassing the typed "
+                "operations and the raw-SQL policy. Data changes use op.bulk_insert / a "
+                "reviewed op.execute; the bind is not accessible (fail closed).",
+            )
+            self._visit_args_only(node)
+            return
 
         # --- Column(...) type policy ---
-        resolved_call = self._resolve_type(node.func)
+        resolved_call = self._resolve_type(func)
         if resolved_call == "Column":
             self._check_column(node)
 
         self.generic_visit(node)
 
+    def visit_Attribute(self, node: ast.Attribute) -> None:
+        # Any dunder attribute *access* (not just calls) is reflection — refuse it.
+        if _is_dunder(node.attr):
+            self._add(
+                node,
+                "DYNAMIC_EXECUTION",
+                f"dunder attribute access {node.attr!r} is refused (reflection; fail closed).",
+            )
+            self.generic_visit(node)
+            return
+        # A tracked op referenced as `op.<x>` anywhere other than a direct call is an escape
+        # (visit_Call consumes direct-call funcs, so reaching here means indirection).
+        if isinstance(node.value, ast.Name) and node.value.id in self.op_names:
+            if node.attr in BIND_OPS:
+                self._add(
+                    node,
+                    "BIND_EXECUTION",
+                    f"op.{node.attr} accesses the raw database connection; refused (fail closed).",
+                )
+            else:
+                self._add(
+                    node,
+                    "UNKNOWN_OP_STYLE",
+                    f"op.{node.attr} is referenced outside a direct call; a migration may not "
+                    "capture or indirect an Alembic operation (fail closed).",
+                )
+        self.generic_visit(node)
+
+    def visit_Name(self, node: ast.Name) -> None:
+        if not isinstance(node.ctx, ast.Load):
+            return
+        if node.id in DYNAMIC_BUILTINS or node.id == "__builtins__":
+            self._add(
+                node,
+                "DYNAMIC_EXECUTION",
+                f"{node.id} is referenced: dynamic execution / reflection is refused "
+                "(fail closed).",
+            )
+        elif node.id in SIDE_EFFECT_BUILTINS:
+            self._add(
+                node,
+                "FORBIDDEN_BUILTIN",
+                f"{node.id} is a side-effectful builtin; refused (fail closed).",
+            )
+        elif node.id in self.op_bound_methods or node.id in self.op_module_names:
+            self._add(
+                node,
+                "UNKNOWN_OP_STYLE",
+                f"{node.id!r} (an Alembic operation) is referenced outside a direct call; "
+                "capturing or indirecting an operation is refused (fail closed).",
+            )
+
     def _check_op_call(self, node: ast.Call, op_name: str) -> None:
+        if op_name in BIND_OPS:
+            self._add(
+                node,
+                "BIND_EXECUTION",
+                f"op.{op_name}() reaches the raw database connection, an escape hatch around "
+                "the typed operations and the raw-SQL policy. Data changes use "
+                "op.bulk_insert / a reviewed op.execute (fail closed).",
+            )
+            return
+
         if op_name == "execute":
             self._check_execute(node)
             return

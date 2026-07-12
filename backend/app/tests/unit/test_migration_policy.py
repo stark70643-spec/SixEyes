@@ -353,14 +353,16 @@ def upgrade() -> None:
     assert check_source(source, "m.py") == []
 
 
-def test_regression_unknown_op_style_fails_closed() -> None:
+def test_regression_getattr_op_dispatch_is_dynamic_execution() -> None:
+    # Rev4 F3: getattr-based dispatch is refused as DYNAMIC_EXECUTION (reflection), not
+    # merely UNKNOWN_OP_STYLE — the mechanism, not just the operation, is the problem.
     source = """
 from alembic import op
 
 def upgrade() -> None:
     getattr(op, "drop_table")("audit_events")
 """
-    assert any(v.rule == "UNKNOWN_OP_STYLE" for v in check_source(source, "m.py"))
+    assert any(v.rule == "DYNAMIC_EXECUTION" for v in check_source(source, "m.py"))
 
 
 def test_regression_unrecognized_operation_name_fails_closed() -> None:
@@ -464,10 +466,12 @@ def upgrade() -> None:
 
 
 def test_unresolvable_type_on_a_policy_relevant_column_fails_closed() -> None:
+    # `WeirdType` is an undefined bare name (no import): the money/UTC checker cannot
+    # resolve it to a canonical type, so a monetary column fails closed. (A non-allowlisted
+    # import would separately be FORBIDDEN_IMPORT; this isolates UNRESOLVED_TYPE.)
     source = """
 import sqlalchemy as sa
 from alembic import op
-from mylib import WeirdType
 
 def upgrade() -> None:
     op.create_table("t", sa.Column("price", WeirdType()))
@@ -490,5 +494,130 @@ def upgrade() -> None:
         sa.Column("currency", sa.Text(), nullable=False),
         sa.Column("created_at", DT(timezone=True), nullable=False),
     )
+"""
+    assert check_source(source, "m.py") == []
+
+
+# ---------------------------------------------------------------------------
+# Rev4 Finding 3: imports, bind escape, dynamic execution, indirection
+# Every case is a permanent parametrized regression; the expected rule must be present.
+# ---------------------------------------------------------------------------
+
+_HEAD = "from alembic import op\nimport sqlalchemy as sa\n"
+
+
+def _body(stmt: str, extra_import: str = "") -> str:
+    return _HEAD + extra_import + "\n\ndef upgrade() -> None:\n    " + stmt + "\n"
+
+
+F3_REJECTIONS = [
+    # (statement, extra_import, expected_rule)
+    ("import psycopg2", "", "FORBIDDEN_IMPORT"),
+    ("import psycopg", "", "FORBIDDEN_IMPORT"),
+    ("import asyncpg", "", "FORBIDDEN_IMPORT"),
+    ("import sqlite3", "", "FORBIDDEN_IMPORT"),
+    ("import subprocess", "", "FORBIDDEN_IMPORT"),
+    ("import os", "", "FORBIDDEN_IMPORT"),
+    ("import sys", "", "FORBIDDEN_IMPORT"),
+    ("import socket", "", "FORBIDDEN_IMPORT"),
+    ("import shutil", "", "FORBIDDEN_IMPORT"),
+    ("import importlib", "", "FORBIDDEN_IMPORT"),
+    ("from ctypes import CDLL", "", "FORBIDDEN_IMPORT"),
+    ("from importlib import import_module", "", "FORBIDDEN_IMPORT"),
+    ("from app.models import X", "", "FORBIDDEN_IMPORT"),
+    ("from . import models", "", "FORBIDDEN_IMPORT"),
+    ("import sqlalchemy.orm", "", "FORBIDDEN_IMPORT"),
+    ("from sqlalchemy.engine import create_engine", "", "FORBIDDEN_IMPORT"),
+    ("from sqlalchemy import create_engine", "", "FORBIDDEN_IMPORT"),
+    ("from alembic import context", "", "FORBIDDEN_IMPORT"),
+    ("from alembic.op import *", "", "FORBIDDEN_IMPORT"),
+    ("from sqlalchemy import *", "", "FORBIDDEN_IMPORT"),
+    # dynamic execution / reflection
+    ('eval("1")', "", "DYNAMIC_EXECUTION"),
+    ('exec("x")', "", "DYNAMIC_EXECUTION"),
+    ('compile("x", "<s>", "exec")', "", "DYNAMIC_EXECUTION"),
+    ('__import__("psycopg2")', "", "DYNAMIC_EXECUTION"),
+    ('getattr(op, "drop_table")("audit_events")', "", "DYNAMIC_EXECUTION"),
+    ("g = eval", "", "DYNAMIC_EXECUTION"),
+    ("g = getattr", "", "DYNAMIC_EXECUTION"),
+    ("getattr(sa, 'create_engine')()", "", "DYNAMIC_EXECUTION"),
+    ("globals()", "", "DYNAMIC_EXECUTION"),
+    ('setattr(op, "x", 1)', "", "DYNAMIC_EXECUTION"),
+    ('op.__getattribute__("drop_table")("audit_events")', "", "DYNAMIC_EXECUTION"),
+    ('object.__getattribute__(op, "drop_table")("audit_events")', "", "DYNAMIC_EXECUTION"),
+    ('__builtins__["eval"]("x")', "", "DYNAMIC_EXECUTION"),
+    ('__builtins__.eval("x")', "", "DYNAMIC_EXECUTION"),
+    # side-effect builtins
+    ('open("/etc/passwd")', "", "FORBIDDEN_BUILTIN"),
+    ("breakpoint()", "", "FORBIDDEN_BUILTIN"),
+    ("input()", "", "FORBIDDEN_BUILTIN"),
+    ("exit(0)", "", "FORBIDDEN_BUILTIN"),
+    ("quit()", "", "FORBIDDEN_BUILTIN"),
+    # bind escape
+    ("op.get_bind()", "", "BIND_EXECUTION"),
+    ("op.get_context()", "", "BIND_EXECUTION"),
+    ('op.get_bind().execute("x")', "", "BIND_EXECUTION"),
+    ('op.get_bind().exec_driver_sql("x")', "", "BIND_EXECUTION"),
+    ('op.get_bind().connection.cursor().execute("x")', "", "BIND_EXECUTION"),
+    ("op.get_bind().engine.raw_connection()", "", "BIND_EXECUTION"),
+    ("f = op.get_bind", "", "BIND_EXECUTION"),
+    ("gb()", "from alembic.op import get_bind as gb\n", "BIND_EXECUTION"),
+    # op indirection / escape
+    ("f = op.execute", "", "UNKNOWN_OP_STYLE"),
+    ("f = op.drop_table", "", "UNKNOWN_OP_STYLE"),
+    ("funcs = [op.drop_table]", "", "UNKNOWN_OP_STYLE"),
+    ('op.nuke_everything("audit_events")', "", "UNKNOWN_OP_STYLE"),
+    # rebinding trusted aliases
+    ("op = object()", "", "TRUSTED_REBIND"),
+    ("sa = object()", "", "TRUSTED_REBIND"),
+    ("ao = object()", "import alembic.op as ao\n", "TRUSTED_REBIND"),
+    ("drop_table = len", "from alembic.op import drop_table\n", "TRUSTED_REBIND"),
+    # alias-preserving op resolution routes to the protected-table check
+    ('alembic.op.drop_table("audit_events")', "import alembic\n", "PROTECTED_TABLE"),
+    ('ao.drop_table("audit_events")', "import alembic.op as ao\n", "PROTECTED_TABLE"),
+    ('drop_table("audit_events")', "from alembic.op import drop_table\n", "PROTECTED_TABLE"),
+    ('dt("audit_events")', "from alembic.op import drop_table as dt\n", "PROTECTED_TABLE"),
+    ('gb2("audit_events")', "from alembic.op import execute as gb2\n", "RAW_SQL_FORBIDDEN"),
+]
+
+
+@pytest.mark.parametrize("stmt, extra, rule", F3_REJECTIONS)
+def test_f3_rejections(stmt: str, extra: str, rule: str) -> None:
+    violations = check_source(_body(stmt, extra), "m.py")
+    assert any(v.rule == rule for v in violations), (rule, [str(v) for v in violations])
+
+
+F3_ACCEPTANCES = [
+    "import sqlalchemy as sa",
+    "from alembic import op",
+    "from alembic import op as operations",
+    "from __future__ import annotations",
+    "from sqlalchemy.dialects import postgresql",
+    "from sqlalchemy import Column, Numeric, DateTime",
+    "import decimal",
+    "from decimal import Decimal",
+    "import datetime",
+    "import uuid",
+    "from collections.abc import Sequence",
+]
+
+
+@pytest.mark.parametrize("import_line", F3_ACCEPTANCES)
+def test_f3_allowed_imports_do_not_trip_policy(import_line: str) -> None:
+    source = import_line + "\n\n\ndef upgrade() -> None:\n    pass\n"
+    assert check_source(source, "m.py") == []
+
+
+def test_f3_legit_op_alias_and_ops_are_clean() -> None:
+    source = """
+import sqlalchemy as sa
+from alembic import op
+
+def upgrade() -> None:
+    o = op
+    o.drop_table("signals")
+    op.create_table("t", sa.Column("id", sa.Uuid(), primary_key=True))
+    op.add_column("t", sa.Column("note", sa.Text()))
+    op.execute("SELECT 1")
 """
     assert check_source(source, "m.py") == []
