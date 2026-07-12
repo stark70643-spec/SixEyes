@@ -1,0 +1,110 @@
+SixEyes/
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── __init__.py
+│   │   ├── core/
+│   │   │   ├── __init__.py
+│   │   │   ├── clock.py
+│   │   │   ├── config.py
+│   │   │   ├── env_keys.py
+│   │   │   ├── errors.py
+│   │   │   ├── ids.py
+│   │   │   └── references.py
+│   │   ├── domain/
+│   │   │   ├── research/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── identity.py
+│   │   │   └── __init__.py
+│   │   ├── infrastructure/
+│   │   │   ├── database/
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── column_policy.py
+│   │   │   │   ├── migration_guard.py
+│   │   │   │   ├── migration_policy.py
+│   │   │   │   ├── migration_preflight.py
+│   │   │   │   ├── naming.py
+│   │   │   │   └── protected_tables.py
+│   │   │   ├── secrets/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── resolver.py
+│   │   │   └── __init__.py
+│   │   ├── models/
+│   │   │   └── __init__.py
+│   │   ├── repositories/
+│   │   │   └── __init__.py
+│   │   ├── schemas/
+│   │   │   └── __init__.py
+│   │   ├── services/
+│   │   │   └── __init__.py
+│   │   ├── tests/
+│   │   │   ├── architecture/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── test_research_id_guards.py
+│   │   │   ├── contract/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── test_research_identity_schema_parity.py
+│   │   │   ├── integration/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── test_migrations_postgres.py
+│   │   │   ├── unit/
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── test_clock.py
+│   │   │   │   ├── test_config.py
+│   │   │   │   ├── test_env_keys.py
+│   │   │   │   ├── test_ids.py
+│   │   │   │   ├── test_migration_config.py
+│   │   │   │   ├── test_migration_guard.py
+│   │   │   │   ├── test_migration_policy.py
+│   │   │   │   ├── test_migration_rawsql_policy.py
+│   │   │   │   ├── test_references.py
+│   │   │   │   └── test_research_identity.py
+│   │   │   └── __init__.py
+│   │   ├── workers/
+│   │   │   └── __init__.py
+│   │   └── __init__.py
+│   ├── migrations/
+│   │   ├── versions/
+│   │   │   └── 0001_baseline.py
+│   │   ├── env.py
+│   │   └── script.py.mako
+│   ├── alembic.ini
+│   ├── pyproject.toml
+│   └── uv.lock
+├── docs/
+│   ├── adr/
+│   │   ├── 0001-milestone-0-foundation-decisions.md
+│   │   └── ACR-0001-id-namespace-reconciliation.md
+│   ├── verification/
+│   │   ├── evidence/
+│   │   │   ├── phase02-compose-ps-after-restart.txt
+│   │   │   ├── phase02-compose-ps-before-restart.txt
+│   │   │   ├── phase02-persistence-proof.txt
+│   │   │   ├── phase02-service-logs-after-restart.txt
+│   │   │   └── phase02-service-logs.txt
+│   │   ├── DOCKER_VERIFICATION.md
+│   │   ├── PHASE_0_3_VERIFICATION.md
+│   │   ├── verify_migrations.sh
+│   │   └── verify_persistence.sh
+│   ├── ARCHITECTURE_LINKS.md
+│   └── MIGRATION_POLICY.md
+├── frontend/
+│   └── .gitkeep
+├── schemas/
+│   ├── .gitkeep
+│   └── research_identity.schema.json
+├── tools/
+│   ├── .gitkeep
+│   └── migration_check.py
+├── .editorconfig
+├── .env.example
+├── .gitignore
+├── .pre-commit-config.yaml
+├── BUILD_LOG.md
+├── CONTRIBUTING.md
+├── FILE_MANIFEST.json
+├── MILESTONE_0_CHECKLIST.md
+├── Makefile
+├── README.md
+├── TREE.txt
+└── docker-compose.yml

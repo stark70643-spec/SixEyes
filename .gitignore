@@ -1,0 +1,44 @@
+# --- Secrets (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+credentials/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# --- Dependency locks ARE tracked (do not ignore) ---
+# uv.lock and pnpm-lock.yaml are committed intentionally.
+
+# --- Local services / data ---
+.data/
+*.parquet
+minio-data/
+pgdata/
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/
+*.swp

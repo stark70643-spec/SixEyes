@@ -1,0 +1,484 @@
+"""End-to-end migration tests against a real PostgreSQL.
+
+Authority: `SIXEYES-DATA-DB-001 §11`.
+
+These prove the guard works **through the real machinery** — the static preflight, the
+offline (`--sql`) path, and the SQLAlchemy connection listener during an actual
+`alembic upgrade` — not by calling `assert_statement_allowed()` directly. A test that
+calls the guard function itself proves only that the function works; it does not prove
+the function is *wired in*. These tests wire a genuinely malicious revision into the
+revision graph and prove it is stopped, and that protected data survives untouched.
+
+They run against the **Phase 0.2 verified Docker stack** in an isolated throwaway
+database that is dropped afterwards. The Phase 0.2 application database, its data, and
+the persistence markers are never touched.
+"""
+
+from __future__ import annotations
+
+import io
+import os
+import uuid
+from collections.abc import Iterator
+from pathlib import Path
+
+import pytest
+import sqlalchemy as sa
+from alembic import command
+from alembic.config import Config
+
+pytestmark = [pytest.mark.integration]
+
+BACKEND_ROOT = Path(__file__).resolve().parents[3]
+ALEMBIC_INI = BACKEND_ROOT / "alembic.ini"
+VERSIONS_DIR = BACKEND_ROOT / "migrations" / "versions"
+
+#: Admin URL for the verified Phase 0.2 PostgreSQL. Never defaulted (no DSN in code).
+ADMIN_URL_ENV = "SIXEYES_TEST_POSTGRES_ADMIN_URL"
+
+#: A genuinely malicious revision: it truncates a protected audit table via raw SQL.
+MALICIOUS_REVISION = '''"""malicious test revision - must never be applied
+
+Revision ID: 9999_malicious
+Revises: 0001_baseline
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+
+from alembic import op
+
+revision: str = "9999_malicious"
+down_revision: str | None = "0001_baseline"
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
+
+
+def upgrade() -> None:
+    op.execute("TRUNCATE TABLE audit_events")
+
+
+def downgrade() -> None:
+    pass
+'''
+
+
+#: The Rev3 audit's procedural bypass, as a real revision. A previous guard emitted this.
+PROCEDURAL_REVISION = '''"""procedural malicious revision - must never be applied
+
+Revision ID: 9998_procedural
+Revises: 0001_baseline
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+
+from alembic import op
+
+revision: str = "9998_procedural"
+down_revision: str | None = "0001_baseline"
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
+
+
+def upgrade() -> None:
+    op.execute("DO $$ BEGIN EXECUTE \'TRUNCATE TABLE audit_events\'; END $$;")
+
+
+def downgrade() -> None:
+    pass
+'''
+
+
+def _admin_url() -> str:
+    url = os.environ.get(ADMIN_URL_ENV)
+    if not url:
+        pytest.skip(
+            f"{ADMIN_URL_ENV} is not set. Start the Phase 0.2 stack (`make up`) and "
+            "export an admin URL; see `make migration-test`."
+        )
+    return url
+
+
+@pytest.fixture
+def temp_database() -> Iterator[str]:
+    """Create an isolated throwaway database and drop it afterwards."""
+    admin_url = _admin_url()
+    db_name = f"sixeyes_migtest_{uuid.uuid4().hex[:12]}"
+
+    admin_engine = sa.create_engine(admin_url, isolation_level="AUTOCOMMIT")
+    with admin_engine.connect() as conn:
+        conn.execute(sa.text(f'CREATE DATABASE "{db_name}"'))
+    admin_engine.dispose()
+
+    target = sa.engine.make_url(admin_url).set(database=db_name)
+    try:
+        yield target.render_as_string(hide_password=False)
+    finally:
+        admin_engine = sa.create_engine(admin_url, isolation_level="AUTOCOMMIT")
+        with admin_engine.connect() as conn:
+            conn.execute(
+                sa.text(
+                    "SELECT pg_terminate_backend(pid) FROM pg_stat_activity "
+                    "WHERE datname = :db AND pid <> pg_backend_pid()"
+                ),
+                {"db": db_name},
+            )
+            conn.execute(sa.text(f'DROP DATABASE IF EXISTS "{db_name}"'))
+        admin_engine.dispose()
+
+
+@pytest.fixture
+def malicious_revision() -> Iterator[Path]:
+    """Write a malicious revision into the versions directory; remove it afterwards."""
+    path = VERSIONS_DIR / "9999_malicious.py"
+    path.write_text(MALICIOUS_REVISION, encoding="utf-8")
+    try:
+        yield path
+    finally:
+        path.unlink(missing_ok=True)
+
+
+def _cfg(database_url: str) -> Config:
+    """Alembic config pointed at the throwaway DB through the approved reference path."""
+    os.environ["SIXEYES_TEST_DB_URL"] = database_url
+    os.environ["SIXEYES_DATABASE__URL_REFERENCE"] = "env:SIXEYES_TEST_DB_URL"
+
+    cfg = Config(str(ALEMBIC_INI))
+    cfg.set_main_option("script_location", str(BACKEND_ROOT / "migrations"))
+    return cfg
+
+
+def _table_exists(url: str, table: str) -> bool:
+    engine = sa.create_engine(url)
+    try:
+        return bool(sa.inspect(engine).has_table(table))
+    finally:
+        engine.dispose()
+
+
+def _current_revision(url: str) -> str | None:
+    engine = sa.create_engine(url)
+    try:
+        if not sa.inspect(engine).has_table("alembic_version"):
+            return None
+        with engine.connect() as conn:
+            row = conn.execute(sa.text("SELECT version_num FROM alembic_version")).fetchone()
+        return None if row is None else str(row[0])
+    finally:
+        engine.dispose()
+
+
+def _seed_protected_table(url: str) -> None:
+    """Create a protected audit table with a row, OUTSIDE the migration machinery.
+
+    This is test setup, not a migration: it uses its own engine, so the migration guard
+    (which is installed on the migration engine) does not apply. It gives the malicious
+    revision something real to try to destroy.
+    """
+    engine = sa.create_engine(url)
+    try:
+        with engine.begin() as conn:
+            conn.execute(sa.text("CREATE TABLE audit_events (id text PRIMARY KEY)"))
+            conn.execute(sa.text("INSERT INTO audit_events (id) VALUES ('AUD-KEEPME')"))
+    finally:
+        engine.dispose()
+
+
+def _audit_rows(url: str) -> list[str]:
+    engine = sa.create_engine(url)
+    try:
+        with engine.connect() as conn:
+            rows = conn.execute(sa.text("SELECT id FROM audit_events ORDER BY id")).fetchall()
+        return [str(row[0]) for row in rows]
+    finally:
+        engine.dispose()
+
+
+# --- round-trip -------------------------------------------------------------
+
+
+def test_upgrade_head_creates_no_domain_tables(temp_database: str) -> None:
+    command.upgrade(_cfg(temp_database), "head")
+
+    assert _table_exists(temp_database, "alembic_version")
+    assert _current_revision(temp_database) == "0001_baseline"
+
+    engine = sa.create_engine(temp_database)
+    try:
+        tables = set(sa.inspect(engine).get_table_names())
+    finally:
+        engine.dispose()
+    assert tables == {"alembic_version"}, f"baseline must create no domain tables: {tables}"
+
+
+def test_downgrade_base_round_trip(temp_database: str) -> None:
+    cfg = _cfg(temp_database)
+    command.upgrade(cfg, "head")
+    assert _current_revision(temp_database) == "0001_baseline"
+
+    command.downgrade(cfg, "base")
+    assert _current_revision(temp_database) is None
+
+
+def test_second_upgrade_head_proves_repeatability(temp_database: str) -> None:
+    cfg = _cfg(temp_database)
+
+    command.upgrade(cfg, "head")
+    first = _current_revision(temp_database)
+
+    command.downgrade(cfg, "base")
+    assert _current_revision(temp_database) is None
+
+    command.upgrade(cfg, "head")
+    second = _current_revision(temp_database)
+
+    assert first == second == "0001_baseline"
+
+
+def test_upgrade_fails_closed_without_configuration(temp_database: str) -> None:
+    """With no database reference configured, the migration must fail, not guess."""
+    cfg = Config(str(ALEMBIC_INI))
+    cfg.set_main_option("script_location", str(BACKEND_ROOT / "migrations"))
+
+    saved = {
+        key: os.environ.pop(key, None)
+        for key in ("SIXEYES_DATABASE__URL_REFERENCE", "SIXEYES_TEST_DB_URL")
+    }
+    try:
+        with pytest.raises(Exception, match=r"(?i)database|config|reference|unresolved"):
+            command.upgrade(cfg, "head")
+    finally:
+        for key, value in saved.items():
+            if value is not None:
+                os.environ[key] = value
+
+
+# --- END-TO-END: a malicious revision is stopped by the real machinery -------
+
+
+def test_static_gate_rejects_malicious_revision(malicious_revision: Path) -> None:
+    """`make migration-check` (the static gate) rejects it."""
+    from app.infrastructure.database.migration_policy import check_directory
+
+    violations = check_directory(VERSIONS_DIR)
+    assert any(v.rule == "PROTECTED_TABLE" for v in violations), violations
+    assert any("9999_malicious" in v.path for v in violations)
+
+
+def test_offline_sql_mode_rejects_malicious_revision_before_emitting(
+    temp_database: str, malicious_revision: Path
+) -> None:
+    """`alembic upgrade --sql` must abort BEFORE emitting any destructive SQL."""
+    cfg = _cfg(temp_database)
+
+    with pytest.raises(Exception, match=r"(?i)policy|protected|audit") as exc:
+        command.upgrade(cfg, "head", sql=True)
+
+    assert "audit_events" in str(exc.value) or "policy" in str(exc.value).lower()
+
+
+def test_online_upgrade_rejects_malicious_revision_and_data_survives(
+    temp_database: str, malicious_revision: Path
+) -> None:
+    """The real `alembic upgrade` is blocked, and protected data is untouched.
+
+    This is the test that matters: it does not call the guard directly. It runs a real
+    online migration and proves the SQLAlchemy connection listener stops it, and that
+    the protected row is still there afterwards.
+    """
+    cfg = _cfg(temp_database)
+
+    # Baseline first, then plant a protected table with a row in it.
+    command.upgrade(cfg, "0001_baseline")
+    _seed_protected_table(temp_database)
+    assert _audit_rows(temp_database) == ["AUD-KEEPME"]
+
+    # The malicious revision (TRUNCATE audit_events) must be refused.
+    with pytest.raises(Exception, match=r"(?i)policy|protected|audit"):
+        command.upgrade(cfg, "head")
+
+    # The protected table and its data are unchanged.
+    assert _table_exists(temp_database, "audit_events")
+    assert _audit_rows(temp_database) == ["AUD-KEEPME"]
+
+    # The malicious revision was never stamped.
+    assert _current_revision(temp_database) == "0001_baseline"
+
+
+def test_runtime_listener_blocks_destructive_sql_on_a_live_connection(
+    temp_database: str,
+) -> None:
+    """The listener rejects destructive SQL on a real engine.
+
+    This tests the listener's *behaviour* in isolation. It deliberately does NOT claim to
+    prove wiring — attaching the listener by hand proves nothing about env.py. Wiring is
+    proven separately by `test_env_online_registers_and_invokes_the_guard_listener`, which
+    spies on the guard during a real `alembic upgrade` and requires env.py to have
+    registered it.
+    """
+    from app.infrastructure.database.migration_guard import (
+        ProtectedTableViolation,
+        guard_before_cursor_execute,
+    )
+
+    command.upgrade(_cfg(temp_database), "head")
+    _seed_protected_table(temp_database)
+
+    engine = sa.create_engine(temp_database)
+    sa.event.listen(engine, "before_cursor_execute", guard_before_cursor_execute)
+    try:
+        with pytest.raises(ProtectedTableViolation), engine.begin() as conn:
+            conn.execute(sa.text("TRUNCATE TABLE audit_events"))
+    finally:
+        engine.dispose()
+
+    assert _audit_rows(temp_database) == ["AUD-KEEPME"]
+
+
+# ---------------------------------------------------------------------------
+# Rev3: prove the wiring, not just the functions
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def procedural_revision() -> Iterator[Path]:
+    """Write the procedural malicious revision; remove it afterwards."""
+    path = VERSIONS_DIR / "9998_procedural.py"
+    path.write_text(PROCEDURAL_REVISION, encoding="utf-8")
+    try:
+        yield path
+    finally:
+        path.unlink(missing_ok=True)
+
+
+def _seed_protected_row(url: str) -> None:
+    """Create and populate a protected audit table with a row that must survive."""
+    engine = sa.create_engine(url)
+    try:
+        with engine.begin() as conn:
+            conn.execute(sa.text("CREATE TABLE IF NOT EXISTS audit_events (id TEXT PRIMARY KEY)"))
+            conn.execute(
+                sa.text("INSERT INTO audit_events (id) VALUES ('AUD-KEEPME') "
+                        "ON CONFLICT DO NOTHING")
+            )
+    finally:
+        engine.dispose()
+
+
+def _protected_row_present(url: str) -> bool:
+    engine = sa.create_engine(url)
+    try:
+        with engine.connect() as conn:
+            row = conn.execute(
+                sa.text("SELECT id FROM audit_events WHERE id = 'AUD-KEEPME'")
+            ).fetchone()
+            return row is not None
+    finally:
+        engine.dispose()
+
+
+def test_env_online_registers_and_invokes_the_guard_listener(
+    temp_database: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Prove run_migrations_online() actually installs the listener on Alembic's engine.
+
+    Previous revisions only proved the guard *function* worked, by attaching it manually
+    to a test engine. That proves nothing about env.py. Here the guard's own checker is
+    spied on, a **safe** real migration is run through Alembic, and the spy must fire —
+    which can only happen if env.py registered the listener on the engine it built.
+    """
+    from app.infrastructure.database import migration_guard
+
+    seen: list[str] = []
+    real = migration_guard.assert_statement_allowed
+
+    def spy(sql: str) -> None:
+        seen.append(sql)
+        real(sql)
+
+    monkeypatch.setattr(migration_guard, "assert_statement_allowed", spy)
+
+    cfg = _alembic_cfg(temp_database)
+    command.upgrade(cfg, "head")
+
+    assert seen, "env.py did not install the guard listener on the migration engine"
+    assert any("alembic_version" in sql.lower() for sql in seen), (
+        "the listener was installed but never saw the migration's own DDL"
+    )
+
+
+def test_online_listener_rejects_procedural_revision_and_data_survives(
+    temp_database: str, procedural_revision: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """With the static preflight disabled, the connection listener must still stop it.
+
+    The preflight would normally reject this revision before a connection is opened. That
+    is correct in production but means the preflight, not the listener, is doing the work.
+    Disabling the preflight isolates the listener and proves defence in depth: even if the
+    static gate were somehow bypassed, the statement never reaches the database.
+    """
+    from app.infrastructure.database import migration_preflight
+
+    cfg = _alembic_cfg(temp_database)
+    command.upgrade(cfg, "0001_baseline")
+    _seed_protected_row(temp_database)
+
+    monkeypatch.setattr(migration_preflight, "run_static_preflight", lambda *a, **k: None)
+
+    with pytest.raises(Exception, match=r"(?i)procedural|forbidden|protected"):
+        command.upgrade(cfg, "head")
+
+    assert _protected_row_present(temp_database), "protected audit row was destroyed"
+    assert _current_revision(temp_database) == "0001_baseline", (
+        "the malicious revision was stamped despite being rejected"
+    )
+
+
+def test_offline_emits_no_sql_when_the_migration_is_rejected(
+    temp_database: str, procedural_revision: Path
+) -> None:
+    """`--sql` must emit NOTHING when policy fails — not even partial output.
+
+    A previous revision generated the SQL straight to the output and inspected it
+    afterwards, by which time the destructive statement had already escaped. env.py now
+    buffers into a private StringIO, validates the complete text, and only then writes.
+    """
+    buffer = io.StringIO()
+    cfg = _alembic_cfg(temp_database)
+    cfg.output_buffer = buffer
+
+    with pytest.raises(Exception, match=r"(?i)procedural|forbidden|policy|protected"):
+        command.upgrade(cfg, "head", sql=True)
+
+    emitted = buffer.getvalue()
+    assert "TRUNCATE" not in emitted.upper(), f"destructive SQL escaped to output: {emitted!r}"
+    assert emitted == "", f"rejected migration emitted SQL: {emitted!r}"
+
+
+def test_offline_buffer_validates_before_emitting_even_without_preflight(
+    temp_database: str, procedural_revision: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Isolate the buffer: with preflight off, the buffered-SQL validation must still stop it."""
+    from app.infrastructure.database import migration_preflight
+
+    monkeypatch.setattr(migration_preflight, "run_static_preflight", lambda *a, **k: None)
+
+    buffer = io.StringIO()
+    cfg = _alembic_cfg(temp_database)
+    cfg.output_buffer = buffer
+
+    with pytest.raises(Exception, match=r"(?i)procedural|forbidden|protected"):
+        command.upgrade(cfg, "head", sql=True)
+
+    assert buffer.getvalue() == "", "SQL was emitted before validation completed"
+
+
+def test_static_gate_rejects_the_procedural_revision(procedural_revision: Path) -> None:
+    """`make migration-check` must reject it before it is ever run."""
+    from app.infrastructure.database.migration_policy import check_directory
+
+    violations = check_directory(VERSIONS_DIR)
+    assert any(v.rule == "PROCEDURAL_SQL" for v in violations), violations

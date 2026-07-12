@@ -1,0 +1,81 @@
+sixeyes-redis  | 1:C 12 Jul 2026 08:15:58.825 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sixeyes-redis  | 1:C 12 Jul 2026 08:15:58.825 * Redis version=7.4.1, bits=64, commit=00000000, modified=0, pid=1, just started
+sixeyes-redis  | 1:C 12 Jul 2026 08:15:58.825 * Configuration loaded
+sixeyes-redis  | 1:M 12 Jul 2026 08:15:58.826 * monotonic clock: POSIX clock_gettime
+sixeyes-redis  | 1:M 12 Jul 2026 08:15:58.827 * Running mode=standalone, port=6379.
+sixeyes-redis  | 1:M 12 Jul 2026 08:15:58.828 * Server initialized
+sixeyes-redis  | 1:M 12 Jul 2026 08:15:58.831 * Creating AOF base file appendonly.aof.1.base.rdb on server start
+sixeyes-redis  | 1:M 12 Jul 2026 08:15:58.844 * Creating AOF incr file appendonly.aof.1.incr.aof on server start
+sixeyes-redis  | 1:M 12 Jul 2026 08:15:58.844 * Ready to accept connections tcp
+sixeyes-minio  | INFO: Formatting 1st pool, 1 set(s), 1 drives per set.
+sixeyes-minio  | INFO: WARNING: Host local has more than 0 drives of set. A host failure will result in data becoming unavailable.
+sixeyes-postgres  | The files belonging to this database system will be owned by user "postgres".
+sixeyes-postgres  | This user must also own the server process.
+sixeyes-postgres  | 
+sixeyes-postgres  | The database cluster will be initialized with locale "en_US.utf8".
+sixeyes-postgres  | The default database encoding has accordingly been set to "UTF8".
+sixeyes-postgres  | The default text search configuration will be set to "english".
+sixeyes-postgres  | 
+sixeyes-postgres  | Data page checksums are disabled.
+sixeyes-postgres  | 
+sixeyes-minio     | MinIO Object Storage Server
+sixeyes-minio     | Copyright: 2015-2026 MinIO, Inc.
+sixeyes-minio     | License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+sixeyes-minio     | Version: RELEASE.2024-10-13T13-34-11Z (go1.22.8 linux/amd64)
+sixeyes-minio     | 
+sixeyes-minio     | API: http://172.18.0.3:9000  http://127.0.0.1:9000 
+sixeyes-postgres  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+sixeyes-postgres  | creating subdirectories ... ok
+sixeyes-postgres  | selecting dynamic shared memory implementation ... posix
+sixeyes-postgres  | selecting default max_connections ... 100
+sixeyes-postgres  | selecting default shared_buffers ... 128MB
+sixeyes-postgres  | selecting default time zone ... Etc/UTC
+sixeyes-postgres  | creating configuration files ... ok
+sixeyes-postgres  | running bootstrap script ... ok
+sixeyes-postgres  | performing post-bootstrap initialization ... ok
+sixeyes-postgres  | initdb: warning: enabling "trust" authentication for local connections
+sixeyes-minio     | WebUI: http://172.18.0.3:9001 http://127.0.0.1:9001  
+sixeyes-minio     | 
+sixeyes-minio     | Docs: https://docs.min.io
+sixeyes-postgres  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+sixeyes-postgres  | syncing data to disk ... ok
+sixeyes-postgres  | 
+sixeyes-postgres  | 
+sixeyes-postgres  | Success. You can now start the database server using:
+sixeyes-postgres  | 
+sixeyes-postgres  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+sixeyes-postgres  | 
+sixeyes-postgres  | waiting for server to start....2026-07-12 08:15:59.828 UTC [48] LOG:  starting PostgreSQL 16.4 (Debian 16.4-1.pgdg120+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+sixeyes-minio     | INFO: 
+sixeyes-minio     |  You are running an older version of MinIO released 10 months before the latest release 
+sixeyes-minio     |  Update: Run `mc admin update ALIAS` 
+sixeyes-minio     | 
+sixeyes-minio     | 
+sixeyes-postgres  | 2026-07-12 08:15:59.831 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+sixeyes-postgres  | 2026-07-12 08:15:59.835 UTC [51] LOG:  database system was shut down at 2026-07-12 08:15:59 UTC
+sixeyes-postgres  | 2026-07-12 08:15:59.838 UTC [48] LOG:  database system is ready to accept connections
+sixeyes-postgres  |  done
+sixeyes-postgres  | server started
+sixeyes-postgres  | CREATE DATABASE
+sixeyes-postgres  | 
+sixeyes-postgres  | 
+sixeyes-postgres  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+sixeyes-postgres  | 
+sixeyes-postgres  | waiting for server to shut down...2026-07-12 08:16:00.022 UTC [48] LOG:  received fast shutdown request
+sixeyes-postgres  | .2026-07-12 08:16:00.024 UTC [48] LOG:  aborting any active transactions
+sixeyes-postgres  | 2026-07-12 08:16:00.026 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+sixeyes-postgres  | 2026-07-12 08:16:00.026 UTC [49] LOG:  shutting down
+sixeyes-postgres  | 2026-07-12 08:16:00.027 UTC [49] LOG:  checkpoint starting: shutdown immediate
+sixeyes-postgres  | 2026-07-12 08:16:00.082 UTC [49] LOG:  checkpoint complete: wrote 922 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.018 s, sync=0.034 s, total=0.056 s; sync files=301, longest=0.007 s, average=0.001 s; distance=4255 kB, estimate=4255 kB; lsn=0/19120F8, redo lsn=0/19120F8
+sixeyes-postgres  | 2026-07-12 08:16:00.088 UTC [48] LOG:  database system is shut down
+sixeyes-postgres  |  done
+sixeyes-postgres  | server stopped
+sixeyes-postgres  | 
+sixeyes-postgres  | PostgreSQL init process complete; ready for start up.
+sixeyes-postgres  | 
+sixeyes-postgres  | 2026-07-12 08:16:00.150 UTC [1] LOG:  starting PostgreSQL 16.4 (Debian 16.4-1.pgdg120+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+sixeyes-postgres  | 2026-07-12 08:16:00.151 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+sixeyes-postgres  | 2026-07-12 08:16:00.151 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+sixeyes-postgres  | 2026-07-12 08:16:00.154 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+sixeyes-postgres  | 2026-07-12 08:16:00.158 UTC [64] LOG:  database system was shut down at 2026-07-12 08:16:00 UTC
+sixeyes-postgres  | 2026-07-12 08:16:00.162 UTC [1] LOG:  database system is ready to accept connections

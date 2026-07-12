@@ -1,0 +1,45 @@
+# Phase 0.2 — Data-Level Persistence Proof (Evidence)
+
+Source: executed in the **user environment** via `bash docs/verification/verify_persistence.sh`
+(the build sandbox has no Docker daemon; this output is reported by the operator and
+recorded here verbatim, not reproduced in the sandbox).
+
+Date recorded: 2026-07-12
+Script: `docs/verification/verify_persistence.sh`
+Stack: `docker-compose.yml` — postgres:16.4, redis:7.4.1-alpine,
+minio/minio:RELEASE.2024-10-13T13-34-11Z (pinned)
+
+## Result
+
+```text
+PASS postgres
+PASS redis
+PASS minio
+RESULT: PASS
+Exit status: 0
+```
+
+## What this proves
+
+The script writes a unique marker to each service, restarts the stack
+(`docker compose down` + `up -d`), waits for all three to report healthy, and then
+asserts each marker survived the restart. It fails closed (non-zero exit) if any
+marker is missing or altered.
+
+- **PostgreSQL** — marker row written to `persistence_check`, survived restart.
+  Volume `pgdata` persists data, not just the data directory.
+- **Redis** — key `persistence_check` SET, AOF rewritten, survived restart.
+  Volume `redisdata` with `appendonly yes` persists keys. (This closes the earlier
+  gap where logs showed `keys loaded: 0`, i.e. no key had ever been written.)
+- **MinIO** — bucket created and object `marker.txt` uploaded, survived restart.
+  Volume `miniodata` persists objects and bucket metadata.
+
+Exit status `0` = all three persisted. Cleanup is performed by the script (marker
+table dropped, key deleted, bucket removed).
+
+## Requirement satisfied
+
+Closes the Phase 0.2 requirement: *"PostgreSQL volume persistence, Redis
+persistence, MinIO object/bucket persistence after restart."* Combined with the
+health evidence in `phase02-compose-ps-*.txt` and `phase02-service-logs*.txt`,
+Docker live verification for Phase 0.2 is **complete**.

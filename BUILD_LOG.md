@@ -1,0 +1,1040 @@
+# SixEyes v3 — Build Log
+
+This log is the append-only record of every architectural decision, dependency
+choice, implementation step, and migration performed during the staged build of
+SixEyes v3.
+
+Authority: this log **records** decisions made under the Frozen RC1 architecture.
+It never **supersedes** the architecture. Where implementation reveals a conflict
+with the frozen architecture, work stops and an Architecture Change Request (ACR)
+is raised (see `docs/adr/` and the ACR process note in this log). The log is not a
+change-control channel for the architecture itself.
+
+Conventions:
+
+- Entries are append-only. Corrections are new entries, never edits to history.
+- Every entry carries a UTC date, a type, and the frozen document ID(s) it honors.
+- Entry types: `DECISION`, `DEPENDENCY`, `IMPLEMENTATION`, `MIGRATION`,
+  `VERIFICATION`, `CORRECTION`, `ACR`, `NOTE`.
+
+---
+
+## Milestone 0 — Repository Foundation
+
+Scope authority: `22_CLAUDE_HANDOFF/IMPLEMENTATION_ORDER.md` (Milestone 0) and
+`18_IMPLEMENTATION/IMPLEMENTATION_STAGE_INDEX.md` (Stage 01). Closes GAP-001.
+Foundation only: no authentication, Credential Vault, domain services, or provider
+adapters are implemented in this milestone (those are Milestone 1+).
+
+### DECISION D-1 — Python dependency manager (approved: prior instruction)
+
+**Chosen:** `uv`.
+**Approved by:** user — prior message (D-1..D-5 approval).
+**Rationale:** fast resolution, first-class committed lockfile (`uv.lock`),
+reproducible builds satisfying GAP-001 "dependency locks".
+**Honors:** `SIXEYES-ARCH-REPO-001 §11` (build order); `CLAUDE_DEFINITION_OF_DONE`.
+**Alternatives rejected:** Poetry, pip-tools.
+
+### DECISION D-2 — Event transport for Milestones 0–2 (approved: prior instruction)
+
+**Chosen:** `IN_MEMORY` for Milestones 0–2; migrate to `REDIS_STREAMS` beginning
+Milestone 3; `KAFKA` and `NATS` remain optional future transports behind the
+transport abstraction.
+**Approved by:** user — prior message (D-1..D-5 approval).
+**Honors:** `app/core/config_contracts.py::EventTransportConfig` (four-value
+transport enum); `SIXEYES-EVENT-TOPOLOGY-001`.
+**Note:** transport is selected only through the abstraction; no domain code binds
+a concrete transport.
+
+### DECISION D-3 — Local object storage (approved: prior instruction)
+
+**Chosen:** MinIO (S3-compatible) as the local stand-in for the Parquet object
+store.
+**Approved by:** user — prior message (D-1..D-5 approval).
+**Honors:** `SIXEYES-DATA-DB-001 §2`; `SIXEYES-DEPLOYMENT-ARCH-001`.
+
+### DECISION D-4 — CI platform (approved: prior instruction)
+
+**Chosen:** GitHub Actions.
+**Approved by:** user — prior message (D-1..D-5 approval).
+**Honors:** `IMPLEMENTATION_STAGE_INDEX` Stage 01.
+
+### DECISION D-5 — Frontend package manager (approved: prior instruction)
+
+**Chosen:** `pnpm` with committed `pnpm-lock.yaml`.
+**Approved by:** user — prior message (D-1..D-5 approval).
+**Honors:** frontend scaffold candidate stack (React + TypeScript + Vite).
+
+### DECISION D-6 — Backend runtime version (approved: this instruction)
+
+**Chosen / approved wording:** Python 3.13 is the core backend runtime. Future
+provider adapters may use a separate isolated runtime **only** when an officially
+verified vendor SDK requires another supported version. Canonical contracts must
+remain unchanged.
+**Approved by:** user — this message. (D-6 was **not** part of the earlier
+D-1..D-5 approval.)
+**Honors:** `SIXEYES-ARCH-REPO-001 §8`; `CLAUDE_DO_NOT_INVENT` (isolated runtime
+only for an officially verified SDK; no contract drift); `SIXEYES-CONTRACTS-CORE-001`
+(canonical contracts unchanged).
+**Implication:** a vendor-required alternate runtime, if it ever occurs, lives
+behind an adapter/process boundary and never alters canonical contracts.
+
+### DECISION D-7 — Single-source backend tooling configuration (approved: this instruction)
+
+**Chosen / approved wording:** Use `backend/pyproject.toml` as the single source
+for backend Python tooling configuration.
+**Approved by:** user — this message. (D-7 was **not** part of the earlier
+D-1..D-5 approval.)
+**Honors:** `CONTRIBUTING.md`; `CLAUDE_DEFINITION_OF_DONE`.
+**Scope:** ruff, mypy, pytest, coverage, and import-linter are all configured in
+`backend/pyproject.toml`; no competing per-tool config files.
+
+---
+
+## Implementation entries
+
+### IMPLEMENTATION — Phase 0.1 monorepo skeleton and tooling
+
+Created the canonical monorepo directory tree exactly per `SIXEYES-ARCH-REPO-001
+§4` (`core / domain / infrastructure / services / api / models / repositories /
+schemas / workers`) plus the test taxonomy (`unit / integration / contract /
+architecture`), under a single `SixEyes/` root.
+
+Files authored in this phase:
+
+- `README.md`, `CONTRIBUTING.md`, `Makefile`, `.editorconfig`, `.gitignore`,
+  `.pre-commit-config.yaml`.
+- `backend/pyproject.toml` — dependency declarations and single-source tool config
+  (ruff, mypy strict, pytest, coverage, import-linter) per D-7.
+- `backend/app/**/__init__.py` — 15 package markers preserving layer boundaries.
+- `frontend/.gitkeep`, `schemas/.gitkeep`, `tools/.gitkeep` — placeholders so the
+  empty scaffold directories are preserved by git and in the archive. (These dirs
+  receive real content in later phases: frontend/ in Phase 0.5, schemas/ and
+  tools/ as their contracts/tools land.)
+- `docs/ARCHITECTURE_LINKS.md` — source-module → frozen-document-ID map (satisfies
+  `SIXEYES-ARCH-REPO-001 §9`: source references document IDs, never copies prose).
+- `docs/adr/0001-milestone-0-foundation-decisions.md` — records D-1..D-7 with
+  correct approval provenance.
+- `TREE.txt`, `FILE_MANIFEST.json` — delivery hierarchy and machine-readable
+  manifest (path, size, SHA-256, counts) added for verifiable delivery.
+
+**Honors:** `SIXEYES-ARCH-REPO-001 §4, §8, §9`; `SIXEYES-ARCH-KERNEL-001`
+(skeleton only); `CLAUDE_DO_NOT_INVENT` (no vendor SDKs added).
+
+### CORRECTION — Phase 0.1 delivery defect and redelivery
+
+**Defect:** the initial Phase 0.1 delivery presented only 8 files (the paths passed
+to the file-presentation step), which were received as a flattened set without the
+directory hierarchy. The on-disk repository contained 26 files, but the delivered
+artifact did not represent it.
+
+**Correction:** Phase 0.1 is redelivered as a single ZIP with one `SixEyes/` root
+preserving the full hierarchy, all package markers and dotfiles, plus `TREE.txt`
+and `FILE_MANIFEST.json`. File-count reconciliation:
+
+```text
+26  original content + package files (8 root docs + 15 __init__.py + pyproject
+    + ARCHITECTURE_LINKS.md + adr/0001)   [note: BUILD_LOG + CHECKLIST are 2 of
+    the 8 root docs]
++5  packaging/placeholder files added for this delivery
+    (TREE.txt, FILE_MANIFEST.json, frontend/.gitkeep, schemas/.gitkeep,
+     tools/.gitkeep)
+= 31 files delivered in the archive.
+```
+
+`FILE_MANIFEST.json` enumerates every archived file except itself (a file cannot
+contain its own final checksum); it records `manifest_entry_count` and
+`total_files_including_manifest` explicitly so counts are unambiguous.
+
+### CORRECTION — ARCHITECTURE_LINKS dependency-rules document ID
+
+The dependency-direction row previously cited the bare filename `DEPENDENCY_RULES.md`.
+Verification showed that file carries **no** document ID (it is an ID-less
+scaffold summary). The canonical, ID-bearing owner of the dependency-direction
+rules is `SIXEYES-ARCH-REPO-001 §5`. `ARCHITECTURE_LINKS.md` now cites that ID; no
+ID was invented for the placeholder file.
+
+### VERIFICATION — environment limitation
+
+The build environment for this session has **network egress disabled**. Therefore
+the following cannot be executed here and must be verified in the user's
+environment / CI, where they are wired to run identically via `make`:
+
+- `uv sync` / `uv lock` (package resolution, lockfile generation),
+- `pnpm install` (frontend dependency resolution),
+- `docker compose up` (Postgres / Redis / MinIO),
+- live `pytest`, `ruff`, `mypy`, `import-linter`, and GitHub Actions runs.
+
+In-session verification performed: file presence and directory structure,
+TOML/YAML parse validity, Python syntax validity of authored `.py` files, and
+manifest checksum self-consistency. A task is marked **Completed** only when its
+in-session verification passes; tasks whose verification requires network are
+marked **In Progress (blocked: network)** with the exact command needed.
+
+Task 0.1.16 (`uv.lock`) remains **In Progress** until a real `uv.lock` is generated
+via `make lock` and verified. No lock file is fabricated.
+
+---
+
+### CORRECTION — Makefile `lock` target split
+
+**Issue (user-identified):** the `lock` target ran both `uv lock` and
+`pnpm install --lockfile-only`, but `frontend/package.json` does not exist until
+Phase 0.5, so the combined target could not succeed yet.
+
+**Correction:** split into three targets:
+
+```make
+lock-backend:  cd backend && uv lock
+lock-frontend: cd frontend && pnpm install --lockfile-only
+lock: lock-backend lock-frontend
+```
+
+The current-environment command for lock generation is now `make lock-backend`.
+The combined `make lock` becomes fully usable once the frontend skeleton exists
+(Phase 0.5). Task 0.1.20 remains **In Progress** until a genuine `backend/uv.lock`
+is generated and verified. No ACR required (tooling correction, not an architecture
+change).
+
+---
+
+### IMPLEMENTATION — Phase 0.2 local services and configuration
+
+Files authored:
+
+- `docker-compose.yml` — pinned local services: PostgreSQL `16.4`, Redis
+  `7.4.1-alpine`, MinIO (`RELEASE.2024-10-13T13-34-11Z`), each with healthchecks
+  and named volumes. Credentials sourced from a git-ignored `.env`; no secrets
+  committed. Image tags are pinned; digest pinning to be added via
+  `docker compose pull` in the user environment. Honors `SIXEYES-DATA-DB-001 §2`,
+  `SIXEYES-DEPLOYMENT-ARCH-001`, D-3.
+- `.env.example` — local-dev service placeholders (`CHANGE_ME_...`, non-production)
+  and application configuration as **references only** (`env:` / `vault:` / `file:`).
+  Verified: no real secret values. Honors `SIXEYES-CONFIG-DI-001` secret boundary.
+- `backend/app/core/errors.py` — `SixEyesError`, `ConfigError` (fail closed),
+  `IdError`.
+- `backend/app/core/config.py` — typed `RuntimeProfile` and section configs
+  (`BootstrapConfig`, `DatabaseConfig`, `RedisConfig`, `ObjectStorageConfig`,
+  `VaultConfig`, `EventTransportConfig`, `ObservabilityConfig`), all
+  `extra='forbid'`. Documented precedence constant `PRECEDENCE`
+  (compiled defaults → environment profile → versioned config file → database
+  snapshot → runtime override) with a real deep-merge over all five layers; the
+  db-snapshot and runtime-override layers have no source in Milestone 0 and are
+  passed as `None` (mechanism real, sources arrive later — not fabricated).
+  Fail-closed on missing / malformed / unknown / prohibited-inline-secret input
+  via strict models, a reference validator, and `ConfigError`. Honors
+  `SIXEYES-CONFIG-DI-001`, `SIXEYES-CONTRACTS-CORE-001`; consistent with the frozen
+  scaffold `config_contracts.py` (Pydantic `StrictModel`).
+- `backend/app/core/clock.py` — `Clock` protocol, `SystemClock` (tz-aware UTC),
+  `FixedClock` (deterministic). Constructor-injected; no global locator. Honors
+  `SIXEYES-CONFIG-DI-001`, `SIXEYES-DATA-DB-001 §6`.
+- `backend/app/core/ids.py` — `IdGenerator` protocol and `PrefixedIdGenerator`
+  producing time-sortable `PREFIX-<ts><rand>` IDs with a validated prefix registry
+  (`ID_PREFIXES`), injected `Clock` + entropy for determinism, unknown prefix fails
+  closed. Honors `SIXEYES-DATA-DB-001 §5`.
+- `backend/app/tests/unit/test_config.py`, `test_clock.py`, `test_ids.py` —
+  offline unit tests.
+
+**Dependency note:** no new runtime dependencies added beyond the Phase 0.1
+stack. No vendor/provider SDKs introduced (`CLAUDE_DO_NOT_INVENT`).
+
+### VERIFICATION — Phase 0.2 (initial)
+
+In-session (this sandbox: no Pydantic, no pytest, network disabled):
+
+- All 7 new `.py` files compile (syntax).
+- `docker-compose.yml`, `.pre-commit-config.yaml`, `pyproject.toml` parse.
+- `.env.example` secret scan: all credential-like entries are `CHANGE_ME`
+  placeholders or `env:`/`vault:` references — no real secrets.
+- `clock.py` and `ids.py` exercised functionally via an in-session mirror of the
+  committed pytest suites: 15 assertions passed.
+
+### INDEPENDENT VERIFICATION — Phase 0.2 pytest run (user environment)
+
+The full pytest suite was executed independently under **Python 3.13**:
+**23 tests passed**, including all RuntimeProfile configuration tests
+(precedence, fail-closed on missing/malformed/unknown/prohibited input, reference
+validation). This closes checklist task 0.2.9. Independent audit of the cumulative
+artifact also confirmed: single `SixEyes/` root; 40 regular files / 22 dirs;
+manifest 39 entries + itself; all sizes/SHA-256 match; no missing/unlisted files;
+all 22 Python files compile; TOML/YAML parse; compose env references present;
+no committed secrets.
+
+### CORRECTION — Phase 0.2 defect 1: strict secret-reference validation
+
+**Issue (user-identified, security):** `config.py` accepted "bare safe tokens" in
+`*_reference` fields, so raw values like `postgrespassword`, `miniosecretkey`, and
+`plainsecret` passed validation.
+
+**Fix:** removed bare-token acceptance. Reference validation is now scheme-only and
+was extracted to a Pydantic-free module `app/core/references.py` (independently
+testable). A reference must be `env:<name>` / `vault:<path>` / `file:<path>` with a
+non-empty target. Rejected: bare values, empty scheme targets (`env:`/`vault:`/
+`file:`), whitespace/control characters, and credential-bearing URLs. Error
+messages never echo the offending value (no secret leakage). Tests added
+(`test_references.py`, plus parametrized config cases) proving rejection of
+`plainsecret`, an API-key-shaped token, a credential URL, and empty targets, and
+acceptance of valid `env:`/`vault:`/`file:` forms. Verified in-session
+(21 assertions incl. these). Not an ACR (security/tooling correction).
+
+### CORRECTION — Phase 0.2 defect 2: ID entropy length and uniqueness wording
+
+**Issue (user-identified, contract correctness):** `PrefixedIdGenerator` did not
+validate the injected entropy length, and the docstring over-claimed "guarantee
+uniqueness".
+
+**Fix:** the entropy callable must return exactly 8 bytes; shorter or longer fails
+closed with `IdError`. Docstring reworded to "collision-resistant uniqueness" with
+an explicit note that no collision-detection or monotonic guarantee is implemented.
+Canonical ID length (28-hex token) and the time-sortable timestamp prefix are
+preserved. Tests added for wrong-length rejection, exact-length acceptance, and
+canonical-length preservation. Verified in-session. Not an ACR (contract-correctness
+fix).
+
+### CORRECTION — Phase 0.2 MinIO healthcheck
+
+Switched the MinIO healthcheck from `mc ready local` (the server image does not
+preconfigure an `mc` alias named `local`, so it can error) to the documented
+liveness endpoint `curl -f http://localhost:9000/minio/health/live`. Because the
+exact binaries present in the pinned image cannot be verified in this sandbox, the
+healthcheck is marked **UNVERIFIED**; `docs/verification/DOCKER_VERIFICATION.md`
+gives the command-availability decision tree (curl / mc-with-alias / wget /
+host-probe) and an evidence template. Health will be confirmed from real
+`docker compose ps` output in the user environment, not from YAML parsing.
+
+### VERIFICATION — Phase 0.2 live checks still outstanding
+
+Blocked in this sandbox (no Docker, no network); to run in the user environment:
+
+- `docker compose config/pull/up`, service health, log review, and volume-
+  persistence restart — per `docs/verification/DOCKER_VERIFICATION.md`
+  (checklist 0.2.11).
+- `make lock-backend` to generate a genuine `backend/uv.lock` — network required;
+  **not generated in this delivery**, no lock fabricated. Task 0.1.20 stays
+  **In Progress**.
+
+No architecture conflict encountered in Phase 0.2. **No ACR required.**
+
+---
+
+### INDEPENDENT VERIFICATION — corrected Phase 0.2 (user environment)
+
+Independent audit confirmed: 43 regular files / 23 directories; 42 manifest entries
++ manifest; all sizes and SHA-256 match; no missing/unlisted files; all 24 Python
+files compile; **pytest: 55 passed**; strict reference-scheme correction present;
+8-byte entropy validation present; no committed production secrets. Additionally
+`uv lock`, `uv lock --check`, and `uv sync --locked --all-extras --dev` succeeded
+independently, resolving **61 packages** — confirming the dependency set in
+`pyproject.toml` is resolvable.
+
+### CORRECTION — Phase 0.2 round 2: quality gates
+
+Applied the reported source-level defects:
+
+- wrapped all layer `__init__.py` docstrings to satisfy line length,
+- sorted imports in `test_ids.py`,
+- restored a real `test_protocol_conformance` (resolves the unused `IdGenerator`
+  import rather than deleting the import),
+- removed both unused `type: ignore` comments in `test_references.py`,
+- added `Callable[[int], bytes]` annotation to the `test_ids.py` entropy parameter,
+- added `include_external_packages = true` to `[tool.importlinter]` (independently
+  confirmed to make all five import contracts pass).
+
+Formatting for `ids.py`, `references.py`, and `test_references.py` was applied by
+hand: `ruff` is **not installed** in the build sandbox and network is disabled, so
+`uv run ruff format` could not be executed here. It must be confirmed in your
+environment; any residual diff is formatting-only.
+
+### CORRECTION — Phase 0.2 round 2: fail-closed environment-key parsing
+
+`environment_profile()` previously normalized malformed keys silently and could
+overwrite collisions. Extracted key parsing into `app/core/env_keys.py` (pure
+stdlib, independently testable) with a canonical grammar
+`SIXEYES_<SEGMENT>[__<SEGMENT>...]`, segment = `[A-Z0-9]+(_[A-Z0-9]+)*`.
+
+Now rejected with `ConfigError` (nothing silently skipped or overwritten):
+`SIXEYES_`; bare `SIXEYES`; empty path segments (`SIXEYES_DATABASE____POOL_SIZE`);
+leading/trailing separators (`SIXEYES___ENVIRONMENT`, `SIXEYES_DATABASE__`);
+non-canonical casing (`sixeyes_environment`, `SIXEYES_Database__Pool_Size`);
+invalid segments; two raw variables resolving to the same normalized path; and
+scalar-versus-nested collisions (`SIXEYES_DATABASE` + `SIXEYES_DATABASE__POOL_SIZE`).
+Error messages name the key, never the value. Tests: `test_env_keys.py`.
+
+### CORRECTION — Phase 0.2 round 2: scheme-specific reference grammar
+
+`references.py` no longer accepts an arbitrary non-empty target. Per-scheme grammar:
+
+- `env:` → `[A-Z_][A-Z0-9_]*` (canonical environment-variable name),
+- `vault:` → normalized logical path; no URL scheme, no empty/`.`/`..` components,
+  no query, fragment, userinfo, whitespace, or control characters,
+- `file:` → absolute filesystem path; no URL scheme, no `.`/`..` traversal, no
+  query, fragment, whitespace, or control characters.
+
+Positive and negative tests added for all three schemes; error messages never echo
+submitted values. Verified in-session.
+
+### ACR — ACR-0001 ID Namespace Reconciliation (RAISED, AWAITING APPROVAL)
+
+The generic `PrefixedIdGenerator` emits `GEN-<timestamp>` / `CAMP-<timestamp>`,
+which conflict with the frozen Research schemas (Genome `^#[A-Za-z0-9]{3,}$`,
+Campaign `^#CAMP-[0-9]{2,}$`, Generation `^GEN-[0-9]{2,}$` — sequential, not
+timestamped). Implementation **stopped** and raised
+`docs/adr/ACR-0001-id-namespace-reconciliation.md` rather than choosing a competing
+format or altering the frozen schemas.
+
+An **additional conflict inside the frozen tree** was found and included (C-4): the
+Genome pattern is `^#[A-Za-z0-9]{3,}$` in `genome.schema.json`,
+`genome_identity.py`, and `research_strategy_genome_contracts.py`, but
+`^#[A-Z0-9]{3,}$` (uppercase-only) in `strategy_genome_contracts.py`.
+
+`app/core/ids.py` is marked **PROVISIONAL**; the prefix set is left **unchanged** in
+code pending approval, so no competing format is silently adopted.
+
+### VERIFICATION — Phase 0.2 round 2 (in-session)
+
+**63 assertions passed** in-session against the real modules (pure stdlib):
+7 valid references accepted; 39 invalid references rejected (bare values, inline
+credentials, empty targets, whitespace/control chars, and per-scheme grammar
+violations for `env:`/`vault:`/`file:`); env-key parsing accepted canonical keys and
+rejected 15 malformed/colliding cases including duplicate normalized paths and
+scalar-vs-nested collisions; ID entropy 8-byte enforcement with canonical length
+preserved. Error messages confirmed not to leak submitted values.
+
+**Not executable in this sandbox (no network, no Docker, no ruff/mypy/pytest/uv):**
+`ruff`/`mypy`/`lint-imports`/`pytest --cov`, `uv lock` (no `backend/uv.lock`
+generated — **not fabricated**), and all Docker verification. These remain open.
+
+### ACR — ACR-0001 APPROVED (2026-07-12) and implemented
+
+User ratified decisions (a)-(d). Implemented in this revision:
+
+- **(a)** `GEN` and `CAMP` removed from `ID_PREFIXES` in `app/core/ids.py`. A new
+  `RESEARCH_RESERVED_PREFIXES` set makes the rejection explicit: `new_id("GEN")` and
+  `new_id("CAMP")` raise `IdError`. Guard tests:
+  `app/tests/architecture/test_research_id_guards.py`.
+- **(b)** New `app/domain/research/identity.py`: Genome/Campaign/Generation grammars,
+  validators, code formatters, a `SequenceRegistry` **port** (transactional,
+  concurrency-safe, uniqueness-enforcing), and `ResearchCodeAllocator`. The
+  transactional guarantee is delegated to the infrastructure adapter implementing the
+  port (database sequence + unique constraint), delivered with the Research milestone.
+  **No in-memory counter substitute is shipped**, because it would silently violate the
+  transactional requirement.
+- **(c)** Authoritative Genome grammar `^#[A-Za-z0-9]{3,}$`, **case-sensitive**; IDs are
+  returned unchanged and never case-folded (`#ABC` != `#abc`, both valid). The frozen
+  uppercase-only outlier in `strategy_genome_contracts.py` is corrected under this ACR
+  (recorded in ACR §12; the read-only frozen archive is not edited in place).
+- **(d)** Internal technical identity uses separate `genome_record_id` /
+  `campaign_record_id` / `generation_record_id` fields (opaque, time-sortable per
+  `SIXEYES-DATA-DB-001 §5`), never reusing public Research ID fields. Declared in
+  `schemas/research_identity.schema.json`.
+
+Binding clarifications recorded: public Research codes are not database primary keys;
+their sequence numbers carry no chronology, lifecycle, priority, or ownership meaning.
+
+Schema-parity tests added:
+`app/tests/contract/test_research_identity_schema_parity.py` (Python patterns ==
+canonical JSON Schema == verbatim Frozen RC1 patterns; generated codes validate).
+
+### INDEPENDENT VERIFICATION — Rev2 (user environment)
+
+pytest **102 passed**; coverage **95.43%**; `uv lock` passed (**61 packages**);
+`uv lock --check` passed; `uv sync --locked --all-extras --dev` passed; `ruff check`
+passed; `mypy --strict` passed; `import-linter` **5 contracts passed**.
+`ruff format --check` failed for `env_keys.py`, `ids.py`, `references.py`.
+
+### CORRECTION — Phase 0.2 round 3: ruff formatting
+
+All three flagged files were rewritten in canonical (black-compatible) form:
+over-length lines removed, message strings shortened to fit, implicit string
+concatenation inside calls eliminated, nesting reduced (`_check_prefix_collisions`
+helper), and magic trailing commas used so exploded groups are format-stable.
+Verified with a mechanical proxy (max line lengths: env_keys 96, ids 93,
+references 87, config 98; no collapsible exploded groups).
+
+**Limitation:** `ruff` is **not installed** in the build sandbox and network egress is
+blocked, so `uv run ruff format --check` could not be executed here. The proxy check is
+not a substitute; please re-run the full gate. Any residual diff should be
+formatting-only.
+
+### VERIFICATION — uv.lock generation attempted and FAILED (network blocked)
+
+`uv` is present in the sandbox. `uv lock` was executed and failed:
+
+```text
+error: Failed to download https://github.com/astral-sh/python-build-standalone/...
+Caused by: HTTP status client error (403 Forbidden)
+```
+
+The egress proxy blocks all network access. **`backend/uv.lock` is therefore ABSENT
+from this artifact and has not been fabricated.** Your independent run already proved
+it locks cleanly (61 packages); please generate and commit it via `make lock-backend`.
+Task 0.1.20 remains **In Progress**.
+
+### VERIFICATION — Docker live verification still outstanding
+
+No Docker daemon and no network in the sandbox. No health or persistence evidence is
+claimed. Procedure and evidence template: `docs/verification/DOCKER_VERIFICATION.md`.
+Phase 0.3 does not begin until real PostgreSQL, Redis, and MinIO health and
+persistence evidence exists.
+
+### INDEPENDENT VERIFICATION — Rev3 (user environment)
+
+pytest **180 passed**; coverage **96.08%**; `ruff format --check` **passed**;
+`mypy --strict` passed; `import-linter` **5/5 contracts passed**; ACR-0001
+implementation confirmed consistent. One Ruff lint error remained (see below).
+
+### CORRECTION — Phase 0.2 round 4: Ruff lint (comparison order)
+
+`app/tests/architecture/test_research_id_guards.py`, in
+`test_research_reserved_prefixes_declared`, changed as instructed:
+
+```python
+# before
+assert RESEARCH_RESERVED_PREFIXES == frozenset({"GEN", "CAMP"})
+# after
+assert frozenset({"GEN", "CAMP"}) == RESEARCH_RESERVED_PREFIXES
+```
+
+Semantics are unchanged (verified in-session: the assertion holds; the reserved set
+is exactly `{"CAMP", "GEN"}`).
+
+**Flagged concern (unverifiable in sandbox):** `ruff` cannot be installed here (no
+network), so `ruff check` was **not** re-run. The new form places the literal on the
+left, which is the pattern **SIM300 (yoda-conditions)** targets, and `SIM` is in the
+`select` list in `pyproject.toml`. If `ruff check` now reports SIM300 on this line,
+the neutral fallback below satisfies every enabled rule and is semantically identical:
+
+```python
+assert sorted(RESEARCH_RESERVED_PREFIXES) == ["CAMP", "GEN"]
+```
+
+Recorded so the decision is auditable rather than silently reverted.
+
+### DECISION — lockfile provenance constraint (user, binding)
+
+`backend/uv.lock` **must not** be generated through a private or internal package
+mirror. The user will generate a portable lock locally from **public PyPI** and
+return it for inclusion. No lockfile is generated or fabricated in the build
+sandbox (network egress is blocked; `uv lock` fails with HTTP 403). Task 0.1.20
+remains **In Progress** pending the portable lock.
+
+### STATUS — Phase 0.2 outstanding items (gating Phase 0.3)
+
+1. Full backend quality gate re-run (including `ruff check` after the round-4 fix).
+2. Portable `backend/uv.lock` from public PyPI (user-supplied).
+3. Docker live verification: real PostgreSQL, Redis, and MinIO health plus volume
+   persistence evidence — `docs/verification/DOCKER_VERIFICATION.md`.
+
+Phase 0.3 does not begin until all three are satisfied and Phase 0.2 is accepted.
+The **final** cumulative Phase 0.2 artifact will be produced once the portable lock
+and Docker evidence are supplied.
+
+### CORRECTION — Phase 0.2 round 5: SIM300 (yoda-conditions) resolved
+
+The round-4 form (`assert frozenset({"GEN", "CAMP"}) == RESEARCH_RESERVED_PREFIXES`)
+placed the literal on the left, which `SIM300` flags. Resolved with the neutral form
+in `app/tests/architecture/test_research_id_guards.py`:
+
+```python
+assert sorted(RESEARCH_RESERVED_PREFIXES) == ["CAMP", "GEN"]
+```
+
+This satisfies every enabled rule (no literal-on-left; literal is on the right of
+`==`) and is semantically identical. Verified in-session: the assertion holds and the
+reserved set remains disjoint from the issuable prefix set.
+
+### VERIFICATION — network egress attempted and STILL BLOCKED in the build sandbox
+
+The user reported that network egress was enabled. It is **not enabled inside this
+build container**. Measured directly:
+
+```text
+https://pypi.org/simple/          403  x-deny-reason: host_not_allowed
+https://files.pythonhosted.org/   403  x-deny-reason: host_not_allowed
+https://github.com/               403  x-deny-reason: host_not_allowed
+https://example.com/              403  x-deny-reason: host_not_allowed
+```
+
+Every host is denied, so this is a container-level egress allowlist, not a
+PyPI-specific problem. `UV_DEFAULT_INDEX=https://pypi.org/simple uv lock` was executed
+as instructed and failed: `uv` first tries to fetch a CPython ≥3.13 interpreter (the
+sandbox ships 3.12, and `requires-python = ">=3.13"` per D-6) from
+`python-build-standalone` on GitHub, which the proxy blocked with HTTP 403.
+
+**Consequences (nothing fabricated):**
+
+- `backend/uv.lock` is **NOT generated** and is **NOT** present in the artifact. It has
+  never been fabricated, and no private/internal mirror has been used at any point.
+- `ruff`, `mypy`, `pytest`, and `import-linter` **cannot be installed**, so the five
+  quality-gate commands could **not** be executed here. No gate output is claimed.
+- Docker is **not installed** in this environment (`docker: NOT installed`), so Docker
+  live verification cannot be performed here either.
+
+To run these in the sandbox, the container's network allowlist must actually permit
+`pypi.org`, `files.pythonhosted.org`, and `github.com` (the last is required for the
+CPython 3.13 interpreter download, or a 3.13 interpreter must be preinstalled).
+Otherwise these steps stay with the user.
+
+### STATUS — Phase 0.2 outstanding items (gating Phase 0.3)
+
+1. Portable `backend/uv.lock` from **public PyPI** (no private/internal registry URLs).
+2. Full backend quality gate: `ruff check`, `ruff format --check`, `mypy app`,
+   `lint-imports`, `pytest --cov -m "contract or unit or architecture"`.
+3. Docker live verification: real PostgreSQL, Redis, MinIO health + volume persistence
+   (`docs/verification/DOCKER_VERIFICATION.md`).
+
+Phase 0.3 does not begin until all three are satisfied and Phase 0.2 is accepted.
+
+### VERIFICATION — Phase 0.2 lockfile received and provenance-checked (PASS)
+
+The user generated `backend/uv.lock` locally from **public PyPI** and returned it.
+It is now committed. Provenance verified in this session:
+
+- **61 packages** locked; `requires-python = ">=3.13"` (consistent with D-6).
+- Distinct hosts referenced: **only** `pypi.org` and `files.pythonhosted.org`.
+- **60 of 60** external packages declare `source = { registry = "https://pypi.org/simple" }`.
+  The 61st entry is the project itself (`source = { editable = "." }`), as expected.
+- **539** `sha256` artifact hashes present.
+- **No private/internal registry URLs, and no git/path/url sources.** PASS.
+
+### INDEPENDENT VERIFICATION — Rev5 quality gates (user environment)
+
+Gates were run against sources byte-identical to Rev5 (verified by diff:
+`ids.py`, `references.py`, `env_keys.py`, `config.py`, `research/identity.py`,
+`test_research_id_guards.py`, `pyproject.toml` all match). The SIM300 fix
+(`assert sorted(RESEARCH_RESERVED_PREFIXES) == ["CAMP", "GEN"]`) is present.
+
+### VERIFICATION — Docker live verification (PARTIAL: health PASS, persistence NOT PROVEN)
+
+Real evidence captured in the user environment, committed under
+`docs/verification/evidence/`:
+
+- `docker compose config` / `pull` / `up -d`: PASS on pinned images.
+- **PostgreSQL, Redis, MinIO all `Up (healthy)`** — real `docker compose ps` output
+  (`phase02-compose-ps-before-restart.txt`).
+- **MinIO healthcheck RESOLVED:** the `curl` branch applies — `curl` IS present in
+  `minio/minio:RELEASE.2024-10-13T13-34-11Z` and the container reports healthy. The
+  `UNVERIFIED` marker has been removed from `docker-compose.yml`.
+- Logs reviewed: no fatal errors.
+- **Restart: all three healthy again** (`phase02-compose-ps-after-restart.txt`), and
+  volumes re-attached (Redis reloads its AOF; Postgres starts from the existing data
+  directory).
+
+**Gap identified (not signed off):** *data-level* persistence was **not** exercised.
+No marker row, key, or object was written before the restart, so nothing proves data
+survives it. Redis logged `keys loaded: 0`, consistent with nothing having been set.
+Volume re-attachment is necessary but not sufficient evidence for the requirement
+"PostgreSQL volume persistence, Redis persistence, MinIO object/bucket persistence
+after restart".
+
+**Resolution provided:** `docs/verification/verify_persistence.sh` — writes a marker
+to each service, restarts the stack, asserts each marker survived, cleans up, and
+fails closed. Running it and attaching the `RESULT: PASS` output closes Phase 0.2.
+
+### DECISION — artifact hygiene for the returned working tree
+
+The returned package was a full working tree (~6,971 files) containing a real `.env`
+with local secrets, `.env.bad`, `.git/`, `backend/.venv/`, and mypy/ruff/pytest/
+import-linter caches. **None of these are committed.** Only `backend/uv.lock` and the
+four Docker evidence files were merged into the cumulative repository. `.env*` remains
+git-ignored; no secret value enters the artifact.
+
+### VERIFICATION — Phase 0.2 data-level persistence PROVEN (PASS) — gap closed
+
+`docs/verification/verify_persistence.sh` was executed in the user environment and
+passed. It writes a unique marker to each service, restarts the stack, asserts each
+marker survived, cleans up, and fails closed:
+
+```text
+PASS postgres
+PASS redis
+PASS minio
+RESULT: PASS
+Exit status: 0
+```
+
+Evidence: `docs/verification/evidence/phase02-persistence-proof.txt`.
+
+This closes the gap raised in the previous round, where the captured logs proved only
+volume *re-attachment* (Redis had logged `keys loaded: 0`, i.e. no key had ever been
+written, so data survival was never exercised). Data-level persistence is now proven
+for PostgreSQL (`pgdata`), Redis (`redisdata`, appendonly), and MinIO (`miniodata`,
+bucket + object).
+
+Checklist tasks **0.2.11** and **0.2.21c** are marked **Completed**.
+
+### MILESTONE — Phase 0.2 COMPLETE and FORMALLY ACCEPTED (2026-07-12)
+
+All Phase 0.2 tasks are Completed and independently verified:
+
+- Pinned local services (PostgreSQL 16.4, Redis 7.4.1, MinIO) — healthy, logs clean,
+  restart-safe, and **data-persistent** across restart.
+- `.env.example` — placeholders and secret **references** only; no secret values.
+- Typed `RuntimeProfile` configuration with documented five-layer precedence.
+- Fail-closed on missing / malformed / prohibited / unknown configuration, including
+  strict `SIXEYES_*` key grammar and scheme-specific `env:` / `vault:` / `file:`
+  reference grammar.
+- Injected `Clock` and prefixed `IdGenerator`; constructor injection only, no global
+  service locator (enforced by import-linter).
+- ACR-0001 (ID Namespace Reconciliation) approved and implemented; Research identity
+  isolated behind a transactional registry; guard + schema-parity tests in place.
+- `backend/uv.lock` committed — 61 packages, public PyPI only, no private registries.
+- Quality gates green: `ruff check`, `ruff format --check`, `mypy --strict`,
+  `import-linter` (5/5), `pytest --cov`.
+
+**Authorization received: begin Phase 0.3 (Migration and persistence tooling) only.**
+Phase 0.4 does not begin until Phase 0.3 is complete and accepted.
+
+## Phase 0.3 — Migration and persistence tooling (DELIVERED, awaiting verification)
+
+Authority: `SIXEYES-DATA-DB-001` (§4 table names, §5 identifiers, §6 time, §7 money,
+§8 append-only, §11 migrations), `SIXEYES-CONFIG-DI-001` (typed config, secret
+references, fail closed, no service locator).
+
+### Delivered
+
+- **`backend/alembic.ini`** — contains **no** `sqlalchemy.url`, no default password, no
+  fallback DSN. Not a placeholder to fill in: the URL is resolved at runtime only via
+  `RuntimeProfile -> DatabaseConfig.url_reference -> resolve_reference()`.
+- **`backend/migrations/env.py`** — online and offline modes; deterministic
+  `target_metadata`; config loaded once at the migration composition root and passed
+  explicitly (no global service locator); fails closed on missing/malformed config; no
+  domain tables.
+- **`backend/migrations/script.py.mako`** — template carrying the money/UTC/naming/
+  protected-table checklist so a new migration starts compliant.
+- **`backend/migrations/versions/0001_baseline.py`** — empty baseline. Creates **no
+  domain tables** (tables belong to their owning services, Milestone 2+). Immutable root
+  identity (`0001_baseline`, `down_revision = None`).
+- **`app/infrastructure/database/protected_tables.py`** — the **single canonical
+  registry** of 16 protected audit/event tables. Every name taken verbatim from
+  `SIXEYES-DATA-DB-001 §4`; the §8 append-only categories are mapped to their §4 names
+  with the derivation recorded in the module docstring. Two categories are deliberately
+  **left out rather than guessed** (raw market event references live in object storage,
+  not a table; "funded-rule version history" has no unambiguous §4 table name) — these
+  are flagged for decision when the owning schema is authored, not invented now.
+- **`app/infrastructure/database/migration_guard.py`** — runtime enforcement.
+- **`app/infrastructure/database/migration_policy.py`** — static (`ast`) enforcement.
+- **`app/infrastructure/database/column_policy.py`** — ORM-free policy constants.
+- **`app/infrastructure/database/naming.py`** — canonical SQLAlchemy naming convention +
+  the single empty `MetaData`.
+- **`app/infrastructure/secrets/resolver.py`** — resolves `env:` / `file:` references;
+  `vault:` fails closed with an explicit error rather than faking resolution.
+- **`tools/migration_check.py`** + `make migration-check` — pre-merge policy gate.
+- **`docs/MIGRATION_POLICY.md`** — revision/branch/merge/naming/downgrade policy and the
+  governed emergency mechanism.
+- Makefile: `migrate`, `migrate-down`, `migration-check`, `migration-test`.
+- Tests: `test_migration_guard.py`, `test_migration_policy.py`, `test_migration_config.py`
+  (unit) and `test_migrations_postgres.py` (integration).
+
+### Audit/event protection is executable, in two layers, with no bypass
+
+| Layer | Where | Catches |
+|---|---|---|
+| Static | `tools/migration_check.py` | Parses each migration with `ast` **before it runs** — destructive Alembic ops and destructive raw SQL. |
+| Runtime | `env.py` connection listener | Inspects **every statement** Alembic sends to the database. Alembic ops *and* `op.execute()` raw SQL both compile to statements on the connection, so one checkpoint covers both. |
+
+**Fail closed on ambiguity:** destructive SQL whose target cannot be resolved (f-string,
+variable, `%s`, `|| quote_ident() ||`) is **rejected**, not allowed. A guard that
+guesses is not a guard.
+
+**No bypass exists** in ordinary migrations — no flag, no env var, no `# noqa`. A bypass
+that exists gets used under deadline pressure, which is exactly when the audit trail
+matters most. Emergency destructive changes use the separate governed mechanism in
+`docs/MIGRATION_POLICY.md` (ACR + explicit approval + verified backup + separately
+reviewed operation), which is deliberately **specified but not implemented** — building
+a destructive-operation runner before it is needed would create the very bypass the
+policy forbids.
+
+### Design correction made during the phase
+
+The static gate initially imported `naming.py`, which imports SQLAlchemy — meaning the
+pre-merge policy check would have required the ORM (and a driver) to boot. That is a real
+defect, not just a sandbox inconvenience: a gate that needs the ORM installed is a gate
+that gets skipped in CI. The pure constants were split into `column_policy.py`, and
+`migration_policy` now imports with **no `sqlalchemy` in `sys.modules`** (verified).
+
+### Verified in the build sandbox (real execution)
+
+Python compilation PASS; Alembic config validation PASS (no URL / no default password /
+no fallback DSN); **31 protected-table assertions PASS** (DROP, TRUNCATE, rename,
+destructive replacement, raw SQL, comment obfuscation, fail-closed ambiguity, safe-
+migration acceptance, static gate); **13 fail-closed config/resolver assertions PASS**;
+`migration_check` CLI returns 0 on the compliant baseline and 1 on a destructive
+migration; baseline has zero violations and creates no domain tables.
+
+### NOT run in the sandbox (no network, no DB, no ruff/mypy/pytest) — nothing claimed
+
+`ruff check`, `ruff format --check`, `mypy --strict`, `import-linter`, `pytest --cov`,
+`alembic upgrade head`, `alembic downgrade base`, and the second `upgrade head`
+repeatability run must be executed in your environment. Commands and an evidence
+template: `docs/verification/PHASE_0_3_VERIFICATION.md`.
+
+`backend/uv.lock` is **unmodified** (SHA-256 `7e9f5a2a…435c27`). No dependency was added:
+the integration tests use the **existing** `infra` extra (which already declares
+`psycopg`), so the lock did not need to change.
+
+The integration tests create an **isolated throwaway database** and drop it afterwards;
+the Phase 0.2 persistence volumes and application database are never touched.
+
+## Phase 0.3 Rev2 — Post-audit correction (DELIVERED, awaiting verification)
+
+An independent audit **rejected Phase 0.3 Rev1**. The finding that mattered: the
+regex-based migration guard was **bypassable**, while claiming complete protection. That
+is the worst possible failure mode for a safety control — worse than having no guard,
+because it manufactures false confidence in exactly the mechanism protecting the audit
+trail. The audit was correct and is accepted in full. No ACR is raised: none of these
+corrections weakens or alters the frozen audit-protection architecture; they strengthen
+enforcement of it.
+
+### Root cause
+
+The guard matched regexes and set a `resolved` flag on the first hit. Regexes have no
+model of SQL structure, so the guard could not see past the first table in a list, did
+not understand `ONLY`, and had no notion of statement boundaries or indirect
+destruction. It therefore permitted, among others:
+
+```sql
+DROP TABLE safe_table, audit_events      -- matched "safe_table", stopped looking
+TRUNCATE TABLE ONLY audit_events
+ALTER TABLE audit_events SET SCHEMA archive
+DROP OWNED BY sixeyes CASCADE            -- destroys audit tables without naming one
+```
+
+### Corrections
+
+1. **Guard rebuilt as a conservative tokenizer + allowlist** (`migration_guard.py`),
+   replacing the regex approach entirely. It tokenizes with a pure-stdlib lexer that
+   understands string literals, dollar-quoting, nested block comments, and quoted
+   identifiers; splits on top-level `;` and inspects **every** statement; inspects
+   **every target** in a comma list; understands `ONLY` and trailing `*`; normalizes
+   quoted/schema-qualified identifiers; refuses **indirect** destruction
+   (`DROP SCHEMA`/`DATABASE`/`OWNED BY`/`ROLE`, `REASSIGN OWNED`, `ALTER SCHEMA`/
+   `DATABASE`); treats `SET SCHEMA` and destructive `ALTER COLUMN` as destructive;
+   permits only an additive allowlist (`ADD`, `VALIDATE`) on a protected table; refuses
+   moving an unprotected table *into* a protected name/schema; and **fails closed** on
+   any destructive form it does not positively recognize. **All 9 reported bypasses now
+   rejected, with zero false positives.**
+
+   *No new dependency was introduced.* A SQL-parser library (`sqlglot`) was considered
+   and rejected: adding it would require regenerating `uv.lock`, which this offline
+   sandbox cannot do honestly, and hand-editing a lockfile would be fabrication. The
+   tokenizer is therefore pure stdlib. `uv.lock` remains **unmodified**
+   (SHA-256 `7e9f5a2a…435c27`).
+
+2. **Static preflight is now mandatory** (`env.py`). `run_static_preflight()` runs the
+   full policy check automatically before **both** `run_migrations_online()` and
+   `run_migrations_offline()`. Neither `alembic upgrade head` nor `--sql` can bypass
+   policy. A gate that lives only in a `make` target is a gate that gets skipped the
+   first time someone runs `alembic` directly.
+
+3. **AST checker made alias-aware** (`migration_policy.py`). Resolves the symbol table
+   before judging a call: keyword table args, `from alembic import op as operations`,
+   `o = op`, `op.alter_column`, `batch_alter_table`/`batch_op` (additive-only inside the
+   batch). `getattr(op, name)(...)`, unrecognized ops, and unparsable files →
+   `UNKNOWN_OP_STYLE` / `UNPARSABLE`, **fail closed**. Unknown styles are never assumed
+   safe.
+
+4. **Money/UTC policy made alias-aware.** `Float as F`, `MoneyType = sa.Float`,
+   `DateTime as DT`, and `postgresql.TIMESTAMP(timezone=False)` are all now caught. An
+   unresolvable type on a policy-relevant column → `UNRESOLVED_TYPE`, fail closed. Valid
+   `Numeric` money and `DateTime(timezone=True)` still pass.
+
+5. **End-to-end regression tests.** The integration suite no longer merely calls
+   `assert_statement_allowed()`. It writes a **malicious temporary revision** and proves:
+   `make migration-check` rejects it; offline `--sql` rejects it **before emitting**
+   destructive SQL; the **online upgrade is blocked by the real SQLAlchemy listener**;
+   the seeded `AUD-KEEPME` row in `audit_events` **survives**; and the malicious revision
+   is **not stamped** in `alembic_version`. Regression tests added for every reported SQL
+   and AST bypass.
+
+6. **Registry deferment tracked** (audit item 8). The funded-rule version-history table
+   name is still **not invented**. `MILESTONE_0_CHECKLIST.md` now carries an explicit
+   **unchecked, tracked** item requiring `protected_tables.py` to be extended when the
+   Accounts schema defines that authoritative history table — blocking for the Accounts
+   migration.
+
+### Verified in the build sandbox (real execution)
+
+All 9 SQL bypasses rejected; all 10 AST/type bypasses rejected; zero false positives on
+valid declarations; unit suites **143 passed, 0 failed** (3 tests require a real
+SQLAlchemy `MetaData` and are reported as *not run*, not as passed); compilation;
+`alembic.ini`/`env.py` contain no URL, no default password, no fallback DSN;
+`migration_check` CLI exits 0 on the baseline and 1 on a destructive migration; the
+policy gate imports with **no `sqlalchemy` in `sys.modules`**.
+
+### NOT run in the sandbox — nothing claimed
+
+`ruff check`, `ruff format --check`, `mypy app`, `lint-imports`, `pytest --cov`, and the
+**live PostgreSQL** run (`upgrade head` / `downgrade base` / second `upgrade head` /
+runtime malicious-revision rejection / protected data present) require your environment.
+Commands and an evidence template: `docs/verification/PHASE_0_3_VERIFICATION.md`.
+
+## Phase 0.3 Rev3 — Second post-audit correction (DELIVERED, awaiting verification)
+
+A second independent audit **rejected Rev2**. It was right, and the two structural
+findings are worth recording plainly, because both were failures of the same kind.
+
+### Finding 1: the procedural bypass — a denylist wearing an allowlist's clothes
+
+Rev2 claimed a "conservative tokenizer + allowlist". It was not an allowlist. It
+classified statements by leading keyword and, on seeing `DO`, concluded *not destructive*
+and permitted it. A real malicious revision containing
+
+```sql
+DO $$ BEGIN EXECUTE 'TRUNCATE TABLE audit_events'; END $$;
+```
+
+passed `make migration-check` (exit 0), passed `alembic upgrade head --sql` (exit 0), and
+**emitted the destructive SQL**. This is precisely the failure Rev2 was built to
+eliminate, reintroduced one layer up.
+
+**Correction:** procedural and dynamic-execution constructs (`DO`, `CALL`, `EXECUTE`,
+`PERFORM`, `CREATE`/`ALTER` `FUNCTION`/`PROCEDURE`/`TRIGGER`/`RULE`, `CREATE OR REPLACE`)
+are now **refused unconditionally, without inspecting their bodies**.
+
+That refusal is the only honest position available. `DO $$ BEGIN EXECUTE 'TRUNCATE TABLE '
+|| target; END $$;` constructs its victim's name at run time — the name is not in the SQL
+text at all. The choices are (a) implement a PL/pgSQL interpreter, or (b) refuse the
+construct. Partially parsing PL/pgSQL would rebuild the same losing shape a third time. So
+`CALL wipe_audit()` is rejected *even though it names nothing destructive* — precisely
+because it names nothing.
+
+### Finding 2: raw SQL bypassed the money and UTC policies entirely
+
+`op.execute("CREATE TABLE payments (amount FLOAT, created_at TIMESTAMP WITHOUT TIME
+ZONE)")` passed. The money (§7) and UTC (§6) checks operate on **typed column objects**;
+raw DDL has none, so they simply never fired.
+
+**Correction:** raw SQL is now a **narrow allowlist** — `SELECT`, `WITH`, `INSERT`,
+`UPDATE`, `DELETE`, `CREATE`/`DROP INDEX`, `COMMENT`, `ANALYZE`, `SET`. Everything else,
+**including all schema DDL**, fails closed (`RAW_SQL_FORBIDDEN`). Schema changes must go
+through Alembic operations, where the typed checks already work.
+
+The rejected alternative — writing a second type checker that parses types out of SQL text
+— would have been a parser arms race with the same shape as the original regex guard. The
+right move was to remove the ungoverned path, not to police it.
+
+Note the deliberate asymmetry: the **connection guard still permits `CREATE TABLE`**,
+because that is exactly what a legitimate `op.create_table()` compiles into. The raw-SQL
+allowlist is stricter than the connection guard and applies only to hand-written SQL.
+Conflating the two would break every real migration.
+
+### Finding 3: offline "validation" was theatre
+
+`run_migrations_offline()` emitted SQL and inspected it *afterwards*. By then it had
+already escaped. **Correction:** the migration now renders into a private `io.StringIO`;
+the complete buffer is validated; only then is it written to the real destination. On
+failure, **nothing is emitted**.
+
+### Finding 4: listener wiring was never actually proven
+
+The old test attached `guard_before_cursor_execute` to its own engine by hand — proving
+the function worked, not that `env.py` had installed it. And the online malicious-revision
+test was stopped by the *preflight*, never reaching the listener at all.
+
+**Correction:** the listener and the preflight moved out of `env.py` into real importable
+modules (`migration_guard.py`, `migration_preflight.py`), because `env.py` is exec'd by
+Alembic and a test cannot import it. Anything defined only inside it is unverifiable by
+construction. Now:
+
+- a test **spies on the guard during a safe, real `alembic upgrade`** and asserts it
+  fired — which can only happen if `env.py` registered it on the engine it built;
+- a second test **disables the preflight** so the listener alone must stop the procedural
+  revision, proving defence in depth, and asserts the `AUD-KEEPME` audit row survives and
+  the revision is not stamped.
+
+### Verified in the build sandbox
+
+All procedural bypasses rejected; all raw money/UTC bypasses rejected; zero false
+positives (Alembic-compiled DDL still passes the connection guard). Unit suites **188
+passed, 0 failed** (3 require a real SQLAlchemy `MetaData`: reported *not run*, not
+passed). Import order and SIM102 verified by AST; no line over 100 chars; `uv.lock`
+unmodified (`7e9f5a2a…435c27`); no dependency added.
+
+### Honest gap
+
+**`ruff format --check` still cannot be run here** (no network; ruff is not installable).
+Two audits have now flagged formatting. I have hand-formatted and AST-verified what I can,
+but I will not certify a byte-level gate I have not executed. Please run
+`uv run ruff format .` once and commit; see `docs/verification/PHASE_0_3_VERIFICATION.md`
+§C0.
+
+---
+
+## Architecture Change Request (ACR) process
+
+If, during implementation, a frozen-architecture element proves internally
+inconsistent, unbuildable as specified, or in conflict with another frozen
+element, the build **stops** and an ACR is raised here and under `docs/adr/`. An
+ACR contains: written proposal, impact analysis, affected-contract list, migration
+plan, test plan, rollback plan, and a request for user approval — per
+`PROJECT_CONSTITUTION §16`. The architecture is never silently modified.
+
+**Open ACRs:** none. `ACR-0001 — ID Namespace Reconciliation` is **APPROVED**
+(2026-07-12) and implemented; see `docs/adr/ACR-0001-id-namespace-reconciliation.md`.
+
+---
+
+## 2026-07-12 — Phase 0.3 **Rev2** (post-audit rebuild)
+
+**Trigger:** independent audit of Phase 0.3 Rev1. Rev1 was **NOT ACCEPTED**. The audit
+confirmed the deliverable's structural integrity (78 files, checksums, public-PyPI
+lockfile, 268 tests, 92.28% coverage, import-linter 5/5) but demonstrated **nine working
+bypasses** of the migration guard. That is a defect in the one component whose entire
+purpose is to be unbypassable.
+
+### Root cause
+
+The Rev1 guard was regex-based. It matched a destructive verb, captured the **first**
+table, and set `resolved = True`. It therefore inspected only one target of a
+comma-separated list, did not model PostgreSQL `ONLY`, did not model `SET SCHEMA` or
+`ALTER COLUMN ... TYPE`, and had no concept of destruction that never names a table
+(`DROP SCHEMA public CASCADE`, `DROP OWNED BY ... CASCADE`).
+
+### Corrections
+
+1. **Guard rebuilt** (`migration_guard.py`): regex removed entirely, replaced by a
+   conservative SQL **tokenizer + allowlist** (string literals, dollar quoting, nested
+   comments, quoted identifiers; statement splitting; full comma-list parsing; `ONLY`;
+   schema-qualified name normalization). Indirect destruction refused outright. On a
+   protected table, `ALTER TABLE` is restricted to an additive allowlist, so syntax we
+   have never seen is refused by default rather than allowed by default. Ambiguity
+   raises `AmbiguousDestructiveSql` — **fail closed**.
+2. **Mandatory preflight** (`migrations/env.py`): the static policy check now runs
+   automatically before **both** online and offline migrations. `alembic upgrade head`
+   and `alembic upgrade head --sql` cannot bypass policy. `make migration-check` is now
+   a convenience, not the enforcement boundary.
+3. **Static checker rebuilt** (`migration_policy.py`): builds a symbol table and
+   resolves aliases (aliased `op` imports, `o = op`, keyword table args, `alter_column`,
+   `batch_alter_table`/`batch_op`, aliased and dialect types). Unknown styles fail
+   closed.
+4. **Regression tests** for every audited bypass, plus end-to-end tests that plant a
+   malicious revision and prove it is stopped by the static gate, by `--sql` before
+   emitting, and by the **real SQLAlchemy connection listener** during an online
+   upgrade — with the protected row still present afterwards.
+
+### Decision: no new dependency (recorded, not silently taken)
+
+A structured SQL parser (`sqlglot`) was the obvious alternative. It was **rejected**:
+the build environment has no network egress, so `uv.lock` cannot be regenerated, and
+hand-writing a lockfile entry would be fabricated provenance evidence. The audit
+explicitly permitted "a structured SQL parser **or** a conservative tokenizer/allowlist".
+We took the tokenizer. **`uv.lock` is byte-for-byte unchanged**
+(SHA-256 `7e9f5a2a81791e8c19ed6298bdfa9575bc619649edc8ca221b33c8dddf435c27`).
+
+### Architecture impact
+
+**None.** No ACR is raised. These corrections strengthen the frozen audit-protection
+architecture (`SIXEYES-DATA-DB-001 §11/§8`) and weaken nothing. No feature was added,
+removed or simplified. No deterministic system was replaced by AI. Signal ≠ Trade, no
+execution, no order routing, no automatic promotion — all untouched by this phase.
+
+### Honest environment limitations
+
+`ruff`, `mypy` and `pytest` cannot be installed (no egress) and there is no Docker
+daemon, so the five quality gates and the live-PostgreSQL run **cannot be executed here
+and nothing about them is claimed**. Guard and policy modules are deliberately
+pure-stdlib, so their tests were executed in the sandbox under a minimal harness:
+**83 guard tests and 45 policy tests pass, all nine SQL bypasses and all AST/type
+bypasses rejected, zero false positives.** Gate and live-DB evidence: user action, per
+`PHASE_0_3_VERIFICATION.md` §B and `verify_migrations.sh`.

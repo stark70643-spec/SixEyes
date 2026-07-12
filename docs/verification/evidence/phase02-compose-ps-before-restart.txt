@@ -1,0 +1,4 @@
+NAME               IMAGE                                      COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+sixeyes-minio      minio/minio:RELEASE.2024-10-13T13-34-11Z   "/usr/bin/docker-ent…"   minio      4 minutes ago   Up 4 minutes (healthy)   0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+sixeyes-postgres   postgres:16.4                              "docker-entrypoint.s…"   postgres   4 minutes ago   Up 4 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+sixeyes-redis      redis:7.4.1-alpine                         "docker-entrypoint.s…"   redis      4 minutes ago   Up 4 minutes (healthy)   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp

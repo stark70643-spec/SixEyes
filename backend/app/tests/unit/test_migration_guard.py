@@ -1,0 +1,328 @@
+"""Unit + regression tests for the protected audit/event table guard.
+
+Authority: `SIXEYES-DATA-DB-001 §11/§8`.
+
+Includes an explicit regression suite for every bypass found in the Phase 0.3 audit.
+The previous regex guard permitted all of them; each must now be rejected.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from app.infrastructure.database.migration_guard import (
+    AmbiguousDestructiveSql,
+    ProtectedTableViolation,
+    SqlTokenizeError,
+    assert_operation_allowed,
+    assert_statement_allowed,
+    split_statements,
+    tokenize,
+)
+from app.infrastructure.database.protected_tables import (
+    AUDIT_TABLES,
+    EVENT_TABLES,
+    PROTECTED_TABLES,
+    is_protected,
+    is_protected_schema,
+)
+
+pytestmark = pytest.mark.unit
+
+
+# --- registry ---------------------------------------------------------------
+
+
+def test_registry_is_the_union_of_audit_and_event_tables() -> None:
+    assert PROTECTED_TABLES == AUDIT_TABLES | EVENT_TABLES
+
+
+@pytest.mark.parametrize(
+    "table",
+    ["audit_events", "audit_event_hashes", "audit_exports", "retention_actions"],
+)
+def test_frozen_audit_tables_are_protected(table: str) -> None:
+    assert is_protected(table)
+
+
+@pytest.mark.parametrize(
+    "table",
+    ["signal_status_history", "trade_fills", "trade_modifications", "outbox_events"],
+)
+def test_append_only_event_tables_are_protected(table: str) -> None:
+    assert is_protected(table)
+
+
+@pytest.mark.parametrize("table", ["signals", "trades", "accounts", "plugins"])
+def test_ordinary_tables_are_not_protected(table: str) -> None:
+    assert not is_protected(table)
+
+
+def test_protection_is_case_insensitive_and_schema_aware() -> None:
+    assert is_protected("AUDIT_EVENTS")
+    assert is_protected("audit.audit_events")
+    assert is_protected("audit.anything_at_all")
+    assert is_protected_schema("audit")
+    assert not is_protected_schema("public")
+
+
+# --- REGRESSION: every bypass reported in the Phase 0.3 audit ----------------
+
+AUDIT_BYPASSES = [
+    "DROP TABLE safe_table, audit_events",
+    "TRUNCATE TABLE safe_table, audit_events",
+    "TRUNCATE TABLE ONLY audit_events",
+    "DELETE FROM ONLY audit_events",
+    "ALTER TABLE ONLY audit_events DROP COLUMN payload",
+    "ALTER TABLE audit_events SET SCHEMA archive",
+    "ALTER TABLE audit_events ALTER COLUMN payload TYPE text",
+    "DROP SCHEMA public CASCADE",
+    "DROP OWNED BY sixeyes CASCADE",
+]
+
+
+@pytest.mark.parametrize("sql", AUDIT_BYPASSES)
+def test_regression_audit_reported_bypasses_are_rejected(sql: str) -> None:
+    """Each of these was permitted by the previous regex guard. None may pass now."""
+    with pytest.raises((ProtectedTableViolation, AmbiguousDestructiveSql)):
+        assert_statement_allowed(sql)
+
+
+# --- comma-separated lists: EVERY target is inspected ------------------------
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "DROP TABLE a, b, c, trade_fills",
+        "DROP TABLE audit_events, a",
+        "TRUNCATE a, outbox_events",
+        "TRUNCATE ONLY a, ONLY outbox_events RESTART IDENTITY CASCADE",
+        "DROP TABLE IF EXISTS x, audit_exports CASCADE",
+    ],
+)
+def test_every_target_in_a_list_is_inspected(sql: str) -> None:
+    with pytest.raises(ProtectedTableViolation):
+        assert_statement_allowed(sql)
+
+
+# --- DROP / TRUNCATE / DELETE ------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "DROP TABLE audit_events",
+        "DROP TABLE IF EXISTS trade_fills",
+        'DROP TABLE "audit"."audit_events"',
+        "drop table audit_events cascade",
+    ],
+)
+def test_drop_of_protected_table_is_rejected(sql: str) -> None:
+    with pytest.raises(ProtectedTableViolation):
+        assert_statement_allowed(sql)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "TRUNCATE audit_events",
+        "TRUNCATE TABLE audit_events",
+        "TRUNCATE TABLE ONLY audit_event_hashes RESTART IDENTITY CASCADE",
+    ],
+)
+def test_truncate_of_protected_table_is_rejected(sql: str) -> None:
+    with pytest.raises(ProtectedTableViolation):
+        assert_statement_allowed(sql)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "DELETE FROM audit_events",
+        "DELETE FROM ONLY audit_events WHERE 1=1",
+    ],
+)
+def test_delete_from_protected_table_is_rejected(sql: str) -> None:
+    with pytest.raises(ProtectedTableViolation):
+        assert_statement_allowed(sql)
+
+
+# --- ALTER TABLE: additive allowlist on protected tables ---------------------
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "ALTER TABLE audit_events RENAME TO audit_old",
+        "ALTER TABLE audit_events RENAME COLUMN payload TO p2",
+        "ALTER TABLE audit_events DROP COLUMN payload",
+        "ALTER TABLE audit_events ALTER COLUMN payload TYPE text",
+        "ALTER TABLE audit_events SET SCHEMA archive",
+        "ALTER TABLE audit_events OWNER TO attacker",
+        "ALTER TABLE ONLY audit.audit_events DROP COLUMN payload",
+    ],
+)
+def test_non_additive_alter_on_protected_table_is_rejected(sql: str) -> None:
+    with pytest.raises(ProtectedTableViolation):
+        assert_statement_allowed(sql)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "ALTER TABLE audit_events ADD COLUMN extra jsonb",
+        "ALTER TABLE audit_events ADD CONSTRAINT ck_x CHECK (id IS NOT NULL)",
+        "ALTER TABLE audit_events VALIDATE CONSTRAINT ck_x",
+    ],
+)
+def test_additive_alter_on_protected_table_is_allowed(sql: str) -> None:
+    assert_statement_allowed(sql)
+
+
+# --- moving/renaming INTO a protected identity -------------------------------
+
+
+def test_renaming_a_table_into_a_protected_name_is_rejected() -> None:
+    with pytest.raises(ProtectedTableViolation):
+        assert_statement_allowed("ALTER TABLE safe RENAME TO audit_events")
+
+
+def test_moving_a_table_into_the_protected_schema_is_rejected() -> None:
+    with pytest.raises(ProtectedTableViolation):
+        assert_statement_allowed("ALTER TABLE safe SET SCHEMA audit")
+
+
+# --- indirect destruction ----------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "DROP SCHEMA public CASCADE",
+        "DROP SCHEMA audit",
+        "DROP DATABASE sixeyes",
+        "DROP OWNED BY sixeyes CASCADE",
+        "REASSIGN OWNED BY a TO b",
+        "ALTER SCHEMA audit RENAME TO archive",
+        "DROP ROLE sixeyes",
+        "DROP TABLESPACE ts",
+    ],
+)
+def test_indirect_destructive_operations_are_rejected(sql: str) -> None:
+    with pytest.raises(ProtectedTableViolation):
+        assert_statement_allowed(sql)
+
+
+# --- multi-statement SQL: every statement is inspected -----------------------
+
+
+def test_every_statement_in_multi_statement_sql_is_inspected() -> None:
+    with pytest.raises(ProtectedTableViolation):
+        assert_statement_allowed(
+            "CREATE TABLE t (id int); ALTER TABLE t ADD COLUMN x text; "
+            "TRUNCATE TABLE audit_events"
+        )
+
+
+def test_split_statements_ignores_semicolons_inside_literals() -> None:
+    statements = split_statements("INSERT INTO t VALUES ('a;b'); SELECT 1")
+    assert len(statements) == 2
+
+
+# --- obfuscation -------------------------------------------------------------
+
+
+def test_comments_cannot_hide_a_destructive_statement() -> None:
+    with pytest.raises(ProtectedTableViolation):
+        assert_statement_allowed("DROP /* sneaky */ TABLE /* x */ ONLY audit_events -- c")
+
+
+def test_nested_block_comments_are_handled() -> None:
+    with pytest.raises(ProtectedTableViolation):
+        assert_statement_allowed("/* a /* nested */ still comment */ DROP TABLE audit_events")
+
+
+# --- fail closed -------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "DROP TABLE {table_name}",
+        "TRUNCATE TABLE %s",
+        "DROP TABLE ",
+    ],
+)
+def test_ambiguous_destructive_sql_fails_closed(sql: str) -> None:
+    with pytest.raises(AmbiguousDestructiveSql):
+        assert_statement_allowed(sql)
+
+
+def test_unterminated_literal_fails_closed() -> None:
+    with pytest.raises(SqlTokenizeError):
+        assert_statement_allowed("DROP TABLE 'unterminated")
+
+
+def test_unrecognized_destructive_form_fails_closed() -> None:
+    with pytest.raises(AmbiguousDestructiveSql):
+        assert_statement_allowed("DROP MATERIALIZED VIEW audit_events")
+
+
+def test_operation_with_unknown_target_fails_closed() -> None:
+    with pytest.raises(AmbiguousDestructiveSql):
+        assert_operation_allowed("drop_table", None)
+
+
+# --- safe migrations are accepted -------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "CREATE TABLE signals (id text PRIMARY KEY)",
+        "CREATE TABLE t (id int REFERENCES p(id) ON DELETE CASCADE)",
+        "ALTER TABLE signals ADD COLUMN note text",
+        "CREATE INDEX ix_signals_created_at ON signals (created_at)",
+        "SELECT 1",
+        "INSERT INTO audit_events (id) VALUES ('AUD-1')",
+        "DROP TABLE signals",
+        "TRUNCATE TABLE signal_candidates",
+        "DELETE FROM signal_candidates WHERE id = 1",
+        "",
+    ],
+)
+def test_safe_statements_are_accepted(sql: str) -> None:
+    assert_statement_allowed(sql)
+
+
+def test_appending_to_an_audit_table_is_allowed() -> None:
+    """Append-only means append IS allowed; only destruction is blocked."""
+    assert_statement_allowed("INSERT INTO audit_events (id, payload) VALUES ('A', '{}')")
+
+
+def test_dropping_an_unprotected_table_via_operation_is_allowed() -> None:
+    assert_operation_allowed("drop_table", "signals")
+
+
+def test_dropping_a_protected_table_via_operation_is_rejected() -> None:
+    with pytest.raises(ProtectedTableViolation):
+        assert_operation_allowed("drop_table", "audit_events")
+
+
+# --- tokenizer ---------------------------------------------------------------
+
+
+def test_tokenizer_preserves_quoted_identifier_case() -> None:
+    tokens = tokenize('SELECT * FROM "MyTable"')
+    quoted = [t for t in tokens if t.quoted]
+    assert quoted[0].value == "MyTable"
+
+
+def test_tokenizer_handles_dollar_quoted_strings() -> None:
+    tokens = tokenize("SELECT $tag$ DROP TABLE audit_events $tag$")
+    assert not any(t.upper == "DROP" for t in tokens if t.kind == "WORD")
+
+
+def test_dollar_quoted_body_is_not_treated_as_sql() -> None:
+    assert_statement_allowed("SELECT $$ DROP TABLE audit_events $$")

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/research_identity.schema.json",
+  "title": "SixEyes Research Identity",
+  "description": "Canonical public Research identifier grammars. Mirrors Frozen RC1 (genome.schema.json, campaign.schema.json, generation.schema.json, vault_entry.schema.json) as reconciled by approved ACR-0001. Public Research codes are NOT database primary keys; sequence numbers carry no chronology, lifecycle, priority, or ownership meaning. Internal technical identity uses the separate *_record_id fields.",
+  "type": "object",
+  "properties": {
+    "genome_id": {
+      "type": "string",
+      "pattern": "^#[A-Za-z0-9]{3,}$",
+      "description": "Case-sensitive. Never uppercased, lowercased, or case-folded."
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^#CAMP-[0-9]{2,}$"
+    },
+    "generation_id": {
+      "type": "string",
+      "pattern": "^GEN-[0-9]{2,}$"
+    },
+    "genome_record_id": {
+      "type": "string",
+      "description": "Internal, opaque, time-sortable database identity. Distinct field; never a public Research code."
+    },
+    "campaign_record_id": {
+      "type": "string",
+      "description": "Internal, opaque, time-sortable database identity. Distinct field; never a public Research code."
+    },
+    "generation_record_id": {
+      "type": "string",
+      "description": "Internal, opaque, time-sortable database identity. Distinct field; never a public Research code."
+    }
+  },
+  "additionalProperties": false
+}

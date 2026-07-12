@@ -1,0 +1,434 @@
+{
+  "artifact": "SixEyes Milestone 0 \u2014 Phase 0.3 Rev3 (second post-audit correction) DELIVERED",
+  "root": "SixEyes/",
+  "status": "Phases 0.1 and 0.2 COMPLETE and ACCEPTED. Phase 0.3 Rev3 DELIVERED, awaiting verification. Phase 0.4 NOT started.",
+  "generated_note": "FILE_MANIFEST.json enumerates every archived file except itself.",
+  "manifest_entry_count": 80,
+  "total_files_including_manifest": 81,
+  "checksum_algorithm": "SHA-256",
+  "excludes_from_entries": [
+    "FILE_MANIFEST.json"
+  ],
+  "lockfile": {
+    "path": "backend/uv.lock",
+    "sha256": "7e9f5a2a81791e8c19ed6298bdfa9575bc619649edc8ca221b33c8dddf435c27",
+    "unmodified_since_phase_0_2": true,
+    "note": "No dependency added in Rev3. Guard remains pure-stdlib."
+  },
+  "phase_0_3_rev3": {
+    "audit_response": "all 8 findings addressed; no ACR required",
+    "procedural_sql": "DO/CALL/EXECUTE/PERFORM/CREATE|ALTER FUNCTION|PROCEDURE|TRIGGER|RULE refused unconditionally, bodies never parsed",
+    "raw_sql": "narrow allowlist (SELECT/WITH/INSERT/UPDATE/DELETE/CREATE|DROP INDEX/COMMENT/ANALYZE/SET); all schema DDL refused",
+    "offline": "private io.StringIO buffer; complete SQL validated BEFORE writing to destination; nothing emitted on failure",
+    "listener_wiring": "guard + preflight moved to importable modules; test spies on guard during a real alembic upgrade to prove env.py registered it",
+    "sandbox_tests": "188 passed, 0 failed (3 require real SQLAlchemy MetaData: reported not-run, not passed)",
+    "known_gap": "ruff format --check NOT executed in sandbox (ruff not installable offline); run `uv run ruff format .` once and commit",
+    "pending_user_env": "ruff, ruff format, mypy, import-linter, pytest --cov, live PostgreSQL (13 integration tests)"
+  },
+  "tracked_beyond_milestone_0": [
+    "Extend protected_tables.py with the funded-rule version-history table when the Accounts schema defines it (name deliberately NOT invented)."
+  ],
+  "open_acrs": "none",
+  "files": [
+    {
+      "path": ".editorconfig",
+      "size_bytes": 338,
+      "sha256": "c2399dca25bd93d988b0239198b62a48efa80d7bdec258db84208bd3380f931f"
+    },
+    {
+      "path": ".env.example",
+      "size_bytes": 2835,
+      "sha256": "ad65874b391145e9a2651c73cd3a2e1e2b9c46ff4b7700d721d65839c212cb88"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 562,
+      "sha256": "a1d298678a433b959493ffe87c881a13310cbdf4da1da8641d77dedee61b0dda"
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "size_bytes": 842,
+      "sha256": "97e885ef09045c88876596806388df639297ac0ced8b3a6a9dbcc1230510300a"
+    },
+    {
+      "path": "BUILD_LOG.md",
+      "size_bytes": 55975,
+      "sha256": "69d2d8f1f68b3f7b91f2a84164b6faaa39eb45e4f03e3e5448f1dc63b2c7cb22"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 2376,
+      "sha256": "2991d69303df4c3eb8f9886ee68c555ef29a91a8376cb93c481aef84daf0741d"
+    },
+    {
+      "path": "MILESTONE_0_CHECKLIST.md",
+      "size_bytes": 20618,
+      "sha256": "1f68e82f72caa5f470c7c5977f2cf2160ac46719f2ca80d938f14dd77b841d6f"
+    },
+    {
+      "path": "Makefile",
+      "size_bytes": 3242,
+      "sha256": "14344f0a8af8ad228e9b3a7c3436ec5051453fd1a7552516d95f827d17e7c775"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2591,
+      "sha256": "369b244565f8223cc9a6d9245ccb08e0aefc8a2774d2e86d135ef0a85262ad34"
+    },
+    {
+      "path": "TREE.txt",
+      "size_bytes": 4321,
+      "sha256": "e089a453a9df5529cb8d8f2f467c1216237a403631b7aa12c75477c1077aaacb"
+    },
+    {
+      "path": "backend/alembic.ini",
+      "size_bytes": 2240,
+      "sha256": "fb23a61a9612265d82ee312d67ba6617ee7afd236dca5b7dbc4f0c3e3e287cbd"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "size_bytes": 46,
+      "sha256": "5e649aa7bc9e069c3aaf2f6fe5e63809a3a7e43582534a7facc1b8cff415a5fb"
+    },
+    {
+      "path": "backend/app/api/__init__.py",
+      "size_bytes": 93,
+      "sha256": "1f6639208d80810dc5b89b29b904248d5bc61c5c80918b208d9b95721d6fa55b"
+    },
+    {
+      "path": "backend/app/core/__init__.py",
+      "size_bytes": 94,
+      "sha256": "909c10549fd39e5958962827c1b5d6cbb06d33c3a07cf34f583b005083265de4"
+    },
+    {
+      "path": "backend/app/core/clock.py",
+      "size_bytes": 1216,
+      "sha256": "785d928c1377dcfbb50b80439aad0f9877d9814a9b83a3c522185dda38479e90"
+    },
+    {
+      "path": "backend/app/core/config.py",
+      "size_bytes": 8682,
+      "sha256": "0ceda35a897d8356485e55271747b4076a0643f49e31df74e45554f0a1fd1edf"
+    },
+    {
+      "path": "backend/app/core/env_keys.py",
+      "size_bytes": 4162,
+      "sha256": "a75567c2a70ba0765d5cc14c86871d0f9ff5d3de044989d03612f414b07e3194"
+    },
+    {
+      "path": "backend/app/core/errors.py",
+      "size_bytes": 629,
+      "sha256": "164d5cbdf123343a35a11e50f071a266d75332fae396ffa31b7e9ddf089fd9f2"
+    },
+    {
+      "path": "backend/app/core/ids.py",
+      "size_bytes": 4214,
+      "sha256": "4a5572a372dd0a3799dc9cff4818b799ad71c09f7c472320c1780484c44592e3"
+    },
+    {
+      "path": "backend/app/core/references.py",
+      "size_bytes": 4584,
+      "sha256": "12e94ddfc8ec0662f082870098b17f97bca19cdbf343200bdcb002f0d4bf3015"
+    },
+    {
+      "path": "backend/app/domain/__init__.py",
+      "size_bytes": 96,
+      "sha256": "eb837459a63c87a10facb4270b7e3b79e76226e676cf1e28f4bbf4b9e71bcfe8"
+    },
+    {
+      "path": "backend/app/domain/research/__init__.py",
+      "size_bytes": 99,
+      "sha256": "219942dfdeb1a59d0a15add61bb50327b0cd984303e9c5bbf5bdf139bb5451a8"
+    },
+    {
+      "path": "backend/app/domain/research/identity.py",
+      "size_bytes": 4864,
+      "sha256": "10f441310c862d983f7e03710c0e2b3e3e5274dd1d0f7637f7153a52f17e9741"
+    },
+    {
+      "path": "backend/app/infrastructure/__init__.py",
+      "size_bytes": 63,
+      "sha256": "b2bc016abd4eec8f74a1de4374886dbfba16883a49e709bd47d0275617d493d7"
+    },
+    {
+      "path": "backend/app/infrastructure/database/__init__.py",
+      "size_bytes": 86,
+      "sha256": "36c7725678c977166291a29d782625efc30826c8603214b418e11154d8d9ab75"
+    },
+    {
+      "path": "backend/app/infrastructure/database/column_policy.py",
+      "size_bytes": 2769,
+      "sha256": "7a226d3feb124212c780397ea0b5367e9d51e7b52e1e70298a9586fba356ee94"
+    },
+    {
+      "path": "backend/app/infrastructure/database/migration_guard.py",
+      "size_bytes": 25909,
+      "sha256": "c4a81f6538598ce4809e9a4048919afc70365921db381d570a3875cba72bd506"
+    },
+    {
+      "path": "backend/app/infrastructure/database/migration_policy.py",
+      "size_bytes": 19918,
+      "sha256": "71e7452af871d7603e5268a6f373d5a41ee2b2d383433aa10158eba8ec433eaa"
+    },
+    {
+      "path": "backend/app/infrastructure/database/migration_preflight.py",
+      "size_bytes": 2182,
+      "sha256": "1d19f8d1132e092d218b76b78a868533e0c9c25ef2fce187bc9773f0060b1579"
+    },
+    {
+      "path": "backend/app/infrastructure/database/naming.py",
+      "size_bytes": 1370,
+      "sha256": "5b0ac972af683f564a38f035204a2fdcf01ed3957e060a0f82de7be4f27a64c9"
+    },
+    {
+      "path": "backend/app/infrastructure/database/protected_tables.py",
+      "size_bytes": 5142,
+      "sha256": "c40aa20f95e0fb9c3f12c994f2366e4b552f37ed1ba702c2a84aab9118c846eb"
+    },
+    {
+      "path": "backend/app/infrastructure/secrets/__init__.py",
+      "size_bytes": 59,
+      "sha256": "72e606a0f0a38b3ff35c6fd7d68c6723ab32056a73f36cbeaa8ec9c46aab20c4"
+    },
+    {
+      "path": "backend/app/infrastructure/secrets/resolver.py",
+      "size_bytes": 3405,
+      "sha256": "61b9d200e7182c588e8462282a740559f83db22ce02acb717c81f3918d1d8220"
+    },
+    {
+      "path": "backend/app/models/__init__.py",
+      "size_bytes": 96,
+      "sha256": "914f86ed769a32439dba4cde7090d0a0833315e438ff353f3142d0d350e23e9b"
+    },
+    {
+      "path": "backend/app/repositories/__init__.py",
+      "size_bytes": 102,
+      "sha256": "534dd56158787884907de0da6106c469e7771e08cf6f567c0d48fd8c43433f62"
+    },
+    {
+      "path": "backend/app/schemas/__init__.py",
+      "size_bytes": 97,
+      "sha256": "a48e5609138acc1b1d43b6d4fd2fe0bc2ec95fdaa73e67a84022f5df7e12a041"
+    },
+    {
+      "path": "backend/app/services/__init__.py",
+      "size_bytes": 98,
+      "sha256": "0b4bf28bc884c4765df2a015da810b5bc18278583671ba2d32ef26913d54be2c"
+    },
+    {
+      "path": "backend/app/tests/__init__.py",
+      "size_bytes": 37,
+      "sha256": "8612e2841d78bff63e29d60d129924bd485473939f37a087b23852bb05d64b26"
+    },
+    {
+      "path": "backend/app/tests/architecture/__init__.py",
+      "size_bytes": 26,
+      "sha256": "2d8a7a9dd6c061f429bb4ca214cc2a9335e64221211505ea7e6f999b2f1e95cf"
+    },
+    {
+      "path": "backend/app/tests/architecture/test_research_id_guards.py",
+      "size_bytes": 1705,
+      "sha256": "e8c9bc6237cbfad1167f5924587cefb29d70e82f64e4969edc1f51a72b101c36"
+    },
+    {
+      "path": "backend/app/tests/contract/__init__.py",
+      "size_bytes": 22,
+      "sha256": "773567ac711f72d29719463c411bc669b09c7b7ba0d981fd2aaa8e3342e76175"
+    },
+    {
+      "path": "backend/app/tests/contract/test_research_identity_schema_parity.py",
+      "size_bytes": 3350,
+      "sha256": "98c4875ae96fcd538c6cd722cf1247e1a7375e0e33af1c0fefacd41e8855b4fc"
+    },
+    {
+      "path": "backend/app/tests/integration/__init__.py",
+      "size_bytes": 25,
+      "sha256": "9b2ca0b32cc3b595848682e6ced8e87a76f93e029c434b56ec733f8edef06357"
+    },
+    {
+      "path": "backend/app/tests/integration/test_migrations_postgres.py",
+      "size_bytes": 17236,
+      "sha256": "48de86864f3d4244c895c45a5af228e6d2f868bc3887b74d01d7c0d953f2f951"
+    },
+    {
+      "path": "backend/app/tests/unit/__init__.py",
+      "size_bytes": 18,
+      "sha256": "71ea5ca4145ccab694d1c7b4f426289b2fea907b022413bd89e3e8ad9564c419"
+    },
+    {
+      "path": "backend/app/tests/unit/test_clock.py",
+      "size_bytes": 1489,
+      "sha256": "33a40c9a3eba8e37cf6ef4506f08328e230defe21275f1f4db27e907cba58a64"
+    },
+    {
+      "path": "backend/app/tests/unit/test_config.py",
+      "size_bytes": 4178,
+      "sha256": "151ae5322fe40d86ffccb98931086fdcf81ac5523d94658790fb5e28e65df679"
+    },
+    {
+      "path": "backend/app/tests/unit/test_env_keys.py",
+      "size_bytes": 3502,
+      "sha256": "d588f1dd3e0508c15f9e1d87a3f3883344a5626623ac348ef41a7d4af6a29dea"
+    },
+    {
+      "path": "backend/app/tests/unit/test_ids.py",
+      "size_bytes": 3375,
+      "sha256": "d68b14b51e1968ed29b8b856a1f488bc6370bc0e8107b23ded25186368595e31"
+    },
+    {
+      "path": "backend/app/tests/unit/test_migration_config.py",
+      "size_bytes": 4011,
+      "sha256": "e547d20ae425d176e9cb6a186815580c08bccf106a7031a864d8c2ec94b8f0bf"
+    },
+    {
+      "path": "backend/app/tests/unit/test_migration_guard.py",
+      "size_bytes": 10279,
+      "sha256": "46e1b39ab66a5aea6ac7c96615d564e43f1be677f50d567d64100a86cab33c56"
+    },
+    {
+      "path": "backend/app/tests/unit/test_migration_policy.py",
+      "size_bytes": 14495,
+      "sha256": "afaf58c7e68e40a645e463464094e20182846e3734f359a526b7e188ff7e84ed"
+    },
+    {
+      "path": "backend/app/tests/unit/test_migration_rawsql_policy.py",
+      "size_bytes": 6548,
+      "sha256": "c5f82435423b6398ae33306dc0836ea9dc0821f27539f2f2ca80ebfa887830f3"
+    },
+    {
+      "path": "backend/app/tests/unit/test_references.py",
+      "size_bytes": 3422,
+      "sha256": "5d0d64cc3391381faad63a9e14232557cf52ece37ab0d05369e4fe48fb83cb4e"
+    },
+    {
+      "path": "backend/app/tests/unit/test_research_identity.py",
+      "size_bytes": 3522,
+      "sha256": "68782e0eda0b5b0154ec70c77d323aa8e7c235f9738b0e2355b7064fa5b75739"
+    },
+    {
+      "path": "backend/app/workers/__init__.py",
+      "size_bytes": 97,
+      "sha256": "4e2df3cd6e1a041ace5bf5d45af891c4a083a37567118ed7317b4f500ec14717"
+    },
+    {
+      "path": "backend/migrations/env.py",
+      "size_bytes": 5588,
+      "sha256": "5afad1ac1b5d9dae4290650ab2f88934f7bb05bb59f9c90b6b116424a8c3eb64"
+    },
+    {
+      "path": "backend/migrations/script.py.mako",
+      "size_bytes": 1679,
+      "sha256": "c7ceeba833d00015afc727fb175de7d02c5c79cbff53581269e482f6480a9b77"
+    },
+    {
+      "path": "backend/migrations/versions/0001_baseline.py",
+      "size_bytes": 1959,
+      "sha256": "09dc333954e0f1d30e4ae22b55bfc04210b904070d539f93576643228319cf57"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "size_bytes": 4969,
+      "sha256": "51657eae439cd89d60a3b2d8b702ca48d15395a4f8b76731004fbde7934bc6e5"
+    },
+    {
+      "path": "backend/uv.lock",
+      "size_bytes": 182745,
+      "sha256": "7e9f5a2a81791e8c19ed6298bdfa9575bc619649edc8ca221b33c8dddf435c27"
+    },
+    {
+      "path": "docker-compose.yml",
+      "size_bytes": 2438,
+      "sha256": "215e77ef9e37689d0fbc1e6acb661a2c8e73b64315a76d8913311786d8d5279d"
+    },
+    {
+      "path": "docs/ARCHITECTURE_LINKS.md",
+      "size_bytes": 3419,
+      "sha256": "0cc109e70cbb8a542cb747c05ccc5669be3795d33b123ca40ffa7a6da7d5129a"
+    },
+    {
+      "path": "docs/MIGRATION_POLICY.md",
+      "size_bytes": 20757,
+      "sha256": "db1d5352191eab2bbf13e171c7cb30a7f109e46e13cf8d2a01e786095f637eae"
+    },
+    {
+      "path": "docs/adr/0001-milestone-0-foundation-decisions.md",
+      "size_bytes": 2946,
+      "sha256": "f5eb59dd655fdc26e68bd48c8ad36461d50de91094ccf2e450ada59dbff1645f"
+    },
+    {
+      "path": "docs/adr/ACR-0001-id-namespace-reconciliation.md",
+      "size_bytes": 9433,
+      "sha256": "46935f5f7145a62df182f44e84b86b1fb1af9862e3cce696b5d2e12fbe31aeb1"
+    },
+    {
+      "path": "docs/verification/DOCKER_VERIFICATION.md",
+      "size_bytes": 4734,
+      "sha256": "0e356c5d5029f6783d94bf4d7825fbeef5a947c4ae009930eadae1b02497f520"
+    },
+    {
+      "path": "docs/verification/PHASE_0_3_VERIFICATION.md",
+      "size_bytes": 9193,
+      "sha256": "ca2a22ee0f6806b6a66e1ac4835715b06611862e1675e35619267fe8a0373ddf"
+    },
+    {
+      "path": "docs/verification/evidence/phase02-compose-ps-after-restart.txt",
+      "size_bytes": 728,
+      "sha256": "fd46dcee42bd1d18cc41e3c59a0efd04d6c2cbaad074eaed2d633a861822c992"
+    },
+    {
+      "path": "docs/verification/evidence/phase02-compose-ps-before-restart.txt",
+      "size_bytes": 720,
+      "sha256": "93a0cb7dc5415a6da1b1d58607c3a075702f6473b87df6c40067e9df10efb70c"
+    },
+    {
+      "path": "docs/verification/evidence/phase02-persistence-proof.txt",
+      "size_bytes": 1831,
+      "sha256": "8733a09f1041199a4f847651b14e706aec6ab56f2f9de55efd9e183be05f3948"
+    },
+    {
+      "path": "docs/verification/evidence/phase02-service-logs-after-restart.txt",
+      "size_bytes": 11537,
+      "sha256": "7fcafd2da4765807821920eeafa1c7499d08a932f3d2922dd04f799fbd7d89df"
+    },
+    {
+      "path": "docs/verification/evidence/phase02-service-logs.txt",
+      "size_bytes": 6077,
+      "sha256": "35529a71802cf68df0c753ce80c4d31b6e3e751da1a42cad7f94d7d28ff00073"
+    },
+    {
+      "path": "docs/verification/verify_migrations.sh",
+      "size_bytes": 1854,
+      "sha256": "5ecfc40acf5b03b8bda31974f77f6447e5964dd91a2dcffe4dcaeda2e08b1176"
+    },
+    {
+      "path": "docs/verification/verify_persistence.sh",
+      "size_bytes": 3923,
+      "sha256": "6fe64f0dfbf8f5bdb158ff99226f7fec33dc376009e5011a02071466fc48314b"
+    },
+    {
+      "path": "frontend/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "schemas/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "schemas/research_identity.schema.json",
+      "size_bytes": 1554,
+      "sha256": "75b231e0b839c6fea346bead7e24531f3ecf49c1afee1a826a5eebcb551dd271"
+    },
+    {
+      "path": "tools/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/migration_check.py",
+      "size_bytes": 2110,
+      "sha256": "2b6beb53fbffedfcaf5f42a8000808df140b10bb3b007286a2aed0fc9d44c7b6"
+    }
+  ]
+}
