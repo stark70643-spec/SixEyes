@@ -15,16 +15,12 @@ from typing import Final
 from sqlalchemy import MetaData
 
 from app.infrastructure.database.column_policy import (
-    CURRENCY_PRECISION,
-    CURRENCY_SCALE,
     FORBIDDEN_MONEY_TYPES,
     MONETARY_NAME_HINTS,
     NAMING_CONVENTION,
 )
 
 __all__ = [
-    "CURRENCY_PRECISION",
-    "CURRENCY_SCALE",
     "FORBIDDEN_MONEY_TYPES",
     "MONETARY_NAME_HINTS",
     "NAMING_CONVENTION",

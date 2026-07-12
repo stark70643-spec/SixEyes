@@ -63,9 +63,9 @@ ALLOWED_TEMPORAL_TYPES: Final[frozenset[str]] = frozenset(
     {"DateTime", "DATETIME", "TIMESTAMP", "TimeStamp"}
 )
 
-#: Fixed-precision types acceptable for persisted money (§7).
-ALLOWED_MONEY_TYPES: Final[frozenset[str]] = frozenset({"Numeric", "NUMERIC", "DECIMAL"})
-
-#: Fixed-precision currency amount (§7: fixed decimal with currency code).
-CURRENCY_PRECISION: Final[int] = 18
-CURRENCY_SCALE: Final[int] = 8
+#: Fixed-precision types acceptable for persisted money (§7): *"Use fixed-precision
+#: numeric fields."* A monetary column MUST resolve to one of these. §7 fixes **no**
+#: precision or scale — price precision is "instrument-defined" — so the checker enforces
+#: "is a fixed-precision numeric type", never a specific ``(precision, scale)``. Inventing
+#: a scale here (an earlier CURRENCY_SCALE=8 did) contradicts §7 and DO_NOT_INVENT.
+ALLOWED_MONEY_TYPES: Final[frozenset[str]] = frozenset({"Numeric", "NUMERIC", "DECIMAL", "Decimal"})

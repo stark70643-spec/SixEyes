@@ -11,13 +11,12 @@ from pathlib import Path
 
 import pytest
 
-from app.infrastructure.database.migration_policy import check_source
 from app.infrastructure.database.column_policy import (
-    CURRENCY_PRECISION,
-    CURRENCY_SCALE,
+    ALLOWED_MONEY_TYPES,
     FORBIDDEN_MONEY_TYPES,
     NAMING_CONVENTION,
 )
+from app.infrastructure.database.migration_policy import check_source
 from app.infrastructure.database.naming import metadata
 
 pytestmark = pytest.mark.unit
@@ -107,8 +106,11 @@ def test_float_types_are_forbidden_for_money() -> None:
     assert "REAL" in FORBIDDEN_MONEY_TYPES
 
 
-def test_currency_precision_is_fixed_point() -> None:
-    assert CURRENCY_PRECISION > CURRENCY_SCALE > 0
+def test_money_allows_fixed_precision_numeric_only() -> None:
+    # §7 fixes no scale: any fixed-precision numeric spelling is acceptable, floats never.
+    assert "Numeric" in ALLOWED_MONEY_TYPES
+    assert "DECIMAL" in ALLOWED_MONEY_TYPES
+    assert ALLOWED_MONEY_TYPES.isdisjoint(FORBIDDEN_MONEY_TYPES)
 
 
 @pytest.mark.parametrize("money_type", ["sa.Float", "sa.REAL", "sa.Double"])

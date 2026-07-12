@@ -1,4 +1,4 @@
-"""Canonical registry of protected audit and event tables.
+"""Canonical registry of protected audit and event tables — two frozen-faithful tiers.
 
 **This module is the single source of truth.** The migration guard (runtime), the
 static migration checker (`tools/migration_check.py`), and the tests all import the
@@ -10,6 +10,32 @@ Authority
 ordinary migration scripts."*
 `SIXEYES-DATA-DB-001 §8` (Immutable and append-only records): corrections create new
 versions or compensating records — append-only history is never destroyed in place.
+
+Two protection tiers (§8 and §11 are *different* rules)
+-------------------------------------------------------
+§11 forbids *destruction* (DROP / TRUNCATE / rename-away / destructive ALTER / schema
+relocation). §8 additionally forbids *in-place mutation* (UPDATE / DELETE / MERGE /
+ON CONFLICT DO UPDATE) of append-only history. Collapsing the two into one flat set is
+wrong, because three §4 tables are **state machines that mutate by design** and are
+*not* in the §8 append-only list:
+
+    outbox_events       -- SIXEYES-EVENT-OUTBOX-001: a row transitions PENDING ->
+                           CLAIMED -> PUBLISHED, updated in place by the outbox worker.
+    runtime_states      -- §4 "Governance and Runtime" *state* table, distinct from the
+                           *decision history* (god_decisions, governance_decisions) that
+                           §8 actually names.
+    dead_letter_records -- review status mutates.
+
+So the registry exposes two tiers:
+
+    DESTRUCTION_PROTECTED_TABLES  (16)  reject DROP / TRUNCATE / rename / destructive
+                                        ALTER / schema relocation / indirect destruction
+    APPEND_ONLY_TABLES            (13)  the above AND reject in-place UPDATE / DELETE /
+                                        MERGE mutation / ON CONFLICT DO UPDATE
+
+The three mutable-state tables are in the destruction tier only. This split was made
+under explicit change control (Phase 0.3 Rev4). It invents no table name and no
+semantics: it partitions the existing §4 names by the tier the frozen text assigns them.
 
 Every name below is taken **verbatim** from `SIXEYES-DATA-DB-001 §4` (Core relational
 entities). No table name is invented here.
@@ -27,15 +53,14 @@ Append-only / event history — §8 categories mapped to their §4 table names:
     "Trade modification history"            -> trade_modifications
     "audit events"                          -> audit_events (already listed)
     "God/Governance/Runtime decision history"
-                                            -> god_decisions, governance_decisions,
-                                               runtime_states
+                                            -> god_decisions, governance_decisions
     "provider/model health history"         -> provider_health_snapshots,
                                                ai_model_health_snapshots
     "historical data quality reports"       -> historical_quality_reports
 
-Event-sourcing integration tables — §4 "Integration"; the outbox is the event log
-that makes replay and audit reconstruction possible:
-    outbox_events, dead_letter_records
+Event-sourcing integration tables — §4 "Integration"/"Runtime"; protected from
+destruction (§11) but **mutable by design**, so NOT append-only:
+    outbox_events, dead_letter_records, runtime_states
 
 Deliberately NOT included (would require inventing a name — see DO_NOT_INVENT)
 -----------------------------------------------------------------------------
@@ -63,7 +88,7 @@ from __future__ import annotations
 
 from typing import Final
 
-#: Audit tables (SIXEYES-DATA-DB-001 §4 "Audit" and "Security").
+#: Audit tables (SIXEYES-DATA-DB-001 §4 "Audit" and "Security"). Append-only (§8).
 AUDIT_TABLES: Final[frozenset[str]] = frozenset(
     {
         "audit_events",
@@ -82,20 +107,65 @@ EVENT_TABLES: Final[frozenset[str]] = frozenset(
         "trade_modifications",
         "god_decisions",
         "governance_decisions",
-        "runtime_states",
         "provider_health_snapshots",
         "ai_model_health_snapshots",
         "historical_quality_reports",
+    }
+)
+
+#: Integration/runtime tables protected from DESTRUCTION (§11) but **mutable by design**
+#: — state machines the frozen architecture updates in place, so NOT append-only (§8).
+#: `outbox_events` (PENDING->CLAIMED->PUBLISHED per SIXEYES-EVENT-OUTBOX-001),
+#: `runtime_states` (Governance/Runtime state table, not decision *history*),
+#: `dead_letter_records` (review status mutates).
+MUTABLE_STATE_TABLES: Final[frozenset[str]] = frozenset(
+    {
         "outbox_events",
+        "runtime_states",
         "dead_letter_records",
     }
 )
 
-#: The canonical protected set. Import this; do not re-declare it anywhere.
-PROTECTED_TABLES: Final[frozenset[str]] = AUDIT_TABLES | EVENT_TABLES
+#: Tier A — DESTRUCTION_PROTECTED: all 16 canonical protected tables. Reject DROP,
+#: TRUNCATE, rename-away, destructive ALTER, schema relocation, and indirect destruction.
+DESTRUCTION_PROTECTED_TABLES: Final[frozenset[str]] = (
+    AUDIT_TABLES | EVENT_TABLES | MUTABLE_STATE_TABLES
+)
 
-#: Logical schemas whose contents are protected wholesale (§3 "audit" schema).
+#: Tier B — APPEND_ONLY: the 13 tables the frozen authority governs as append-only (§8).
+#: Reject in-place UPDATE, DELETE, MERGE mutation, ON CONFLICT DO UPDATE, and other
+#: in-place replacement; permit plain INSERT and ON CONFLICT DO NOTHING. Strict subset of
+#: DESTRUCTION_PROTECTED_TABLES; the three mutable-state tables are excluded.
+APPEND_ONLY_TABLES: Final[frozenset[str]] = AUDIT_TABLES | EVENT_TABLES
+
+#: Backwards-compatible alias. Historically "protected" meant the destruction tier, and
+#: `is_protected()` still answers that tier. Retained so existing importers keep working.
+PROTECTED_TABLES: Final[frozenset[str]] = DESTRUCTION_PROTECTED_TABLES
+
+#: Logical schemas whose contents are protected wholesale (§3 "audit" schema). Everything
+#: in the audit schema is an audit table, hence both destruction-protected and append-only.
 PROTECTED_SCHEMAS: Final[frozenset[str]] = frozenset({"audit"})
+
+
+# --- Executable invariants (fail import if the two tiers ever drift) ---------
+#: These asserts run at import time, so any edit that breaks the 16/13 split or the exact
+#: set difference cannot even be imported, let alone ship. Mirrored by unit tests.
+assert len(DESTRUCTION_PROTECTED_TABLES) == 16, "destruction tier must hold all 16 names"
+assert len(APPEND_ONLY_TABLES) == 13, "append-only tier must hold exactly 13 names"
+assert APPEND_ONLY_TABLES < DESTRUCTION_PROTECTED_TABLES, "append-only must be a strict subset"
+assert DESTRUCTION_PROTECTED_TABLES - APPEND_ONLY_TABLES == MUTABLE_STATE_TABLES, (
+    "the only difference between the tiers is the three mutable-state tables"
+)
+assert sorted(MUTABLE_STATE_TABLES) == ["dead_letter_records", "outbox_events", "runtime_states"]
+
+
+def _normalize(table_name: str) -> tuple[str | None, str]:
+    """Return ``(schema_or_None, bare_name)`` lowercased and quote-stripped."""
+    name = table_name.strip().strip('"').strip("'").lower()
+    if "." in name:
+        schema, _, bare = name.partition(".")
+        return schema.strip().strip('"'), bare.strip().strip('"')
+    return None, name
 
 
 def is_protected_schema(schema_name: str) -> bool:
@@ -104,17 +174,26 @@ def is_protected_schema(schema_name: str) -> bool:
 
 
 def is_protected(table_name: str) -> bool:
-    """True if ``table_name`` is a protected audit/event table.
+    """True if ``table_name`` is DESTRUCTION-protected (Tier A, all 16 + audit schema).
 
     Comparison is case-insensitive and schema-qualification aware: both
     ``audit_events`` and ``audit.audit_events`` are protected. Quoting is stripped.
     """
-    name = table_name.strip().strip('"').strip("'").lower()
-    if "." in name:
-        schema, _, bare = name.partition(".")
-        schema = schema.strip().strip('"')
-        bare = bare.strip().strip('"')
-        if schema in PROTECTED_SCHEMAS:
-            return True
-        return bare in PROTECTED_TABLES
-    return name in PROTECTED_TABLES
+    schema, bare = _normalize(table_name)
+    if schema is not None and schema in PROTECTED_SCHEMAS:
+        return True
+    return bare in DESTRUCTION_PROTECTED_TABLES
+
+
+def is_append_only(table_name: str) -> bool:
+    """True if ``table_name`` is APPEND-ONLY (Tier B, the 13 + audit schema).
+
+    Append-only tables additionally reject in-place mutation (UPDATE/DELETE/MERGE/
+    ON CONFLICT DO UPDATE). The three mutable-state tables (`outbox_events`,
+    `runtime_states`, `dead_letter_records`) are destruction-protected but return False
+    here — the frozen architecture updates them in place by design.
+    """
+    schema, bare = _normalize(table_name)
+    if schema is not None and schema in PROTECTED_SCHEMAS:
+        return True
+    return bare in APPEND_ONLY_TABLES

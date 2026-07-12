@@ -20,9 +20,13 @@ from app.infrastructure.database.migration_guard import (
     tokenize,
 )
 from app.infrastructure.database.protected_tables import (
+    APPEND_ONLY_TABLES,
     AUDIT_TABLES,
+    DESTRUCTION_PROTECTED_TABLES,
     EVENT_TABLES,
+    MUTABLE_STATE_TABLES,
     PROTECTED_TABLES,
+    is_append_only,
     is_protected,
     is_protected_schema,
 )
@@ -30,11 +34,42 @@ from app.infrastructure.database.protected_tables import (
 pytestmark = pytest.mark.unit
 
 
-# --- registry ---------------------------------------------------------------
+# --- registry: two frozen-faithful tiers (Phase 0.3 Rev4, Decision 3) --------
 
 
-def test_registry_is_the_union_of_audit_and_event_tables() -> None:
-    assert PROTECTED_TABLES == AUDIT_TABLES | EVENT_TABLES
+def test_destruction_tier_holds_all_sixteen_canonical_names() -> None:
+    assert len(DESTRUCTION_PROTECTED_TABLES) == 16
+    assert DESTRUCTION_PROTECTED_TABLES == AUDIT_TABLES | EVENT_TABLES | MUTABLE_STATE_TABLES
+    # PROTECTED_TABLES is the retained compat alias for the destruction tier.
+    assert PROTECTED_TABLES == DESTRUCTION_PROTECTED_TABLES
+
+
+def test_append_only_tier_holds_exactly_thirteen_names() -> None:
+    assert len(APPEND_ONLY_TABLES) == 13
+    assert APPEND_ONLY_TABLES == AUDIT_TABLES | EVENT_TABLES
+
+
+def test_append_only_is_a_strict_subset_of_destruction_tier() -> None:
+    assert APPEND_ONLY_TABLES < DESTRUCTION_PROTECTED_TABLES
+
+
+def test_tier_difference_is_exactly_the_three_mutable_state_tables() -> None:
+    assert DESTRUCTION_PROTECTED_TABLES - APPEND_ONLY_TABLES == MUTABLE_STATE_TABLES
+    assert {"outbox_events", "runtime_states", "dead_letter_records"} == MUTABLE_STATE_TABLES
+
+
+@pytest.mark.parametrize("table", sorted(MUTABLE_STATE_TABLES))
+def test_mutable_state_tables_are_destruction_protected_but_not_append_only(table: str) -> None:
+    # Protected from DROP/TRUNCATE/rename, but the frozen architecture mutates them in
+    # place (SIXEYES-EVENT-OUTBOX-001), so they are NOT append-only.
+    assert is_protected(table)
+    assert not is_append_only(table)
+
+
+@pytest.mark.parametrize("table", sorted(APPEND_ONLY_TABLES))
+def test_append_only_tables_are_both_protected_and_append_only(table: str) -> None:
+    assert is_protected(table)
+    assert is_append_only(table)
 
 
 @pytest.mark.parametrize(
@@ -220,8 +255,7 @@ def test_indirect_destructive_operations_are_rejected(sql: str) -> None:
 def test_every_statement_in_multi_statement_sql_is_inspected() -> None:
     with pytest.raises(ProtectedTableViolation):
         assert_statement_allowed(
-            "CREATE TABLE t (id int); ALTER TABLE t ADD COLUMN x text; "
-            "TRUNCATE TABLE audit_events"
+            "CREATE TABLE t (id int); ALTER TABLE t ADD COLUMN x text; TRUNCATE TABLE audit_events"
         )
 
 
