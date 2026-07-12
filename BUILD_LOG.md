@@ -1118,3 +1118,74 @@ destroy untracked implementation work outside the restore set.
 
 Authority restored and verified. Phase 0.3 Rev4 correction planning resumes against the frozen
 text. **Phase 0.4 not started.**
+
+---
+
+## 2026-07-13 — Phase 0.3 Rev4, Finding 6: non-live quality gates runnable and green
+
+**Branch:** `phase-0.3-rev4-fixes`. Rev4 commits so far (one finding per commit, each revertible):
+`cd88b1d` F0 · `8661712` F1 · `c5ac312` F2 · `cccc179` F3 · `68f7992` F4 · `24751eb` F5.
+This entry records **F6 only**: making every non-live gate runnable and green from the repo root.
+
+### Defects fixed (quality-gate wiring only — no architecture, no F0–F5 change)
+
+1. `make lint` / `make type` / `make test` each ended in a `pnpm` command against `frontend/`,
+   which is a `.gitkeep` skeleton until Phase 0.5. Every one exited **2** (`pnpm: command not
+   found`), so the three aggregate gates could not pass from the root. **Fix:** each frontend step
+   is now guarded by `@if [ -f $(FRONTEND)/package.json ]; then <cmd>; else echo "…skipping"; fi`.
+   The guard prints a skip notice today and, once the skeleton lands, runs the real command whose
+   nonzero exit still propagates (the `if …; then <cmd>; fi` compound returns `<cmd>`'s status).
+2. `make type` ran `mypy app`, but `pyproject.toml` excludes `migrations/versions`, leaving
+   `migrations/env.py` type-checked by nothing. **Fix:** `mypy app` → `mypy app migrations`
+   (matches the standalone gate the CI will run).
+
+No other files changed. `backend/uv.lock` untouched (the tokenizer/checker remain pure-stdlib —
+no dependency resolution occurred). `.env` was never read.
+
+### Gate evidence — run from the repository root (all exit 0)
+
+Driver: `f6_gates.sh` — no `eval`, no `bash -c`, no failure-hiding pipes; each gate's real exit
+code recorded; script exits nonzero if any gate fails. Result: **RESULT: PASS**, script exit 0.
+
+| # | Gate | Result | exit |
+|---|------|--------|------|
+| 1 | `uv lock --check` | lock consistent with `pyproject.toml` | 0 |
+| 2 | `uv sync --locked --all-extras --dev` | resolved, no lock mutation | 0 |
+| 3 | `ruff check .` | All checks passed! | 0 |
+| 4 | `ruff format --check .` | all files already formatted | 0 |
+| 5 | `mypy app migrations` | Success, no issues | 0 |
+| 6 | `lint-imports` | 5 contracts kept, 0 broken | 0 |
+| 7 | `pytest --cov` | **717 passed, 11 skipped**, coverage **91.86%** (≥60 floor) | 0 |
+| 8 | `make migration-check` | static gate clean tree | 0 |
+| 9 | `alembic history` (offline; no PostgreSQL) | `<base> -> 0001_baseline (head)` | 0 |
+| 10 | `make lint` | 3 backend gates + frontend-skip notice | 0 |
+| 11 | `make type` | `mypy app migrations` + frontend-skip notice | 0 |
+| 12 | `make test` | `pytest --cov -m "contract or unit or architecture"` (672 passed) + skip notice | 0 |
+
+The 11 skipped in gate 7 are the live-PostgreSQL integration tests, which skip for the correct
+missing-`SIXEYES_TEST_POSTGRES_ADMIN_URL` reason (F5 harness; live run is F7). Gate 9 validates the
+Alembic config + revision graph **without** opening a database connection.
+
+### Nonzero-exit propagation proof (gates fail loudly; F0–F4 still enforced)
+
+Planted `backend/migrations/versions/9997_f6_probe.py` containing `op.drop_table("audit_events")`,
+then ran the aggregate gate:
+
+```
+$ make migration-check
+MIGRATION POLICY: FAIL - 1 violation(s)
+  [PROTECTED_TABLE] ... drop_table on protected table 'audit_events'
+make: *** [migration-check] Error 1     # exit=2 (nonzero)
+$ rm -f backend/migrations/versions/9997_f6_probe.py
+$ make migration-check                  # clean tree
+... exit=0
+```
+
+The static gate caught the protected-table DROP (F0/F1 enforcement intact) and make propagated a
+nonzero exit — the gate does not mask failures. Probe removed; working tree clean afterward.
+
+### Status
+
+F6 complete: every non-live quality gate runs green from the repository root and fails loudly on a
+planted violation. **F7 (live isolated-PostgreSQL round-trip) not started — blocked on the operator
+supplying `SIXEYES_TEST_POSTGRES_ADMIN_URL`. Phase 0.4 not started. Manual approvals remain enabled.**

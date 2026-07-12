@@ -5,7 +5,12 @@ BACKEND := backend
 FRONTEND := frontend
 
 .DEFAULT_GOAL := help
-.PHONY: help setup lock lock-backend lock-frontend lint type test test-unit test-arch up down migrate docs-validate clean
+.PHONY: help setup lock lock-backend lock-frontend lint type test test-unit test-arch up down migrate migrate-down migration-check migration-test docs-validate clean
+
+# Frontend steps are Phase 0.5. Until frontend/package.json exists they are skipped, so
+# every backend quality gate runs green from the repository root without pnpm installed.
+# A failing frontend command (once present) still propagates a nonzero exit, because the
+# `if ...; then <cmd>; fi` compound returns <cmd>'s exit status.
 
 help: ## Show available tasks
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -13,30 +18,30 @@ help: ## Show available tasks
 
 setup: ## Install backend + frontend deps and pre-commit hooks (requires network)
 	cd $(BACKEND) && uv sync --all-extras --dev
-	cd $(FRONTEND) && pnpm install --frozen-lockfile
+	@if [ -f $(FRONTEND)/package.json ]; then cd $(FRONTEND) && pnpm install --frozen-lockfile; else echo "frontend/ skeleton not present (Phase 0.5) — skipping frontend install"; fi
 	uv run --project $(BACKEND) pre-commit install
 
 lock-backend: ## Generate/refresh committed backend lock (uv.lock); requires network
 	cd $(BACKEND) && uv lock
 
 lock-frontend: ## Generate/refresh committed frontend lock; requires frontend/package.json (Phase 0.5)
-	cd $(FRONTEND) && pnpm install --lockfile-only
+	@if [ -f $(FRONTEND)/package.json ]; then cd $(FRONTEND) && pnpm install --lockfile-only; else echo "frontend/ skeleton not present (Phase 0.5) — skipping frontend lock"; fi
 
 lock: lock-backend lock-frontend ## Both locks; fully usable once the frontend skeleton exists (Phase 0.5)
 
-lint: ## Ruff lint + format check + import-linter boundary contracts
+lint: ## Ruff lint + format check + import-linter boundary contracts (frontend when present)
 	cd $(BACKEND) && uv run ruff check .
 	cd $(BACKEND) && uv run ruff format --check .
 	cd $(BACKEND) && uv run lint-imports
-	cd $(FRONTEND) && pnpm run lint
+	@if [ -f $(FRONTEND)/package.json ]; then cd $(FRONTEND) && pnpm run lint; else echo "frontend/ skeleton not present (Phase 0.5) — skipping frontend lint"; fi
 
-type: ## Static type checking (mypy strict, tsc)
-	cd $(BACKEND) && uv run mypy app
-	cd $(FRONTEND) && pnpm run typecheck
+type: ## Static type checking (mypy strict on app + migrations; tsc when present)
+	cd $(BACKEND) && uv run mypy app migrations
+	@if [ -f $(FRONTEND)/package.json ]; then cd $(FRONTEND) && pnpm run typecheck; else echo "frontend/ skeleton not present (Phase 0.5) — skipping frontend typecheck"; fi
 
-test: test-unit test-arch ## Run the full offline test gate
+test: test-unit test-arch ## Run the full offline test gate (frontend when present)
 	cd $(BACKEND) && uv run pytest --cov -m "contract or unit or architecture"
-	cd $(FRONTEND) && pnpm run test
+	@if [ -f $(FRONTEND)/package.json ]; then cd $(FRONTEND) && pnpm run test; else echo "frontend/ skeleton not present (Phase 0.5) — skipping frontend test"; fi
 
 test-unit: ## Backend unit tests only
 	cd $(BACKEND) && uv run pytest -m unit
