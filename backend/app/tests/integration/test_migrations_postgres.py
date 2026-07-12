@@ -19,7 +19,7 @@ from __future__ import annotations
 import io
 import os
 import uuid
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
@@ -92,6 +92,29 @@ def downgrade() -> None:
 '''
 
 
+#: Every throwaway database name carries this exact prefix. The create/terminate/drop
+#: paths operate on nothing else, so the application database can never be affected.
+_THROWAWAY_PREFIX = "sixeyes_migtest_"
+
+#: A complete, valid SIXEYES_* environment so env.py's load_runtime_profile() succeeds.
+#: Every value is a harmless placeholder *reference string* except the database reference,
+#: which points at SIXEYES_TEST_DB_URL (set per test to the throwaway DSN). None of the
+#: placeholders is ever resolved — env.py resolves only ``database.url_reference``.
+_BASE_MIGRATION_ENV = {
+    "SIXEYES_ENVIRONMENT": "test",
+    "SIXEYES_BOOTSTRAP__VAULT_MASTER_KEY_REFERENCE": "env:PLACEHOLDER_VAULT_KEY",
+    "SIXEYES_BOOTSTRAP__DATABASE_BOOTSTRAP_CREDENTIAL_REFERENCE": "env:PLACEHOLDER_DB_BOOTSTRAP",
+    "SIXEYES_BOOTSTRAP__DEPLOYMENT_IDENTITY_REFERENCE": "env:PLACEHOLDER_DEPLOY_ID",
+    "SIXEYES_DATABASE__URL_REFERENCE": "env:SIXEYES_TEST_DB_URL",
+    "SIXEYES_REDIS__URL_REFERENCE": "env:PLACEHOLDER_REDIS_URL",
+    "SIXEYES_OBJECT_STORAGE__ENDPOINT_REFERENCE": "env:PLACEHOLDER_MINIO_ENDPOINT",
+    "SIXEYES_OBJECT_STORAGE__ACCESS_KEY_REFERENCE": "env:PLACEHOLDER_MINIO_ACCESS",
+    "SIXEYES_OBJECT_STORAGE__SECRET_KEY_REFERENCE": "env:PLACEHOLDER_MINIO_SECRET",
+    "SIXEYES_OBJECT_STORAGE__BUCKET": "sixeyes-migtest",
+    "SIXEYES_VAULT__MASTER_KEY_REFERENCE": "env:PLACEHOLDER_VAULT_KEY",
+}
+
+
 def _admin_url() -> str:
     url = os.environ.get(ADMIN_URL_ENV)
     if not url:
@@ -102,32 +125,68 @@ def _admin_url() -> str:
     return url
 
 
+def _new_throwaway_db_name() -> str:
+    return f"{_THROWAWAY_PREFIX}{uuid.uuid4().hex[:12]}"
+
+
+def _assert_safe_throwaway(db_name: str, admin_url: str) -> None:
+    """Fail closed unless ``db_name`` is a dedicated throwaway that is neither a system
+    database nor the application database named in the admin URL."""
+    assert db_name.startswith(_THROWAWAY_PREFIX), f"not a throwaway name: {db_name!r}"
+    assert db_name not in ("postgres", "template0", "template1"), db_name
+    admin_db = sa.engine.make_url(admin_url).database
+    assert db_name != admin_db, "refusing to operate on the admin/application database"
+
+
+def _admin_exec(maint_url: str, sql: str, params: dict[str, str] | None = None) -> None:
+    """Run one admin statement on the ``postgres`` maintenance DB; dispose in finally."""
+    engine = sa.create_engine(maint_url, isolation_level="AUTOCOMMIT")
+    try:
+        with engine.connect() as conn:
+            conn.execute(sa.text(sql), params or {})
+    finally:
+        engine.dispose()
+
+
+@pytest.fixture(autouse=True)
+def _isolated_migration_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Set a complete, valid SIXEYES_* env for every test (auto-restored on teardown)."""
+    for key, value in _BASE_MIGRATION_ENV.items():
+        monkeypatch.setenv(key, value)
+
+
 @pytest.fixture
 def temp_database() -> Iterator[str]:
-    """Create an isolated throwaway database and drop it afterwards."""
+    """Create an isolated throwaway database and always drop it afterwards.
+
+    Admin operations run against the ``postgres`` maintenance database, never the
+    application database. The name is a dedicated ``sixeyes_migtest_*`` and is safety-
+    checked before creation and before the drop. Cleanup runs even if the fixture body
+    or the test raises; the drop targets only the generated database.
+    """
     admin_url = _admin_url()
-    db_name = f"sixeyes_migtest_{uuid.uuid4().hex[:12]}"
+    db_name = _new_throwaway_db_name()
+    _assert_safe_throwaway(db_name, admin_url)
+    maint_url = (
+        sa.engine.make_url(admin_url).set(database="postgres").render_as_string(hide_password=False)
+    )
 
-    admin_engine = sa.create_engine(admin_url, isolation_level="AUTOCOMMIT")
-    with admin_engine.connect() as conn:
-        conn.execute(sa.text(f'CREATE DATABASE "{db_name}"'))
-    admin_engine.dispose()
-
-    target = sa.engine.make_url(admin_url).set(database=db_name)
+    created = False
     try:
+        _admin_exec(maint_url, f'CREATE DATABASE "{db_name}"')
+        created = True
+        target = sa.engine.make_url(admin_url).set(database=db_name)
         yield target.render_as_string(hide_password=False)
     finally:
-        admin_engine = sa.create_engine(admin_url, isolation_level="AUTOCOMMIT")
-        with admin_engine.connect() as conn:
-            conn.execute(
-                sa.text(
-                    "SELECT pg_terminate_backend(pid) FROM pg_stat_activity "
-                    "WHERE datname = :db AND pid <> pg_backend_pid()"
-                ),
+        if created:
+            _assert_safe_throwaway(db_name, admin_url)  # re-verify before dropping
+            _admin_exec(
+                maint_url,
+                "SELECT pg_terminate_backend(pid) FROM pg_stat_activity "
+                "WHERE datname = :db AND pid <> pg_backend_pid()",
                 {"db": db_name},
             )
-            conn.execute(sa.text(f'DROP DATABASE IF EXISTS "{db_name}"'))
-        admin_engine.dispose()
+            _admin_exec(maint_url, f'DROP DATABASE IF EXISTS "{db_name}"')
 
 
 @pytest.fixture
@@ -141,14 +200,19 @@ def malicious_revision() -> Iterator[Path]:
         path.unlink(missing_ok=True)
 
 
-def _cfg(database_url: str) -> Config:
-    """Alembic config pointed at the throwaway DB through the approved reference path."""
-    os.environ["SIXEYES_TEST_DB_URL"] = database_url
-    os.environ["SIXEYES_DATABASE__URL_REFERENCE"] = "env:SIXEYES_TEST_DB_URL"
+@pytest.fixture
+def _cfg(monkeypatch: pytest.MonkeyPatch) -> Callable[[str], Config]:
+    """Factory: build an Alembic config pointed at the throwaway DB via the approved
+    reference path. ``SIXEYES_TEST_DB_URL`` is set through monkeypatch so teardown reliably
+    restores it (no untracked global environment mutation)."""
 
-    cfg = Config(str(ALEMBIC_INI))
-    cfg.set_main_option("script_location", str(BACKEND_ROOT / "migrations"))
-    return cfg
+    def make(database_url: str) -> Config:
+        monkeypatch.setenv("SIXEYES_TEST_DB_URL", database_url)
+        cfg = Config(str(ALEMBIC_INI))
+        cfg.set_main_option("script_location", str(BACKEND_ROOT / "migrations"))
+        return cfg
+
+    return make
 
 
 def _table_exists(url: str, table: str) -> bool:
@@ -200,7 +264,9 @@ def _audit_rows(url: str) -> list[str]:
 # --- round-trip -------------------------------------------------------------
 
 
-def test_upgrade_head_creates_no_domain_tables(temp_database: str) -> None:
+def test_upgrade_head_creates_no_domain_tables(
+    temp_database: str, _cfg: Callable[[str], Config]
+) -> None:
     command.upgrade(_cfg(temp_database), "head")
 
     assert _table_exists(temp_database, "alembic_version")
@@ -214,7 +280,7 @@ def test_upgrade_head_creates_no_domain_tables(temp_database: str) -> None:
     assert tables == {"alembic_version"}, f"baseline must create no domain tables: {tables}"
 
 
-def test_downgrade_base_round_trip(temp_database: str) -> None:
+def test_downgrade_base_round_trip(temp_database: str, _cfg: Callable[[str], Config]) -> None:
     cfg = _cfg(temp_database)
     command.upgrade(cfg, "head")
     assert _current_revision(temp_database) == "0001_baseline"
@@ -223,7 +289,9 @@ def test_downgrade_base_round_trip(temp_database: str) -> None:
     assert _current_revision(temp_database) is None
 
 
-def test_second_upgrade_head_proves_repeatability(temp_database: str) -> None:
+def test_second_upgrade_head_proves_repeatability(
+    temp_database: str, _cfg: Callable[[str], Config]
+) -> None:
     cfg = _cfg(temp_database)
 
     command.upgrade(cfg, "head")
@@ -238,38 +306,42 @@ def test_second_upgrade_head_proves_repeatability(temp_database: str) -> None:
     assert first == second == "0001_baseline"
 
 
-def test_upgrade_fails_closed_without_configuration(temp_database: str) -> None:
+def test_upgrade_fails_closed_without_configuration(
+    temp_database: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """With no database reference configured, the migration must fail, not guess."""
     cfg = Config(str(ALEMBIC_INI))
     cfg.set_main_option("script_location", str(BACKEND_ROOT / "migrations"))
 
-    saved = {
-        key: os.environ.pop(key, None)
-        for key in ("SIXEYES_DATABASE__URL_REFERENCE", "SIXEYES_TEST_DB_URL")
-    }
-    try:
-        with pytest.raises(Exception, match=r"(?i)database|config|reference|unresolved"):
-            command.upgrade(cfg, "head")
-    finally:
-        for key, value in saved.items():
-            if value is not None:
-                os.environ[key] = value
+    # Remove the database reference (monkeypatch restores it on teardown).
+    monkeypatch.delenv("SIXEYES_DATABASE__URL_REFERENCE", raising=False)
+    monkeypatch.delenv("SIXEYES_TEST_DB_URL", raising=False)
+
+    with pytest.raises(Exception, match=r"(?i)database|config|reference|unresolved"):
+        command.upgrade(cfg, "head")
 
 
 # --- END-TO-END: a malicious revision is stopped by the real machinery -------
 
 
 def test_static_gate_rejects_malicious_revision(malicious_revision: Path) -> None:
-    """`make migration-check` (the static gate) rejects it."""
+    """`make migration-check` (the static gate) rejects it.
+
+    The malicious revision uses raw ``op.execute("TRUNCATE ...")``. As of Rev4 F2, raw
+    TRUNCATE is not even an allowed raw-SQL form, so it is refused as RAW_SQL_FORBIDDEN
+    before the protected-table analysis. Either rule means the revision is stopped; the
+    assertion is on rejection of this file, not on which rule fired first.
+    """
     from app.infrastructure.database.migration_policy import check_directory
 
     violations = check_directory(VERSIONS_DIR)
-    assert any(v.rule == "PROTECTED_TABLE" for v in violations), violations
-    assert any("9999_malicious" in v.path for v in violations)
+    malicious = [v for v in violations if "9999_malicious" in v.path]
+    assert malicious, violations
+    assert any(v.rule in ("PROTECTED_TABLE", "RAW_SQL_FORBIDDEN") for v in malicious), malicious
 
 
 def test_offline_sql_mode_rejects_malicious_revision_before_emitting(
-    temp_database: str, malicious_revision: Path
+    temp_database: str, malicious_revision: Path, _cfg: Callable[[str], Config]
 ) -> None:
     """`alembic upgrade --sql` must abort BEFORE emitting any destructive SQL."""
     cfg = _cfg(temp_database)
@@ -281,7 +353,7 @@ def test_offline_sql_mode_rejects_malicious_revision_before_emitting(
 
 
 def test_online_upgrade_rejects_malicious_revision_and_data_survives(
-    temp_database: str, malicious_revision: Path
+    temp_database: str, malicious_revision: Path, _cfg: Callable[[str], Config]
 ) -> None:
     """The real `alembic upgrade` is blocked, and protected data is untouched.
 
@@ -309,7 +381,7 @@ def test_online_upgrade_rejects_malicious_revision_and_data_survives(
 
 
 def test_runtime_listener_blocks_destructive_sql_on_a_live_connection(
-    temp_database: str,
+    temp_database: str, _cfg: Callable[[str], Config]
 ) -> None:
     """The listener rejects destructive SQL on a real engine.
 
@@ -361,8 +433,9 @@ def _seed_protected_row(url: str) -> None:
         with engine.begin() as conn:
             conn.execute(sa.text("CREATE TABLE IF NOT EXISTS audit_events (id TEXT PRIMARY KEY)"))
             conn.execute(
-                sa.text("INSERT INTO audit_events (id) VALUES ('AUD-KEEPME') "
-                        "ON CONFLICT DO NOTHING")
+                sa.text(
+                    "INSERT INTO audit_events (id) VALUES ('AUD-KEEPME') ON CONFLICT DO NOTHING"
+                )
             )
     finally:
         engine.dispose()
@@ -381,7 +454,7 @@ def _protected_row_present(url: str) -> bool:
 
 
 def test_env_online_registers_and_invokes_the_guard_listener(
-    temp_database: str, monkeypatch: pytest.MonkeyPatch
+    temp_database: str, monkeypatch: pytest.MonkeyPatch, _cfg: Callable[[str], Config]
 ) -> None:
     """Prove run_migrations_online() actually installs the listener on Alembic's engine.
 
@@ -401,7 +474,7 @@ def test_env_online_registers_and_invokes_the_guard_listener(
 
     monkeypatch.setattr(migration_guard, "assert_statement_allowed", spy)
 
-    cfg = _alembic_cfg(temp_database)
+    cfg = _cfg(temp_database)
     command.upgrade(cfg, "head")
 
     assert seen, "env.py did not install the guard listener on the migration engine"
@@ -411,7 +484,10 @@ def test_env_online_registers_and_invokes_the_guard_listener(
 
 
 def test_online_listener_rejects_procedural_revision_and_data_survives(
-    temp_database: str, procedural_revision: Path, monkeypatch: pytest.MonkeyPatch
+    temp_database: str,
+    procedural_revision: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    _cfg: Callable[[str], Config],
 ) -> None:
     """With the static preflight disabled, the connection listener must still stop it.
 
@@ -422,7 +498,7 @@ def test_online_listener_rejects_procedural_revision_and_data_survives(
     """
     from app.infrastructure.database import migration_preflight
 
-    cfg = _alembic_cfg(temp_database)
+    cfg = _cfg(temp_database)
     command.upgrade(cfg, "0001_baseline")
     _seed_protected_row(temp_database)
 
@@ -438,7 +514,7 @@ def test_online_listener_rejects_procedural_revision_and_data_survives(
 
 
 def test_offline_emits_no_sql_when_the_migration_is_rejected(
-    temp_database: str, procedural_revision: Path
+    temp_database: str, procedural_revision: Path, _cfg: Callable[[str], Config]
 ) -> None:
     """`--sql` must emit NOTHING when policy fails — not even partial output.
 
@@ -447,7 +523,7 @@ def test_offline_emits_no_sql_when_the_migration_is_rejected(
     buffers into a private StringIO, validates the complete text, and only then writes.
     """
     buffer = io.StringIO()
-    cfg = _alembic_cfg(temp_database)
+    cfg = _cfg(temp_database)
     cfg.output_buffer = buffer
 
     with pytest.raises(Exception, match=r"(?i)procedural|forbidden|policy|protected"):
@@ -459,7 +535,10 @@ def test_offline_emits_no_sql_when_the_migration_is_rejected(
 
 
 def test_offline_buffer_validates_before_emitting_even_without_preflight(
-    temp_database: str, procedural_revision: Path, monkeypatch: pytest.MonkeyPatch
+    temp_database: str,
+    procedural_revision: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    _cfg: Callable[[str], Config],
 ) -> None:
     """Isolate the buffer: with preflight off, the buffered-SQL validation must still stop it."""
     from app.infrastructure.database import migration_preflight
@@ -467,7 +546,7 @@ def test_offline_buffer_validates_before_emitting_even_without_preflight(
     monkeypatch.setattr(migration_preflight, "run_static_preflight", lambda *a, **k: None)
 
     buffer = io.StringIO()
-    cfg = _alembic_cfg(temp_database)
+    cfg = _cfg(temp_database)
     cfg.output_buffer = buffer
 
     with pytest.raises(Exception, match=r"(?i)procedural|forbidden|protected"):
@@ -482,3 +561,49 @@ def test_static_gate_rejects_the_procedural_revision(procedural_revision: Path) 
 
     violations = check_directory(VERSIONS_DIR)
     assert any(v.rule == "PROCEDURAL_SQL" for v in violations), violations
+
+
+# ---------------------------------------------------------------------------
+# Rev4 F5: DB-free regression guards. Marked `unit` so they run in the normal
+# offline gate (no PostgreSQL / admin URL required) and never inherit the
+# module's integration skip.
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.unit
+def test_no_undefined_cfg_helper_reference() -> None:
+    """The Rev3 typo (four dead NameErrors) must never return: no reference to a name
+    that the module does not define."""
+    import ast
+
+    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    referenced = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+    dead = "_" + "alembic_cfg"  # avoid the literal in source so this test never self-matches
+    assert dead not in referenced
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "bad_name",
+    ["sixeyes", "postgres", "template0", "template1", "", "migtest_x", "sixeyes_migtes"],
+)
+def test_assert_safe_throwaway_rejects_unsafe_names(bad_name: str) -> None:
+    admin = "postgresql+psycopg://u:p@h:5432/sixeyes"
+    with pytest.raises(AssertionError):
+        _assert_safe_throwaway(bad_name, admin)
+
+
+@pytest.mark.unit
+def test_assert_safe_throwaway_rejects_the_admin_url_database() -> None:
+    # Even a well-prefixed name is refused if it is the DB named in the admin URL.
+    admin = "postgresql+psycopg://u:p@h:5432/sixeyes_migtest_collide"
+    with pytest.raises(AssertionError):
+        _assert_safe_throwaway("sixeyes_migtest_collide", admin)
+
+
+@pytest.mark.unit
+def test_new_throwaway_db_name_is_prefixed_and_accepted() -> None:
+    name = _new_throwaway_db_name()
+    assert name.startswith(_THROWAWAY_PREFIX)
+    # A freshly generated throwaway name is accepted against a normal app-DB admin URL.
+    _assert_safe_throwaway(name, "postgresql+psycopg://u:p@h:5432/sixeyes")
