@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/genome-deck-node.schema.json",
+  "title": "SixEyes Genome Deck Node",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "node_id",
+    "strategy_id",
+    "strategy_version",
+    "genome_id",
+    "instrument",
+    "strategy_family",
+    "setup_family",
+    "production_status",
+    "health_state",
+    "decay_state",
+    "validation_score",
+    "survivability_score",
+    "signal_statistics",
+    "category_ids",
+    "size_metric",
+    "size_value",
+    "position_method",
+    "x",
+    "y",
+    "z",
+    "updated_at"
+  ],
+  "properties": {
+    "node_id": {
+      "type": "string"
+    },
+    "strategy_id": {
+      "type": "string"
+    },
+    "strategy_version": {
+      "type": "string"
+    },
+    "genome_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "strategy_family": {
+      "type": "string"
+    },
+    "setup_family": {
+      "type": "string"
+    },
+    "production_status": {
+      "type": "string"
+    },
+    "health_state": {
+      "type": "string"
+    },
+    "decay_state": {
+      "type": "string"
+    },
+    "validation_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "survivability_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "signal_statistics": {
+      "type": "object"
+    },
+    "category_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "size_metric": {
+      "type": "string"
+    },
+    "size_value": {
+      "type": "number",
+      "minimum": 0
+    },
+    "position_method": {
+      "type": "string"
+    },
+    "x": {
+      "type": "number"
+    },
+    "y": {
+      "type": "number"
+    },
+    "z": {
+      "type": "number"
+    },
+    "edge_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

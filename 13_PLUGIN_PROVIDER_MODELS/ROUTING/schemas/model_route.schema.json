@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/model-route.schema.json",
+  "title": "SixEyes AI Model Route",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "model_route_id",
+    "role",
+    "primary_model_profile_id",
+    "fallback_model_profile_ids",
+    "selection_policy_id",
+    "data_classification",
+    "cost_ceiling",
+    "status",
+    "last_verified_at"
+  ],
+  "properties": {
+    "model_route_id": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "primary_model_profile_id": {
+      "type": "string"
+    },
+    "fallback_model_profile_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "selection_policy_id": {
+      "type": "string"
+    },
+    "data_classification": {
+      "type": "string"
+    },
+    "cost_ceiling": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string"
+    },
+    "last_decision": {
+      "type": "object"
+    },
+    "last_verified_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

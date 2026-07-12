@@ -1,0 +1,534 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/core-contracts.schema.json",
+  "title": "SixEyes Core Contracts",
+  "$defs": {
+    "SignalLifecycle": {
+      "type": "string",
+      "enum": [
+        "FORMING",
+        "VALIDATING",
+        "ACTIVE",
+        "EXPIRED",
+        "INVALIDATED",
+        "BLOCKED",
+        "RESEARCH_ONLY",
+        "ARCHIVED"
+      ]
+    },
+    "TradabilityStatus": {
+      "type": "string",
+      "enum": [
+        "TRADABLE",
+        "NOT_TRADABLE",
+        "CONSUMED"
+      ]
+    },
+    "UserActionStatus": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "WATCHING",
+        "TAKEN",
+        "IGNORED"
+      ]
+    },
+    "NewsRiskLevel": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "LOW",
+        "MODERATE",
+        "HIGH",
+        "CRITICAL",
+        "UNKNOWN"
+      ]
+    },
+    "NewsRisk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "score",
+        "recommended_action",
+        "source_confidence",
+        "data_freshness"
+      ],
+      "properties": {
+        "level": {
+          "$ref": "#/$defs/NewsRiskLevel"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "primary_event": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event_category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scheduled_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "risk_window_start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "risk_window_end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "nq_relevance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "gc_relevance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "expected_volatility": {
+          "type": "string"
+        },
+        "source_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "breaking_news": {
+          "type": "boolean"
+        },
+        "data_freshness": {
+          "type": "string"
+        },
+        "recommended_action": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "SignalStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lifecycle_status",
+        "tradability_status",
+        "user_action_status",
+        "already_taken"
+      ],
+      "properties": {
+        "lifecycle_status": {
+          "$ref": "#/$defs/SignalLifecycle"
+        },
+        "tradability_status": {
+          "$ref": "#/$defs/TradabilityStatus"
+        },
+        "user_action_status": {
+          "$ref": "#/$defs/UserActionStatus"
+        },
+        "activated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "expired_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "expiry_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "already_taken": {
+          "type": "boolean"
+        }
+      }
+    },
+    "AccountContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "account_id",
+        "account_type",
+        "rule_profile_version",
+        "maximum_contracts",
+        "suggested_contracts",
+        "total_trade_risk",
+        "account_rule_decision"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "account_type": {
+          "type": "string",
+          "enum": [
+            "FUNDED",
+            "BROKER"
+          ]
+        },
+        "provider": {
+          "type": "string"
+        },
+        "variant": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rule_profile_version": {
+          "type": "string"
+        },
+        "maximum_contracts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "suggested_contracts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "risk_per_contract": {
+          "type": "number",
+          "minimum": 0
+        },
+        "total_trade_risk": {
+          "type": "number",
+          "minimum": 0
+        },
+        "daily_loss_remaining": {
+          "type": "number"
+        },
+        "drawdown_remaining": {
+          "type": "number"
+        },
+        "trades_remaining": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "daily_pnl": {
+          "type": "number"
+        },
+        "news_trading_allowed": {
+          "type": "boolean"
+        },
+        "overnight_holding_allowed": {
+          "type": "boolean"
+        },
+        "account_rule_decision": {
+          "type": "string",
+          "enum": [
+            "ALLOW",
+            "ALLOW_WITH_CAUTION",
+            "BLOCK",
+            "REVIEW_REQUIRED"
+          ]
+        }
+      }
+    },
+    "FiredSignal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "signal_id",
+        "instrument",
+        "direction",
+        "strategy_id",
+        "created_at",
+        "activated_at",
+        "status",
+        "entry_zone_low",
+        "entry_zone_high",
+        "current_price",
+        "maximum_chase_price",
+        "stop_price",
+        "tp1_price",
+        "tp2_price",
+        "rr_tp1",
+        "rr_tp2",
+        "account_context",
+        "news_risk",
+        "god_score",
+        "technical_confidence",
+        "market_confidence",
+        "negative_evidence",
+        "final_decision"
+      ],
+      "properties": {
+        "signal_id": {
+          "type": "string"
+        },
+        "instrument": {
+          "type": "string",
+          "enum": [
+            "NQ",
+            "GC"
+          ]
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "LONG",
+            "SHORT"
+          ]
+        },
+        "strategy_id": {
+          "type": "string"
+        },
+        "genome_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "campaign_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tier": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "activated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "$ref": "#/$defs/SignalStatus"
+        },
+        "entry_zone_low": {
+          "type": "number"
+        },
+        "entry_zone_high": {
+          "type": "number"
+        },
+        "current_price": {
+          "type": "number"
+        },
+        "maximum_chase_price": {
+          "type": "number"
+        },
+        "stop_price": {
+          "type": "number"
+        },
+        "structural_invalidation_price": {
+          "type": "number"
+        },
+        "stop_reason": {
+          "type": "string"
+        },
+        "tp1_price": {
+          "type": "number"
+        },
+        "tp2_price": {
+          "type": "number"
+        },
+        "rr_tp1": {
+          "const": 1.0
+        },
+        "rr_tp2": {
+          "const": 2.0
+        },
+        "account_context": {
+          "$ref": "#/$defs/AccountContext"
+        },
+        "news_risk": {
+          "$ref": "#/$defs/NewsRisk"
+        },
+        "god_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "technical_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "market_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "options_confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "conflict_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "negative_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "why_direction": {
+          "type": "string"
+        },
+        "why_now": {
+          "type": "string"
+        },
+        "why_entry": {
+          "type": "string"
+        },
+        "why_stop": {
+          "type": "string"
+        },
+        "why_targets": {
+          "type": "string"
+        },
+        "provider_health_summary": {
+          "type": "string"
+        },
+        "data_freshness": {
+          "type": "string"
+        },
+        "final_decision": {
+          "type": "string",
+          "enum": [
+            "ACTIVE_TRADABLE",
+            "BLOCKED",
+            "RESEARCH_ONLY"
+          ]
+        }
+      }
+    },
+    "Trade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trade_id",
+        "signal_id",
+        "account_id",
+        "instrument",
+        "direction",
+        "actual_entry",
+        "contracts",
+        "actual_stop",
+        "actual_tp1",
+        "state"
+      ],
+      "properties": {
+        "trade_id": {
+          "type": "string"
+        },
+        "signal_id": {
+          "type": "string"
+        },
+        "account_id": {
+          "type": "string"
+        },
+        "instrument": {
+          "type": "string",
+          "enum": [
+            "NQ",
+            "GC"
+          ]
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "LONG",
+            "SHORT"
+          ]
+        },
+        "actual_entry": {
+          "type": "number"
+        },
+        "contracts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "actual_stop": {
+          "type": "number"
+        },
+        "actual_tp1": {
+          "type": "number"
+        },
+        "actual_tp2": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "commission": {
+          "type": "number",
+          "minimum": 0
+        },
+        "exchange_fees": {
+          "type": "number",
+          "minimum": 0
+        },
+        "slippage_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "realized_pnl": {
+          "type": "number"
+        },
+        "unrealized_pnl": {
+          "type": "number"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "PENDING_ENTRY",
+            "OPEN",
+            "PARTIALLY_CLOSED",
+            "BREAKEVEN",
+            "CLOSED_WIN",
+            "CLOSED_LOSS",
+            "CLOSED_MANUAL",
+            "CANCELLED"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/capture-checkpoint.schema.json",
+  "title": "SixEyes Historical Capture Checkpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "checkpoint_id",
+    "source_id",
+    "capability_id",
+    "partition_id",
+    "last_capture_event_id",
+    "queue_watermark",
+    "writer_version",
+    "created_at"
+  ],
+  "properties": {
+    "checkpoint_id": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "capability_id": {
+      "type": "string"
+    },
+    "partition_id": {
+      "type": "string"
+    },
+    "last_source_sequence": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "last_source_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "last_capture_event_id": {
+      "type": "string"
+    },
+    "queue_watermark": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "writer_version": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

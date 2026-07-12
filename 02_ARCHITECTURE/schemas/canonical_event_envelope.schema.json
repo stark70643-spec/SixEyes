@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/canonical-event-envelope.schema.json",
+  "title": "SixEyes Canonical Event Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "aggregate_type",
+    "aggregate_id",
+    "sequence_number",
+    "occurred_at",
+    "recorded_at",
+    "producer",
+    "schema_version",
+    "correlation_id",
+    "idempotency_key",
+    "environment",
+    "payload_checksum",
+    "classification",
+    "retention_class"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "event_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "aggregate_type": {
+      "type": "string"
+    },
+    "aggregate_id": {
+      "type": "string"
+    },
+    "sequence_number": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "producer": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "correlation_id": {
+      "type": "string"
+    },
+    "causation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "market": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "instrument": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "user_scope": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload_checksum": {
+      "type": "string"
+    },
+    "classification": {
+      "type": "string"
+    },
+    "retention_class": {
+      "type": "string"
+    }
+  }
+}

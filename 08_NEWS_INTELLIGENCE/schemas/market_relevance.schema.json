@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/market-relevance.schema.json",
+  "title": "SixEyes News Market Relevance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "market_relevance_id",
+    "news_cluster_id",
+    "instrument",
+    "relevance_score",
+    "relevance_level",
+    "relevance_channels",
+    "directional_bias",
+    "directional_confidence",
+    "expected_volatility",
+    "expected_duration",
+    "supporting_rules",
+    "quality_state",
+    "warnings",
+    "created_at",
+    "expires_at"
+  ],
+  "properties": {
+    "market_relevance_id": {
+      "type": "string"
+    },
+    "news_cluster_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "relevance_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "relevance_level": {
+      "type": "string"
+    },
+    "relevance_channels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "directional_bias": {
+      "type": "string"
+    },
+    "directional_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "expected_volatility": {
+      "type": "string"
+    },
+    "expected_duration": {
+      "type": "string"
+    },
+    "session_sensitivity": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supporting_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "model_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quality_state": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

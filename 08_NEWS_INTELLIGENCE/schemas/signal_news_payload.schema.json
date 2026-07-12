@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/signal-news-payload.schema.json",
+  "title": "SixEyes Signal News Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "news_risk_id",
+    "risk_level",
+    "risk_score",
+    "recommended_action",
+    "primary_event",
+    "event_category",
+    "scheduled",
+    "breaking",
+    "risk_window_start",
+    "risk_window_end",
+    "nq_relevance",
+    "gc_relevance",
+    "directional_bias",
+    "directional_confidence",
+    "expected_volatility",
+    "verification_state",
+    "source_confidence",
+    "event_confidence",
+    "independent_source_count",
+    "primary_source_references",
+    "freshness_state",
+    "conflicts",
+    "warnings",
+    "summary",
+    "updated_at"
+  ],
+  "properties": {
+    "news_risk_id": {
+      "type": "string"
+    },
+    "risk_level": {
+      "type": "string"
+    },
+    "risk_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "recommended_action": {
+      "type": "string"
+    },
+    "primary_event": {
+      "type": "string"
+    },
+    "event_category": {
+      "type": "string"
+    },
+    "scheduled": {
+      "type": "boolean"
+    },
+    "breaking": {
+      "type": "boolean"
+    },
+    "scheduled_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "first_seen_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "risk_window_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "risk_window_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "time_to_event_seconds": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "nq_relevance": {
+      "type": "object"
+    },
+    "gc_relevance": {
+      "type": "object"
+    },
+    "directional_bias": {
+      "type": "string"
+    },
+    "directional_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "expected_volatility": {
+      "type": "string"
+    },
+    "verification_state": {
+      "type": "string"
+    },
+    "source_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "event_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "independent_source_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "primary_source_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "freshness_state": {
+      "type": "string"
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

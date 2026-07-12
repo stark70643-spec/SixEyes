@@ -1,0 +1,30 @@
+# Options and Dealer Domain Events
+
+```text
+OptionContractRegistered
+OptionContractIdentityConflictDetected
+OptionChainSnapshotCreated
+OptionChainSnapshotRejected
+OptionChainBecameStale
+OptionQuoteValidated
+OptionTradeClassified
+OpenInterestUpdated
+ImpliedVolatilityCalculated
+ImpliedVolatilityFailed
+GreeksCalculated
+GreeksMethodologyConflictDetected
+ExposureSnapshotCreated
+DealerScenarioCalculated
+DealerLevelCreated
+DealerLevelExpired
+OptionsRegimeChanged
+ZeroDTERiskChanged
+OptionsFlowDetected
+OptionsCapabilityDegraded
+OptionsCapabilityRecovered
+OptionsReplayBundleCreated
+```
+
+Events include artifact references, methodology references, quality, freshness, dealer assumptions, and warnings.
+
+Large chain payloads are referenced rather than embedded.

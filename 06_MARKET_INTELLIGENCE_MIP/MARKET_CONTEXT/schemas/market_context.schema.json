@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/market-context.schema.json",
+  "title": "SixEyes Market Context",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "market_context_id",
+    "market_state_id",
+    "instrument",
+    "contract_id",
+    "event_time",
+    "context_version",
+    "certification_state",
+    "overall_confidence",
+    "timeframe_alignment",
+    "session_context",
+    "structure_context",
+    "options_context",
+    "news_context",
+    "historical_context",
+    "supporting_evidence",
+    "negative_evidence",
+    "conflicts",
+    "warnings",
+    "fresh_until"
+  ],
+  "properties": {
+    "market_context_id": {
+      "type": "string"
+    },
+    "market_state_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "context_version": {
+      "type": "string"
+    },
+    "certification_state": {
+      "type": "string"
+    },
+    "overall_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "timeframe_alignment": {
+      "type": "object"
+    },
+    "session_context": {
+      "type": "object"
+    },
+    "structure_context": {
+      "type": "object"
+    },
+    "options_context": {
+      "type": "object"
+    },
+    "news_context": {
+      "type": "object"
+    },
+    "historical_context": {
+      "type": "object"
+    },
+    "memory_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failure_memory_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "market_dna_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "negative_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fresh_until": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

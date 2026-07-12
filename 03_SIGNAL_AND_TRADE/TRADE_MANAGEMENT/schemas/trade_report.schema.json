@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/trade-report.schema.json",
+  "title": "SixEyes Trade Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_id",
+    "period_type",
+    "period_start",
+    "period_end",
+    "timezone",
+    "filters",
+    "trade_ids",
+    "signal_ids",
+    "metrics",
+    "account_metrics",
+    "quality_warnings",
+    "report_version",
+    "generated_at"
+  ],
+  "properties": {
+    "report_id": {
+      "type": "string"
+    },
+    "period_type": {
+      "type": "string",
+      "enum": [
+        "DAILY",
+        "WEEKLY",
+        "MONTHLY",
+        "CUSTOM"
+      ]
+    },
+    "period_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "filters": {
+      "type": "object"
+    },
+    "trade_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "signal_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "account_metrics": {
+      "type": "object"
+    },
+    "quality_warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pnl_methodology_version": {
+      "type": "string"
+    },
+    "report_version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

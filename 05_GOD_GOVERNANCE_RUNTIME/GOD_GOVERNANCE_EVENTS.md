@@ -1,0 +1,44 @@
+# God Engine, Governance, and Runtime Events
+
+```text
+GodDecisionRequested
+EvidenceTrustAssessed
+EvidenceRejected
+ConflictDetected
+ConflictResolved
+ConflictReviewRequired
+EngineHealthChanged
+CapabilityHealthChanged
+GodDecisionApproved
+GodDecisionApprovedWithCaution
+GodDecisionRejected
+GodDecisionReviewRequired
+GodDecisionExpired
+EvolutionRecommendationCreated
+GovernancePolicyCreated
+GovernancePolicyApproved
+GovernancePolicyActivated
+GovernanceApprovalRequested
+GovernanceApprovalGranted
+GovernanceApprovalRejected
+RuntimeDirectiveActivated
+RuntimeDirectiveReleased
+KillSwitchActivated
+KillSwitchReleased
+ScopePaused
+ScopeHalted
+ScopeQuarantined
+ScopeFrozen
+DegradedModeActivated
+DegradedModeEnded
+DriftDetected
+FailureDetected
+RollbackStarted
+RollbackCompleted
+RollbackFailed
+RecoveryVerified
+```
+
+Events carry scope, versions, reasons, causation, correlation, actor, timestamp, and audit reference.
+
+No event contains credential plaintext.

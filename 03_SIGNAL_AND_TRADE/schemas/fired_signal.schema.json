@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/fired-signal.schema.json",
+  "title": "SixEyes Complete Fired Signal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "signal_id",
+    "signal_candidate_id",
+    "instrument",
+    "contract_id",
+    "direction",
+    "strategy",
+    "lifecycle",
+    "entry",
+    "risk_targets",
+    "account",
+    "news_risk",
+    "market_intelligence",
+    "options_intelligence",
+    "god_decision",
+    "confidence",
+    "evidence",
+    "explanations",
+    "system_health",
+    "actions",
+    "created_at",
+    "activated_at",
+    "expires_at",
+    "schema_version"
+  ],
+  "properties": {
+    "signal_id": {
+      "type": "string"
+    },
+    "signal_candidate_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "LONG",
+        "SHORT"
+      ]
+    },
+    "setup_type": {
+      "type": "string"
+    },
+    "strategy": {
+      "type": "object"
+    },
+    "lifecycle": {
+      "type": "object"
+    },
+    "entry": {
+      "type": "object"
+    },
+    "risk_targets": {
+      "type": "object"
+    },
+    "account": {
+      "type": "object"
+    },
+    "news_risk": {
+      "type": "object"
+    },
+    "market_intelligence": {
+      "type": "object"
+    },
+    "options_intelligence": {
+      "type": "object"
+    },
+    "god_decision": {
+      "type": "object"
+    },
+    "confidence": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "explanations": {
+      "type": "object"
+    },
+    "system_health": {
+      "type": "object"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "TAKE_TRADE",
+          "WATCH",
+          "IGNORE",
+          "FULL_ANALYSIS"
+        ]
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "activated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "schema_version": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# Stage 4 Changelog
+
+Added:
+
+- `14_DATA_BACKEND/DATA_ENGINE/INSTRUMENT_REGISTRY.md`
+- `14_DATA_BACKEND/DATA_ENGINE/schemas/instrument.schema.json`
+- `14_DATA_BACKEND/DATA_ENGINE/instruments/NQ.json`
+- `14_DATA_BACKEND/DATA_ENGINE/instruments/GC.json`
+- `14_DATA_BACKEND/DATA_ENGINE/ARCHITECTURE.md`
+- `14_DATA_BACKEND/DATA_ENGINE/CANONICAL_MARKET_EVENT.md`
+- `14_DATA_BACKEND/DATA_ENGINE/schemas/canonical_market_event.schema.json`
+- `14_DATA_BACKEND/DATA_ENGINE/NORMALIZATION_RULES.md`
+- `14_DATA_BACKEND/DATA_ENGINE/SESSION_CALENDAR.md`
+- `14_DATA_BACKEND/DATA_ENGINE/schemas/session_calendar.schema.json`
+- `14_DATA_BACKEND/FEATURE_STORE/FEATURE_REGISTRY.md`
+- `14_DATA_BACKEND/FEATURE_STORE/schemas/feature_definition.schema.json`
+- `14_DATA_BACKEND/FORMULAS_FEATURES/FORMULA_GOVERNANCE.md`
+- `14_DATA_BACKEND/FORMULAS_FEATURES/CORE_FORMULA_REFERENCE.md`
+- `14_DATA_BACKEND/DATA_ENGINE/LIVE_REPLAY_EQUIVALENCE.md`
+- `14_DATA_BACKEND/code/backend/app/schemas/market_data_contracts.py`
+- `14_DATA_BACKEND/code/backend/app/services/instrument_math.py`
+- `14_DATA_BACKEND/code/backend/app/services/bar_builder.py`
+- `14_DATA_BACKEND/code/backend/app/services/core_formulas.py`
+- `17_TESTS_CERTIFICATION/STAGE4_ACCEPTANCE_MATRIX.md`
+- `17_TESTS_CERTIFICATION/unit/test_instrument_math.py`
+- `17_TESTS_CERTIFICATION/unit/test_core_formulas.py`
+- `17_TESTS_CERTIFICATION/integration/LIVE_REPLAY_EQUIVALENCE_TEST_REQUIREMENTS.md`
+- `18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_04.md`

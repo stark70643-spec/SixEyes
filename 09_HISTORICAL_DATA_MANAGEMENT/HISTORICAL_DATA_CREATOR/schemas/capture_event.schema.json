@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/capture-event.schema.json",
+  "title": "SixEyes Historical Capture Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capture_event_id",
+    "source_class",
+    "data_type",
+    "instrument",
+    "ingestion_timestamp",
+    "capture_timestamp",
+    "schema_version",
+    "payload",
+    "license_classification"
+  ],
+  "properties": {
+    "capture_event_id": {
+      "type": "string"
+    },
+    "source_event_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_class": {
+      "type": "string",
+      "enum": [
+        "PROVIDER_HISTORICAL",
+        "SIXEYES_LIVE_CAPTURED",
+        "SIXEYES_DERIVED"
+      ]
+    },
+    "provider_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plugin_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data_type": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "exchange_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "provider_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "ingestion_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "capture_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sequence_number": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "adapter_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "license_classification": {
+      "type": "string"
+    },
+    "correlation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

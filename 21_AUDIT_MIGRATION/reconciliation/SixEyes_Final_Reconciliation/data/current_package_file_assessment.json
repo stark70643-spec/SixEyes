@@ -1,0 +1,3162 @@
+[
+  {
+    "current_path": "README.md",
+    "line_count": 139,
+    "word_count": 444,
+    "size_bytes": 3769,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "31b51d49dc828c14ba8e748cea8a7ee644aaeaf8eb4a84a129eaee864d8e5269"
+  },
+  {
+    "current_path": "00_MASTER/00_MASTER_SOURCE_OF_TRUTH.md",
+    "line_count": 240,
+    "word_count": 828,
+    "size_bytes": 6072,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "856b679ad2ddde2b1a0fa292d4358783e1ed8f28fb4530e98e9c98cc0d736997"
+  },
+  {
+    "current_path": "00_MASTER/01_PROJECT_STATUS.md",
+    "line_count": 213,
+    "word_count": 547,
+    "size_bytes": 4953,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "327777a5487cabe083be3d2baa63feb2d8ab7438a7743672d8ccb6d59536f493"
+  },
+  {
+    "current_path": "00_MASTER/02_FINAL_ENGINE_INDEX.md",
+    "line_count": 182,
+    "word_count": 443,
+    "size_bytes": 3707,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "00791122cc59db12209be0cd1a4ebcdaf62bceab4d00861460f929fdef9b5b4d"
+  },
+  {
+    "current_path": "00_MASTER/03_COMPONENT_CLASSIFICATION.md",
+    "line_count": 113,
+    "word_count": 209,
+    "size_bytes": 1630,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "ac6c085f3add15f417cbbc2a02f8f434e50f378035fd073a9e79640e0e9cdb7b"
+  },
+  {
+    "current_path": "00_MASTER/04_CLAUDE_INSTRUCTIONS.md",
+    "line_count": 63,
+    "word_count": 174,
+    "size_bytes": 1259,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "62288b87b0b1301cf7bff266ba95c2f4ab57491a0ce9cc07b0a40c368ce6ae16"
+  },
+  {
+    "current_path": "00_MASTER/05_FOLDER_TREE.md",
+    "line_count": 455,
+    "word_count": 869,
+    "size_bytes": 19308,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "398a7741e3414cd7ea130a94c8cccaf80ceab9c357ba7f23b720911ba66fec5c"
+  },
+  {
+    "current_path": "00_MASTER/06_FREEZE_PLUGIN_AI_INFRASTRUCTURE_V2_3.md",
+    "line_count": 36,
+    "word_count": 115,
+    "size_bytes": 939,
+    "status": "CURRENT_AUTHORITY_RECONCILE_IN_V3",
+    "sha256": "402033c73fdb414c040560aa21d38d5697a2e37ab91f20bb7c436efed9025ea0"
+  },
+  {
+    "current_path": "00_MASTER/07_FREEZE_INFRASTRUCTURE_PROVIDER_ARCHITECTURE.md",
+    "line_count": 31,
+    "word_count": 152,
+    "size_bytes": 1225,
+    "status": "CURRENT_AUTHORITY_RECONCILE_IN_V3",
+    "sha256": "b06bd76c5f53a17bb6c4153791197f691f10b9086d868a3b48376393fbe200c5"
+  },
+  {
+    "current_path": "00_MASTER/08_FREEZE_NEWS_SIGNAL_TRADE_ACCOUNT_ARCHITECTURE.md",
+    "line_count": 25,
+    "word_count": 105,
+    "size_bytes": 781,
+    "status": "CURRENT_AUTHORITY_RECONCILE_IN_V3",
+    "sha256": "655f9a5c7a298e4316a7e5fd3df3931143405db4938673e4b97080131112d15e"
+  },
+  {
+    "current_path": "00_MASTER/09_MASTER_ARCHITECTURE_INDEX.md",
+    "line_count": 617,
+    "word_count": 3225,
+    "size_bytes": 26453,
+    "status": "CURRENT_AUTHORITY_RECONCILE_IN_V3",
+    "sha256": "ecec9505bc27771f2981df83aa8f631168b3fff32452c1e351b2cbfe63535017"
+  },
+  {
+    "current_path": "01_CORE_CONCEPT/01_WHAT_IS_SIXEYES.md",
+    "line_count": 170,
+    "word_count": 777,
+    "size_bytes": 5480,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "e7c9cafe10f9e9dbefc36a42ef1e875dae84b3daf7694f5b5f1cd6bd47ab8c79"
+  },
+  {
+    "current_path": "01_CORE_CONCEPT/02_PROJECT_SCOPE.md",
+    "line_count": 91,
+    "word_count": 480,
+    "size_bytes": 3651,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "05145e5710542fa3883eb45323266be080969a96f0511a171cf0aa88aa1f7a6f"
+  },
+  {
+    "current_path": "01_CORE_CONCEPT/03_TARGET_MARKETS.md",
+    "line_count": 86,
+    "word_count": 343,
+    "size_bytes": 2434,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "f37eaaa907a449ef1c50e84218f05c26fec12c4743287cb7c16a845abe7deadc"
+  },
+  {
+    "current_path": "01_CORE_CONCEPT/04_SYSTEM_PHILOSOPHY.md",
+    "line_count": 93,
+    "word_count": 452,
+    "size_bytes": 3046,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "499caaf69833297085544c43477fc62ee5a90fab4516344450517fd9158c8c63"
+  },
+  {
+    "current_path": "01_CORE_CONCEPT/05_TERMINOLOGY.md",
+    "line_count": 207,
+    "word_count": 499,
+    "size_bytes": 3674,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "819fef31790a4715a454686b8236c921d4f4278e5ef09cef42b5338d0ef420d2"
+  },
+  {
+    "current_path": "01_CORE_CONCEPT/06_PROJECT_OBJECTIVES.md",
+    "line_count": 90,
+    "word_count": 360,
+    "size_bytes": 2664,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "8b85edbb70076012ff6f7c1666041af5559cb588ca1f199ae6cd5ecd03c825de"
+  },
+  {
+    "current_path": "02_ENGINES/00_ENGINE_OVERVIEW.md",
+    "line_count": 112,
+    "word_count": 402,
+    "size_bytes": 2831,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "1d1703febbfeb07aeed191fc10ca4c22586776d7ae105642d59957f9502b94cf"
+  },
+  {
+    "current_path": "02_ENGINES/01_GOD_ENGINE.md",
+    "line_count": 155,
+    "word_count": 547,
+    "size_bytes": 4063,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "5bf1d8d1962ec9580652485d7e68249007fee7034b8dacb4b012ad5eef0e5f4f"
+  },
+  {
+    "current_path": "02_ENGINES/02_CORE_INTELLIGENCE_ENGINES.md",
+    "line_count": 360,
+    "word_count": 1221,
+    "size_bytes": 9870,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "07149e5c335793d5a2f3df822d11aba3f46bc8f663abe2b3edc3196d8d629a72"
+  },
+  {
+    "current_path": "02_ENGINES/03_MARKET_ANALYSIS_ENGINES.md",
+    "line_count": 560,
+    "word_count": 1898,
+    "size_bytes": 15159,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "55f7fa25a5a18485d1b819308debaeae1d527cba8cf804e54a1694cde24fb5d1"
+  },
+  {
+    "current_path": "02_ENGINES/04_OPTIONS_DEALER_ENGINES.md",
+    "line_count": 510,
+    "word_count": 1723,
+    "size_bytes": 13785,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "83f3714f449d354c89fc61604ad24ce691986a8ae25f6a640b9e11475049e088"
+  },
+  {
+    "current_path": "02_ENGINES/05_INSTITUTIONAL_ENGINES.md",
+    "line_count": 210,
+    "word_count": 732,
+    "size_bytes": 5919,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "9fd2a771ca2c02e2c6a155b3d2b445e9a5e4795521f25f7325cc0dfdffab277e"
+  },
+  {
+    "current_path": "02_ENGINES/06_STRATEGY_RESEARCH_ENGINES.md",
+    "line_count": 560,
+    "word_count": 1889,
+    "size_bytes": 15174,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "3d4f79653a96a4eacab9059a1cd1abd9ead58c53e1d4c63b7c89d0324be9ef87"
+  },
+  {
+    "current_path": "02_ENGINES/07_ALPHA_EDGE_LEARNING_ENGINES.md",
+    "line_count": 560,
+    "word_count": 1879,
+    "size_bytes": 15068,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "47c3dcfa5798190d53d6cf40271f08b5593cde72a68b510bca06ae2cd716bdf7"
+  },
+  {
+    "current_path": "02_ENGINES/08_RISK_ACCOUNT_ENGINES.md",
+    "line_count": 460,
+    "word_count": 1578,
+    "size_bytes": 12541,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "3012356b80267547e21ca01b15f93dded225a0115d64384c257436e806f503bb"
+  },
+  {
+    "current_path": "02_ENGINES/09_SIGNAL_DECISION_ENGINES.md",
+    "line_count": 1360,
+    "word_count": 4507,
+    "size_bytes": 35821,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "6c4cdb93560d213c2594e77c41b321fb02965387050f691620539c00d9f1579f"
+  },
+  {
+    "current_path": "02_ENGINES/10_AI_ENGINES.md",
+    "line_count": 310,
+    "word_count": 1039,
+    "size_bytes": 8300,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "20b9f88090965191739318f73a2d87a4cc38c6ef18de2325068f2fb04a687981"
+  },
+  {
+    "current_path": "02_ENGINES/11_ENGINE_INPUT_OUTPUT_MAP.md",
+    "line_count": 44,
+    "word_count": 331,
+    "size_bytes": 2726,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "3e4b4ce6e95201fabc5770ebf50520bc62f30aa084a85d2cfbc28f3107980952"
+  },
+  {
+    "current_path": "02_ENGINES/12_ENGINE_DEPENDENCY_MAP.md",
+    "line_count": 129,
+    "word_count": 310,
+    "size_bytes": 2616,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "0d2912aabbfa7a3e92aaa8229e62408b17e51ece07719c31051b8fadb4e59e04"
+  },
+  {
+    "current_path": "02_ENGINES/13_ENGINE_PRIORITY_PHASES.md",
+    "line_count": 157,
+    "word_count": 453,
+    "size_bytes": 3533,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "78b8845420d26e6fe2fa13d225fa7efb2f9fca270519d4a453ab8c7794b47f92"
+  },
+  {
+    "current_path": "02_ENGINES/14_ENGINE_EVOLUTION_RULES.md",
+    "line_count": 142,
+    "word_count": 407,
+    "size_bytes": 3034,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "a123c4fdc818b9de442b0e23798bb7659fa4efcc316e8fd3647abcf182e31493"
+  },
+  {
+    "current_path": "02_ENGINES/52_COST_INTELLIGENCE_ENGINE.md",
+    "line_count": 19,
+    "word_count": 78,
+    "size_bytes": 612,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "4e6ca55bde39973b5eff8d41002bf013fd8057933ad442346c55dbd4d7862e43"
+  },
+  {
+    "current_path": "02_ENGINES/53_LICENSE_COMPLIANCE_ENGINE.md",
+    "line_count": 14,
+    "word_count": 42,
+    "size_bytes": 354,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "b6936017b6d9e6c05c68ce2d6a785e0136880a629e96bcc584360dbd87a687e6"
+  },
+  {
+    "current_path": "02_ENGINES/54_INFRASTRUCTURE_INTELLIGENCE_ENGINE.md",
+    "line_count": 14,
+    "word_count": 51,
+    "size_bytes": 420,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "d1a749e2dad977cededdf0b7f5164b5729990fc6be1fbc053824ffe14be848b8"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/01_SIGNAL_WORKFLOW.md",
+    "line_count": 92,
+    "word_count": 557,
+    "size_bytes": 4182,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "7aea9a469d66690de01393c4250c7c2e8e18f879985244224138a0593b51a354"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/02_SIGNAL_TIERS.md",
+    "line_count": 33,
+    "word_count": 285,
+    "size_bytes": 1795,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "54411bab0a8c120d0c23268da995dda083581065c9a6d1adc52a273c843d317e"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/03_CONFIDENCE_SCORING.md",
+    "line_count": 49,
+    "word_count": 255,
+    "size_bytes": 1785,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "dc15dc4367e7f97cefd2ad2d614319c9e3b5655ce350f5ce928084aea7fca923"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/04_CONFLUENCE_SCORING.md",
+    "line_count": 51,
+    "word_count": 191,
+    "size_bytes": 1439,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "585fcc5d105bf1f3436c28b6cc575e33f7009eb224adfdab6c87c3d4c9691e30"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/05_BIAS_CONFLICT_LOGIC.md",
+    "line_count": 37,
+    "word_count": 174,
+    "size_bytes": 1347,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "f32001fb65b2fd176a7ff49687779a756873e806b9fc9c671d46cf628c37a9aa"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/06_NEGATIVE_EVIDENCE_LOGIC.md",
+    "line_count": 51,
+    "word_count": 191,
+    "size_bytes": 1351,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "3eb1df4f2fd1f62a767bab91f86ff2583d278d895d2b1cdd64fb39f2807ac304"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/07_NO_TRADE_LOGIC.md",
+    "line_count": 28,
+    "word_count": 190,
+    "size_bytes": 1213,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "3f6e2cfbff5fcb0513a12d6512c72b11a1d1fbb850335b4059249479f149064d"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/08_PRE_SIGNAL_FORMATION.md",
+    "line_count": 25,
+    "word_count": 160,
+    "size_bytes": 1128,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "cf4c65410ffa6de2e68f674f06542dde9eca2c49235fb35c42b64b4b4b76a200"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/09_SIGNAL_OUTCOME_LEARNING.md",
+    "line_count": 40,
+    "word_count": 182,
+    "size_bytes": 1340,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "4bd348a506e99fdf7c26d8b45bce5c0b52685a4f7f3f992f298cb7f4849bee21"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/10_POST_SIGNAL_REVIEW.md",
+    "line_count": 25,
+    "word_count": 195,
+    "size_bytes": 1344,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "0eca967e60d4dc8a9371c9e783bdae46229abd3ea41c6fa9d70f645a402ce9be"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/11_SIGNAL_DECAY_AND_EXPIRY.md",
+    "line_count": 34,
+    "word_count": 152,
+    "size_bytes": 1028,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "2c69da243ec37f5386bd10667fe8a8884dfd8f06c4d27c8a781b6d4bdc6b2e00"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/12_MULTI_TIMEFRAME_ALIGNMENT.md",
+    "line_count": 37,
+    "word_count": 124,
+    "size_bytes": 938,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "fdde105e0883dbe6a7cdaf1f1920f611728349b314ae41675dd73c451e4902d7"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/13_INSTRUMENT_SPECIFIC_CALIBRATION.md",
+    "line_count": 25,
+    "word_count": 131,
+    "size_bytes": 998,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "245419a5ac1c0773aade7a27973b069dcaff220834d285c3835ca0944bdd8a0a"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/14_SIGNAL_ACCURACY_IMPROVEMENT.md",
+    "line_count": 42,
+    "word_count": 179,
+    "size_bytes": 1420,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "e5227c3c80ebb060042d9aa3d780fcf7f652d988fc9282fa4de9ae146c6eebf4"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/15_SIGNAL_BLACKLIST_CONDITIONS.md",
+    "line_count": 29,
+    "word_count": 206,
+    "size_bytes": 1376,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "b577ceefc663807bf2c8555bf9708bf312f7a23949bdf711851c8a82d59be255"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/16_SIMILAR_FAILURE_PATTERN_CHECK.md",
+    "line_count": 29,
+    "word_count": 163,
+    "size_bytes": 1225,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "eaf0f6a1df781e1c687bdfdfa1b72503b12c9660be424046546bbe0463f917dc"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/17_SIGNAL_CONFIDENCE_BREAKDOWN.md",
+    "line_count": 256,
+    "word_count": 512,
+    "size_bytes": 4017,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "1ab63d4e97495ba2f7d834e768c09f4d360eb2c87fa23779adc90e2c252a4b16"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/18_DYNAMIC_ENGINE_WEIGHTING.md",
+    "line_count": 219,
+    "word_count": 547,
+    "size_bytes": 4302,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "666eb5de6527b085df786b9f20f56e6b3e4e0961329704db75e72cbc81c694a0"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/21_NEWS_RISK_SIGNAL_INTEGRATION.md",
+    "line_count": 2,
+    "word_count": 37,
+    "size_bytes": 282,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "2d2c6b87dc7d299822af75b0d1d6e1998693ffc47ddf5ce61d5b6afd3ceac976"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/22_NEWS_RISK_SCORING.md",
+    "line_count": 2,
+    "word_count": 38,
+    "size_bytes": 284,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "21a670991c5e9d526b66724b2264d751cab94d22ab915cef8f7e45e6909556c3"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/23_NEWS_RISK_BLOCKING_RULES.md",
+    "line_count": 2,
+    "word_count": 37,
+    "size_bytes": 266,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "1c9c948576e8a1505e11760894d6f79c3bc2515938b42935ddd3b8103d9c5686"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/24_ACTIVE_TRADE_NEWS_ALERTS.md",
+    "line_count": 2,
+    "word_count": 36,
+    "size_bytes": 270,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "1b0975fcf015281d0ebeac4db6f2fa76ab82cc171ab69b7e3dedec9d26edd89c"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/25_NEWS_RISK_SIGNAL_DISPLAY.md",
+    "line_count": 2,
+    "word_count": 37,
+    "size_bytes": 258,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "b90cda75632549f70ee782c54bbc5053e944d491e3a83bdf262e060eaae184a4"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/26_SIGNAL_TO_TRADE_SELECTION_WORKFLOW.md",
+    "line_count": 2,
+    "word_count": 35,
+    "size_bytes": 266,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "8249f5701db8b40213d09fd92295c180e00147abe838183a4ce46b2b9c026de0"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/27_SIGNAL_AND_TRADE_STATE_MODELS.md",
+    "line_count": 2,
+    "word_count": 25,
+    "size_bytes": 248,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "31c51c1de0435f811b0fee44bf19b0647d9f0d8ca6c905d8923f0575104cb61e"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/28_POSITION_ENTRY_VALIDATION.md",
+    "line_count": 2,
+    "word_count": 41,
+    "size_bytes": 276,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "6b6de7da460071e108f6d3d314f2dda9cfe7099159fada95daf0ea9fa46e4c9d"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/29_MANUAL_TRADE_CONFIRMATION.md",
+    "line_count": 2,
+    "word_count": 32,
+    "size_bytes": 241,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "d5d37c42a5857ed1a2eba29a3f96acbab0215afe52f6270b59cc6beff663c581"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/30_ACTIVE_TRADE_TRACKING.md",
+    "line_count": 2,
+    "word_count": 33,
+    "size_bytes": 228,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "414a3c3609a1071ddb3ae475585fd7abb1846b0dce8b56f52a86a28036d72428"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/31_PARTIAL_EXIT_AND_PNL_CALCULATION.md",
+    "line_count": 2,
+    "word_count": 35,
+    "size_bytes": 242,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "1fb269d44617b40cc756bfaba3f4b9ec5ebe66e70a8aa5fd107daefad409471a"
+  },
+  {
+    "current_path": "03_SIGNAL_SYSTEM/32_SIGNAL_VS_TRADE_OUTCOME_ANALYSIS.md",
+    "line_count": 2,
+    "word_count": 30,
+    "size_bytes": 219,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "8abdc3235131f82f7dc684ff5ef8346c04901d9e0e023930113cd981d5c40342"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/01_RISK_MANAGEMENT_RULES.md",
+    "line_count": 197,
+    "word_count": 627,
+    "size_bytes": 4356,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "f46cb0d5928f1f2c0b42b59848beeec9397ea7dbac1887184d94b412185968a7"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/02_RISK_INTELLIGENCE_RULES.md",
+    "line_count": 118,
+    "word_count": 323,
+    "size_bytes": 2438,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "76edf143b434a45210227b0d9e53200106543404a11c96f3bb9b1a001125b506"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/03_FUNDED_ACCOUNT_RULES.md",
+    "line_count": 126,
+    "word_count": 354,
+    "size_bytes": 2651,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "534b438bf3219d715aad141535e0927e661f975ad2327462c448f06183629b0c"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/04_ACCOUNT_MANAGEMENT_ENGINE.md",
+    "line_count": 114,
+    "word_count": 328,
+    "size_bytes": 2456,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "72ea832ca4b773aeb754b7ba072cfe5a8a075e54f6dde1dc844bb36956120d38"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/05_ACCOUNT_MANAGEMENT_SECTION.md",
+    "line_count": 106,
+    "word_count": 298,
+    "size_bytes": 2074,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "a7b6b2de52a7356d2893244e246fedaceec127298ac2f092e1d31c92f15ec2d9"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/06_ADAPTIVE_CAPITAL_ALLOCATION.md",
+    "line_count": 94,
+    "word_count": 253,
+    "size_bytes": 1830,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "0642e8c19fd73593152f67e2fdfec2624035b44ff989c32f6df305fcbcb62e1b"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/07_RULE_VIOLATION_PREDICTION.md",
+    "line_count": 92,
+    "word_count": 228,
+    "size_bytes": 1686,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "b480615736f2a52928f7123bb49e059ea2e16aae60c0c937afdec9e855bada0d"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/08_TRADER_BEHAVIOR_RISK.md",
+    "line_count": 96,
+    "word_count": 217,
+    "size_bytes": 1664,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "26ff8249a943e20bb6859ca1026218a5faf34627eb177dc1410ada2c881097d5"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/09_DAILY_TRADE_GOVERNOR.md",
+    "line_count": 98,
+    "word_count": 248,
+    "size_bytes": 1742,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "65dafb82e587e0d6965bfb7fb5f671967613e401f844762cf5a3dbaf911b01e7"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/10_DAILY_PROFIT_TARGET.md",
+    "line_count": 98,
+    "word_count": 243,
+    "size_bytes": 1771,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "fb893ac1557faeed1f3da5a38c675755a4e3ca1e5575d959aec1df64e1b9fa96"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/20_ACCOUNT_MANAGEMENT_ARCHITECTURE.md",
+    "line_count": 7,
+    "word_count": 19,
+    "size_bytes": 184,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "593e65f8db2ea5e270d8f1cc324f9122ebd32f7b4b1e7d4b89041a6858ce3d2d"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/21_FUNDED_ACCOUNT_MANAGEMENT.md",
+    "line_count": 2,
+    "word_count": 36,
+    "size_bytes": 280,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "29f1f990313e607aea1c28ff8d1ee3fa61f184f37cabad4c9326abeadb0b7100"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/22_BROKER_ACCOUNT_MANAGEMENT.md",
+    "line_count": 2,
+    "word_count": 32,
+    "size_bytes": 250,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "acf1be32784deadb5f435b9354135fb4455ac11c9560c0231e244107ed911e20"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/23_FUNDED_ACCOUNT_RULE_PROFILE.md",
+    "line_count": 2,
+    "word_count": 44,
+    "size_bytes": 356,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "c94d737d010c7e092bd3cd274e97977bac607743271e0186541463d65b261c4a"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/24_FUNDED_RULES_AI_RESEARCH.md",
+    "line_count": 2,
+    "word_count": 34,
+    "size_bytes": 237,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "e828814964e29b6829959ec4bc297b53fd9283aeb6743af4287ac822d8045d9e"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/25_FUNDED_RULES_VERSIONING.md",
+    "line_count": 2,
+    "word_count": 22,
+    "size_bytes": 207,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "e9bf8d13ead09606808f7268487d59ea413ac08c89c5dd906dbf6f0ee9a6056e"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/26_ACCOUNT_RULE_OVERRIDE.md",
+    "line_count": 2,
+    "word_count": 18,
+    "size_bytes": 210,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "9b05686fca76147af717b0a1dee6e6f2860b83862dc1fbee1fda70546bccfdae"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/27_ACCOUNT_AWARE_SIGNAL_VALIDATION.md",
+    "line_count": 2,
+    "word_count": 29,
+    "size_bytes": 244,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "db6e60e876d938a5ceae1790a0c0b7d676504e447c6956ed93b04ac0f6fce24e"
+  },
+  {
+    "current_path": "04_RISK_AND_ACCOUNT/28_ACCOUNT_SELECTION_WORKFLOW.md",
+    "line_count": 2,
+    "word_count": 33,
+    "size_bytes": 284,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "4d84bdc9b35e9f8bbfba53e651cd61915f8486d7e1c149d213bee1e575335366"
+  },
+  {
+    "current_path": "05_DAILY_TRADING_RULES/01_RISK_TO_REWARD_RULE.md",
+    "line_count": 164,
+    "word_count": 450,
+    "size_bytes": 2948,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "dcc1f2e1e7b7de1b74df0d264da8fcef569f9e554aec1cc3bfe564733b7098f4"
+  },
+  {
+    "current_path": "05_DAILY_TRADING_RULES/02_ONE_TO_ONE_AND_ONE_TO_TWO_RULE.md",
+    "line_count": 137,
+    "word_count": 453,
+    "size_bytes": 2971,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "6240724bc8e51616d8dac2ad575f92fad5807456796c2d22bc53369a189e08e7"
+  },
+  {
+    "current_path": "05_DAILY_TRADING_RULES/03_TWO_TO_THREE_TRADES_PER_DAY.md",
+    "line_count": 120,
+    "word_count": 365,
+    "size_bytes": 2400,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "d16f278c965a23b60bdc15db7657da341fa1cdbb23a76ae06362fd077425891d"
+  },
+  {
+    "current_path": "05_DAILY_TRADING_RULES/04_DAILY_TARGET_LOGIC.md",
+    "line_count": 117,
+    "word_count": 316,
+    "size_bytes": 2170,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "1a4136aa2dada93be96f70590141d8d710289c7920485b806404066fcb9c3776"
+  },
+  {
+    "current_path": "05_DAILY_TRADING_RULES/05_STOP_AFTER_TARGET_RULE.md",
+    "line_count": 90,
+    "word_count": 236,
+    "size_bytes": 1744,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "5db95598f7683ee9a100a300a03b9df57cc6d8bd360e9775b8e621cda3c339ab"
+  },
+  {
+    "current_path": "05_DAILY_TRADING_RULES/06_REAL_TIME_TRADE_MANAGEMENT.md",
+    "line_count": 138,
+    "word_count": 346,
+    "size_bytes": 2386,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "e4e2fda65dc6f6c53831b449e1deac0701d6b0b00c7cb8a600642b6ec9a960ae"
+  },
+  {
+    "current_path": "05_DAILY_TRADING_RULES/07_TRAILING_STOP_AND_TAKE_PROFIT.md",
+    "line_count": 125,
+    "word_count": 351,
+    "size_bytes": 2510,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "a80727caff265f270cae2d250b269d7d6029c98687d4a4788447eefa5985f741"
+  },
+  {
+    "current_path": "05_DAILY_TRADING_RULES/08_NO_OVERTRADING_RULE.md",
+    "line_count": 86,
+    "word_count": 187,
+    "size_bytes": 1388,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "33428ba82489ad4f135f283dcabc1bba63e38e9360a29e7c9a2c4e205638bee1"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/01_MARKET_STRUCTURE.md",
+    "line_count": 142,
+    "word_count": 391,
+    "size_bytes": 2929,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "4277edb661ab412c0e270688219189fed5707906e99db8c338fa6b9488515575"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/02_MARKET_REGIME.md",
+    "line_count": 107,
+    "word_count": 285,
+    "size_bytes": 2201,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "58ff4a48da9bf54d86ccd3eb718a187012585b1ddf9e5adf48ca59e8b22538e0"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/03_MARKET_EVOLUTION.md",
+    "line_count": 101,
+    "word_count": 273,
+    "size_bytes": 2132,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "b5edf88ed4d287a2823dac66ac1bcb5ad7bdec078a70c175b94aeab6f5120bcc"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/04_MARKET_DNA.md",
+    "line_count": 107,
+    "word_count": 252,
+    "size_bytes": 1976,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "ed26f5abd311f8146bc6469a29b9458cdec036eea0cec7ee488ab37f12f6caae"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/05_MARKET_MEMORY.md",
+    "line_count": 105,
+    "word_count": 269,
+    "size_bytes": 2013,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "9bc779ebd7dc7658b1e5b2d68f6779c04022b348f577f3dcd263f9095bad5681"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/06_MARKET_KNOWLEDGE_GRAPH.md",
+    "line_count": 106,
+    "word_count": 261,
+    "size_bytes": 2110,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "d990012ffcb9bf5bce8367a1d857b710dc1795ffefc3e7163482d00bbbeea4e3"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/07_LIQUIDITY.md",
+    "line_count": 105,
+    "word_count": 246,
+    "size_bytes": 1877,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "44ec209c9f96a5262a70b157386683f0889783f374721575c2396155ff5a55fb"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/08_VOLUME_ORDER_FLOW.md",
+    "line_count": 107,
+    "word_count": 243,
+    "size_bytes": 1853,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "f9d3884f1134ff6a50c9fcc42dbf273a07f74804fbe49b5458d41b28e9871d1e"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/09_VOLATILITY.md",
+    "line_count": 99,
+    "word_count": 251,
+    "size_bytes": 2001,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "f237f04e3d803919aa2b8e5693c761d32c5de0f6817927cf851c1297dec3e3d7"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/10_TRAP_DETECTION.md",
+    "line_count": 100,
+    "word_count": 240,
+    "size_bytes": 1852,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "ef59fac5ab5fd431c59e33064adde825249e55bd56b0645c2818256d6247e273"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/11_MARKET_MANIPULATION_PATTERN.md",
+    "line_count": 97,
+    "word_count": 238,
+    "size_bytes": 1851,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "7e06722aea016dc074fae1b1995ed310e72a0161aef3a8072642e981dfc78a38"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/12_SESSION_INTELLIGENCE.md",
+    "line_count": 96,
+    "word_count": 227,
+    "size_bytes": 1701,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "606eb251f208246680f5cee9211fac33dfd74d67e0cb6eae88c02e48e4875376"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/13_KILL_ZONE.md",
+    "line_count": 99,
+    "word_count": 252,
+    "size_bytes": 1848,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "84b64bf4a592437e76c91a2305f1c142b9366c755a81a651e300104f49ea87c4"
+  },
+  {
+    "current_path": "06_MARKET_INTELLIGENCE/14_MACRO_EVENTS.md",
+    "line_count": 116,
+    "word_count": 254,
+    "size_bytes": 2015,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "33088af0d171a44707ae8d63500a466ef2c7f8bb30c03ac697af14c887d6ba61"
+  },
+  {
+    "current_path": "07_OPTIONS_AND_DEALER_INTELLIGENCE/01_OPTIONS_INTELLIGENCE.md",
+    "line_count": 120,
+    "word_count": 311,
+    "size_bytes": 2408,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "831cb9479645c69a0a40c05f0cc9609d4cde7f4cf2ae86b2276882956b6e8dc6"
+  },
+  {
+    "current_path": "07_OPTIONS_AND_DEALER_INTELLIGENCE/02_OPTION_CHAIN.md",
+    "line_count": 115,
+    "word_count": 315,
+    "size_bytes": 2192,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "092b5b8cdab5c5fb7a669a26c7a9a301233332511db1535c7273b66fb45bf85a"
+  },
+  {
+    "current_path": "07_OPTIONS_AND_DEALER_INTELLIGENCE/03_GREEKS.md",
+    "line_count": 116,
+    "word_count": 278,
+    "size_bytes": 2091,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "4f9c6e0850fa9832dde21c01ff15dda15fb4a59814509dde4f8eea68248651f3"
+  },
+  {
+    "current_path": "07_OPTIONS_AND_DEALER_INTELLIGENCE/04_GEX.md",
+    "line_count": 110,
+    "word_count": 263,
+    "size_bytes": 1990,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "f0e4574ab1932dc3f6c063dc2158c13b4f647ea3af21f4ac5c8b3adfdc27c3bf"
+  },
+  {
+    "current_path": "07_OPTIONS_AND_DEALER_INTELLIGENCE/05_VANNA.md",
+    "line_count": 97,
+    "word_count": 252,
+    "size_bytes": 1921,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "aee7cef7cbc2d83997aa44e04444cd85483f8017a5c77d629a368adf34731fd5"
+  },
+  {
+    "current_path": "07_OPTIONS_AND_DEALER_INTELLIGENCE/06_CHARM.md",
+    "line_count": 96,
+    "word_count": 231,
+    "size_bytes": 1743,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "c7a2de917a826d6509b2876107173aa03db479a40ef895d029b1dd33cee3bec5"
+  },
+  {
+    "current_path": "07_OPTIONS_AND_DEALER_INTELLIGENCE/07_DEALER_POSITION.md",
+    "line_count": 108,
+    "word_count": 257,
+    "size_bytes": 2006,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "22e8de7e9351bff508db45c54794a34d8683d7337e6da2d1a7f9a1603637becc"
+  },
+  {
+    "current_path": "07_OPTIONS_AND_DEALER_INTELLIGENCE/08_IV_SURFACE.md",
+    "line_count": 106,
+    "word_count": 243,
+    "size_bytes": 1803,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "29e815d15d5e85991851a0c78482ee22ef7ea2c704a6ee00be5ea2581cea9d0f"
+  },
+  {
+    "current_path": "07_OPTIONS_AND_DEALER_INTELLIGENCE/09_OPTIONS_REGIME.md",
+    "line_count": 103,
+    "word_count": 247,
+    "size_bytes": 1933,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "766e0d197912e0df844f64c3c3697b8daea628fc2edbf5f31bc1332f982e4281"
+  },
+  {
+    "current_path": "07_OPTIONS_AND_DEALER_INTELLIGENCE/10_0DTE_BEHAVIOR.md",
+    "line_count": 101,
+    "word_count": 252,
+    "size_bytes": 1839,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "8a3ed0c4213369c17ad24a3b56149e93624bfb5eeacf3788b3fa1c377fb1343b"
+  },
+  {
+    "current_path": "08_INSTITUTIONAL_INTELLIGENCE/01_INSTITUTIONAL_INTELLIGENCE_LAYER.md",
+    "line_count": 138,
+    "word_count": 389,
+    "size_bytes": 3238,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "9925e031252727dd6d02ba68cf44a320084193a458f2425b5edb8da594efd97c"
+  },
+  {
+    "current_path": "08_INSTITUTIONAL_INTELLIGENCE/02_INSTITUTIONAL_REGIME_ENGINE.md",
+    "line_count": 146,
+    "word_count": 450,
+    "size_bytes": 3421,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "39861ad75055a4b83af0d599fb97acc44c58553658421aa275cbcac7015a9c92"
+  },
+  {
+    "current_path": "08_INSTITUTIONAL_INTELLIGENCE/03_INSTITUTIONAL_RISK_ENGINE.md",
+    "line_count": 144,
+    "word_count": 409,
+    "size_bytes": 3074,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "330c00528e6e3557997df0b526e76c9f0fc6578d2a31792d71c3f1d5e0f90857"
+  },
+  {
+    "current_path": "08_INSTITUTIONAL_INTELLIGENCE/04_INSTITUTIONAL_ALPHA_SCORE.md",
+    "line_count": 158,
+    "word_count": 379,
+    "size_bytes": 2946,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "50fb763efee03ee13ee618ea6c562e93399e0d87b6ea9823c1adfd35b0e6da7f"
+  },
+  {
+    "current_path": "08_INSTITUTIONAL_INTELLIGENCE/05_INSTITUTIONAL_PRESSURE_ZONES.md",
+    "line_count": 141,
+    "word_count": 419,
+    "size_bytes": 3050,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "964e19b185626204d5f562c15cbcd4a1ceb6bbe136633a3e30e09ea94f0bc67c"
+  },
+  {
+    "current_path": "09_STRATEGY_RESEARCH/01_STRATEGY_VAULT.md",
+    "line_count": 160,
+    "word_count": 430,
+    "size_bytes": 3211,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "0802f7cc2d059d29261ee0f77e7ae8a41d6179acd6ff7bed53cf844c01f53489"
+  },
+  {
+    "current_path": "09_STRATEGY_RESEARCH/02_STRATEGY_ENGINE.md",
+    "line_count": 109,
+    "word_count": 295,
+    "size_bytes": 2269,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "72151649d857739db6e96dd08cfffd01d558291df7f00f2272ed6d3441a45c72"
+  },
+  {
+    "current_path": "09_STRATEGY_RESEARCH/03_STRATEGY_SELECTION.md",
+    "line_count": 109,
+    "word_count": 320,
+    "size_bytes": 2375,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "7f5b9cdc8b4b489b8cdc56aa42ca5236a23a3e3d844d0e3128133541fa841739"
+  },
+  {
+    "current_path": "09_STRATEGY_RESEARCH/04_BACKTESTING.md",
+    "line_count": 113,
+    "word_count": 268,
+    "size_bytes": 2091,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "f2c6f83dfd88101b2dedb26e109444c6f0e5f4ccab3b453a4b8e8271a3923fd9"
+  },
+  {
+    "current_path": "09_STRATEGY_RESEARCH/05_WALK_FORWARD_TESTING.md",
+    "line_count": 93,
+    "word_count": 223,
+    "size_bytes": 1649,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "870f915877667b7a735b57f5370c8be433fa7d7a61b566ef7d98a75943f8a0d0"
+  },
+  {
+    "current_path": "09_STRATEGY_RESEARCH/06_MONTE_CARLO_VALIDATION.md",
+    "line_count": 102,
+    "word_count": 260,
+    "size_bytes": 1962,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "110b213ef9c53b8aa889ae85d7c8ec5703ddecc3f3c3f756ba4da3c11a0ed4da"
+  },
+  {
+    "current_path": "09_STRATEGY_RESEARCH/07_CAMPAIGN_SYSTEM.md",
+    "line_count": 119,
+    "word_count": 251,
+    "size_bytes": 1900,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "f7b264a97a8e42f5573579fdc95a0a236619638b61ee2e7335cc130e1c654d8f"
+  },
+  {
+    "current_path": "09_STRATEGY_RESEARCH/08_GENOME_SYSTEM.md",
+    "line_count": 118,
+    "word_count": 239,
+    "size_bytes": 1820,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "fde9171fa44b1d2f88f9074e536c8c98e1d569d143bebd2bcead8cd619341e1b"
+  },
+  {
+    "current_path": "09_STRATEGY_RESEARCH/09_EVOLUTION_SYSTEM.md",
+    "line_count": 117,
+    "word_count": 284,
+    "size_bytes": 2139,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "c8f86f6ab2dca21a68ad64f2ed4ef0e8deb7fc5cd266c73b7c2b0267f15724cd"
+  },
+  {
+    "current_path": "09_STRATEGY_RESEARCH/10_REPLAY_SYSTEM.md",
+    "line_count": 111,
+    "word_count": 255,
+    "size_bytes": 1908,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "0f00a2e19baeeac3273cfb53586f1466dfafc84448356c63498081630532f422"
+  },
+  {
+    "current_path": "09_STRATEGY_RESEARCH/11_AI_RESEARCH_JOURNAL.md",
+    "line_count": 101,
+    "word_count": 270,
+    "size_bytes": 2032,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "367b8893c693df5c8ff519bcffa9049fc54e7ca48d3c588f0802c66284009636"
+  },
+  {
+    "current_path": "09_STRATEGY_RESEARCH/12_STRATEGY_REGIME_PERFORMANCE_MATRIX.md",
+    "line_count": 179,
+    "word_count": 486,
+    "size_bytes": 3562,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "2255702fac1da3c55480c123471c322943148413c58fe4b75ef4308ccc773f06"
+  },
+  {
+    "current_path": "10_ALPHA_EDGE_LEARNING/01_AIDE_ALPHA_INTELLIGENCE_EDGE_DECAY.md",
+    "line_count": 140,
+    "word_count": 381,
+    "size_bytes": 2924,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "77831f3d0710b219546849ae469301ea3b55d53cca54b678837f14b2aa89cb01"
+  },
+  {
+    "current_path": "10_ALPHA_EDGE_LEARNING/02_EDGE_ATTRIBUTION.md",
+    "line_count": 119,
+    "word_count": 338,
+    "size_bytes": 2614,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "4e934186a833012742bc35ba145093846a78bd5ac7fdc2b0f408de61c6a85df8"
+  },
+  {
+    "current_path": "10_ALPHA_EDGE_LEARNING/03_ALPHA_DRIFT.md",
+    "line_count": 111,
+    "word_count": 286,
+    "size_bytes": 2148,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "42df8d5af8a530d81597353dccb887e3078f7cfd5e1d47e7f89387c214dc0dab"
+  },
+  {
+    "current_path": "10_ALPHA_EDGE_LEARNING/04_SURVIVABILITY.md",
+    "line_count": 106,
+    "word_count": 284,
+    "size_bytes": 2246,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "42a9dc234a9e42ebd3fad332533b03f49cdf15ccbf69a2ea4531413d4ba797cc"
+  },
+  {
+    "current_path": "10_ALPHA_EDGE_LEARNING/05_MUTATION_ADVISOR.md",
+    "line_count": 102,
+    "word_count": 258,
+    "size_bytes": 2011,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "03104caa412110340034f3d9a86ab00d4fb867f3f9eb01075ff7148515738b3a"
+  },
+  {
+    "current_path": "10_ALPHA_EDGE_LEARNING/06_RETIREMENT_RESURRECTION.md",
+    "line_count": 127,
+    "word_count": 317,
+    "size_bytes": 2515,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "031fd7e8fccd8d13caa79c0ef6c378cb8c8e6c74df828a7d21d5d02a84d84153"
+  },
+  {
+    "current_path": "10_ALPHA_EDGE_LEARNING/07_PORTFOLIO_ALPHA_MONITOR.md",
+    "line_count": 104,
+    "word_count": 267,
+    "size_bytes": 2158,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "2e07051f4277346344a30cfc398fa354b16616fe17b2d0b7867be6919a611260"
+  },
+  {
+    "current_path": "10_ALPHA_EDGE_LEARNING/08_META_LEARNING.md",
+    "line_count": 104,
+    "word_count": 283,
+    "size_bytes": 2192,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "e474fd31bcd8e50d0d78c65382fd0251239757115d34ff88f259695783546780"
+  },
+  {
+    "current_path": "10_ALPHA_EDGE_LEARNING/09_CONFIDENCE_CALIBRATION.md",
+    "line_count": 104,
+    "word_count": 265,
+    "size_bytes": 2122,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "1dbc29a275cf0404543b68a0a53228952906da530da0f20d2944e0f283768d3f"
+  },
+  {
+    "current_path": "10_ALPHA_EDGE_LEARNING/10_FAILURE_MEMORY.md",
+    "line_count": 103,
+    "word_count": 242,
+    "size_bytes": 1884,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "b80adb8e212c45b2251f2eed8f914b7e1d82671ce8ecfd45ce3d3394e6b18da0"
+  },
+  {
+    "current_path": "10_ALPHA_EDGE_LEARNING/11_STRATEGY_CORRELATION_ENGINE.md",
+    "line_count": 109,
+    "word_count": 276,
+    "size_bytes": 2241,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "16e6054a0ea6421f75a00332a846b047191e7dc4e5ab4ab3cce024d933d99640"
+  },
+  {
+    "current_path": "11_AI_FEATURES/01_AI_FRAMEWORK.md",
+    "line_count": 138,
+    "word_count": 381,
+    "size_bytes": 2882,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "fa974e6e98d16be98eb560d6b7af8b33d073aed6f4a53fc9a957feacaee2ff63"
+  },
+  {
+    "current_path": "11_AI_FEATURES/02_AI_ANALYST_ENGINE.md",
+    "line_count": 113,
+    "word_count": 312,
+    "size_bytes": 2362,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "45a6885b2e206438ef79aae4f129a5358aecb1260bd6605e5e89facf471e527b"
+  },
+  {
+    "current_path": "11_AI_FEATURES/03_AI_COACH_ENGINE.md",
+    "line_count": 113,
+    "word_count": 291,
+    "size_bytes": 2150,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "c6b16532f4eaa02cd98cf1b46870ed28d25f18972bffa8981b2736839caf6f8f"
+  },
+  {
+    "current_path": "11_AI_FEATURES/04_AI_RESEARCH_ASSISTANT.md",
+    "line_count": 111,
+    "word_count": 269,
+    "size_bytes": 2162,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "294473f81a82e95fca439f933221de38f306ef4cf20f545d08bef764b782b08f"
+  },
+  {
+    "current_path": "11_AI_FEATURES/05_AI_SIGNAL_EXPLANATION.md",
+    "line_count": 122,
+    "word_count": 314,
+    "size_bytes": 2369,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "64e66539ebeded7a1dda3194beb376759872de6a012c75472878569ccbc521f3"
+  },
+  {
+    "current_path": "11_AI_FEATURES/06_AI_FAILURE_ANALYSIS.md",
+    "line_count": 119,
+    "word_count": 326,
+    "size_bytes": 2382,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "bfdebb9d44a1054a58988d96d9dfaab1fe7593680b008a13f9ef38a7ca0b5d68"
+  },
+  {
+    "current_path": "11_AI_FEATURES/07_AI_ENGINE_IMPROVEMENT.md",
+    "line_count": 117,
+    "word_count": 282,
+    "size_bytes": 2202,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "d8233ad96b8b099664ed983aa9c23277aba7fb42620702bef7f77360ba1caeb7"
+  },
+  {
+    "current_path": "11_AI_FEATURES/08_AI_NEW_ENGINE_IDEAS.md",
+    "line_count": 127,
+    "word_count": 378,
+    "size_bytes": 2645,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "7427159d12a4f0e918c405554abba4ec2187ab54ae17c4c5c47998385f968cee"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/01_TERMINAL_OVERVIEW.md",
+    "line_count": 129,
+    "word_count": 343,
+    "size_bytes": 2442,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "913ea918ee631b0a9f4847340ce9c3f640fb6c41787a3834103c33b0d81e04dc"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/02_DASHBOARD_LAYOUT.md",
+    "line_count": 140,
+    "word_count": 298,
+    "size_bytes": 2293,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "477339d6b39ec5b58aec383dd9bb02f4308d96c1fb482be03328bdffb26a0b38"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/03_SIGNAL_CARDS.md",
+    "line_count": 153,
+    "word_count": 348,
+    "size_bytes": 2443,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "3f77d3e8481fc492d5a02a72f2db93b6f58c5b18dce3d0850a36ff736b4a80b9"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/04_ACCOUNT_MANAGEMENT_UI.md",
+    "line_count": 119,
+    "word_count": 290,
+    "size_bytes": 2131,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "fab7a09aaf6dd7c20b92b14d3a06ab8e52cdff3da4e859d62a1890e9d2df9d10"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/05_STRATEGY_VAULT_UI.md",
+    "line_count": 112,
+    "word_count": 234,
+    "size_bytes": 1806,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "14bfce6639c300a0ecd87336f6271e9467da47fa1792948f65aa2f43f8931904"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/06_RESEARCH_JOURNAL_UI.md",
+    "line_count": 101,
+    "word_count": 227,
+    "size_bytes": 1780,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "76bd0a989e3b5422c38ca9e35cb4c6850a1b42a9b27125a3fb9cec2e633b05b1"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/07_ENGINE_STATUS_UI.md",
+    "line_count": 96,
+    "word_count": 210,
+    "size_bytes": 1601,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "bd753fe55d51e44a255ba6529e7070d1b064838fb7f0b2f9a73242cf5b482dfd"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/08_ALERTS_WARNINGS_UI.md",
+    "line_count": 102,
+    "word_count": 233,
+    "size_bytes": 1770,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "d23700f69b284d47038cdeb35ee2b9a1b8645e0599e26cf7834acd63475df0a1"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/09_GOD_ENGINE_PANEL.md",
+    "line_count": 133,
+    "word_count": 345,
+    "size_bytes": 2556,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "3929db02892d5c169b751637f0634426ecac2bd2fc593a96b51f875b4f378f21"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/18_GENOME_DECK_GALAXY_VIEW.md",
+    "line_count": 340,
+    "word_count": 835,
+    "size_bytes": 6200,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "7875d6764412b34ccca6a15466457988a0596507b5994fec9631671466b22bc2"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/19_PLUGIN_AND_AI_SETTINGS_CONTROL_CENTER.md",
+    "line_count": 379,
+    "word_count": 877,
+    "size_bytes": 7755,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "8c8233cea6268d729d192634ae933ef54d822e8373e3bb5c05a3d7d560a549b6"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/20_SECURE_CREDENTIAL_SETTINGS_UI.md",
+    "line_count": 174,
+    "word_count": 426,
+    "size_bytes": 3449,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "969e39d743c9d109d6a20eedf788060e7951d9a823470bff82bee0a8fe23f7e5"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/22_PROVIDER_COST_MANAGER_UI.md",
+    "line_count": 5,
+    "word_count": 35,
+    "size_bytes": 288,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "90558f3bb9a19764135f7e3aff0fa05625780c8bd8b115749c4c2d91661ad7f0"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/23_PROVIDER_CAPABILITY_MANAGER_UI.md",
+    "line_count": 6,
+    "word_count": 38,
+    "size_bytes": 294,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "023481b199931fd8216a5999bd8a67a1e60524a65dbe4e47ca62de2d306b7bad"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/24_SUBSCRIPTION_LICENSE_MANAGER_UI.md",
+    "line_count": 3,
+    "word_count": 30,
+    "size_bytes": 246,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "d43225219ff08d46505eb3d7d6f1fb679df65503312bb484b7da70d17f9b77be"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/25_HISTORICAL_DATA_PURCHASE_MANAGER_UI.md",
+    "line_count": 3,
+    "word_count": 27,
+    "size_bytes": 218,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "6a2646c8145787c8c2a14a5935034f8b59959804a6515bc24483d0d66945ea22"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/26_PROVIDER_COMPARISON_CENTER_UI.md",
+    "line_count": 5,
+    "word_count": 32,
+    "size_bytes": 258,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "195c28ce4dca9b0d0cc0499831f7fc47499f3e4619f22cf63fc9582a9c9911e8"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/27_PROVIDER_HEALTH_DASHBOARD_UI.md",
+    "line_count": 3,
+    "word_count": 25,
+    "size_bytes": 202,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "63b1563f30158bc5aa59936e447902df54df237cb919b3d49122128c44416413"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/28_PROCUREMENT_PLANNER_UI.md",
+    "line_count": 3,
+    "word_count": 23,
+    "size_bytes": 191,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "1037017838eeaea30560a86b0146f85cb682caa5743496810a6b9f66fce0a923"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/29_HISTORICAL_DATA_MANAGEMENT_UI.md",
+    "line_count": 11,
+    "word_count": 40,
+    "size_bytes": 308,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "7fec15e6951e465e632d85526eb505bc47ebebd75b5fd3e4015d5032a10a4926"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/30_NEWS_RISK_SIGNAL_UI.md",
+    "line_count": 2,
+    "word_count": 18,
+    "size_bytes": 154,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "961dd0e553eb1b75d1f375617ce037775f86e4ef39e152ec90eca9c7ed70f9d1"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/31_SIGNAL_TO_TRADE_UI.md",
+    "line_count": 2,
+    "word_count": 29,
+    "size_bytes": 190,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "267a3a75a091ea23db538d1f3b8cb1d14edade932d95a99346466bd906e78c06"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/32_ACCOUNT_MANAGEMENT_UI.md",
+    "line_count": 2,
+    "word_count": 28,
+    "size_bytes": 207,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "cd975a02f66686d8fe5e06f98d7ad455ce2d868bf6590b65a77de752af17a172"
+  },
+  {
+    "current_path": "12_FRONTEND_TERMINAL/33_NEWS_INTELLIGENCE_DASHBOARD_UI.md",
+    "line_count": 2,
+    "word_count": 29,
+    "size_bytes": 213,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "9efd1c22cb4e20ab1c7aad97a21c09b6a5ab54b9aa04a287d8e3be97ad6aa904"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/01_DATA_REQUIREMENTS.md",
+    "line_count": 207,
+    "word_count": 439,
+    "size_bytes": 3394,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "d2ee43115e1e40520c50da9bb32b4aa59702c8ac5152248e113fded489f444da"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/02_DATA_ENGINE.md",
+    "line_count": 127,
+    "word_count": 279,
+    "size_bytes": 2090,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "c60e59f0f09c1284339c2480bf08f5564e86eb5fc7a02ea6a009028ab94ad29f"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/03_MARKET_DATA_PIPELINE.md",
+    "line_count": 130,
+    "word_count": 257,
+    "size_bytes": 2080,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "49796927febe310fecf1158fc944433bc71c7527b5cdb5fc76e32b4d50756202"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/04_FEATURE_ENGINE.md",
+    "line_count": 150,
+    "word_count": 290,
+    "size_bytes": 2401,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "82a9d634f519324814e2cd5b37d5d5036cade10c61776c99a69672d057d8946c"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/05_FEATURE_STORE.md",
+    "line_count": 113,
+    "word_count": 243,
+    "size_bytes": 1978,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "b9fa25fc0e1fb7e55ff24101b227ffb4bc8811cee6eb50011135db2230308fea"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/06_CANONICAL_INTELLIGENCE_OBJECT.md",
+    "line_count": 127,
+    "word_count": 268,
+    "size_bytes": 2386,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "76fe132c97a562295e1ea1a6b329de02ff1f6f09ff457c279f8eb2df2e759f03"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/07_DATABASE_STRUCTURE.md",
+    "line_count": 186,
+    "word_count": 331,
+    "size_bytes": 2799,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "db4bc0b080ebb22062946443c8063de2c2185a8434b62ef60b4c3520fe56ebc6"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/08_API_STRUCTURE.md",
+    "line_count": 166,
+    "word_count": 330,
+    "size_bytes": 2508,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "4c724d061e28b8d02d99fe5e89942176212e0d6a136b1f06534c88da1bd44fc8"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/09_WEBSOCKET_STRUCTURE.md",
+    "line_count": 114,
+    "word_count": 235,
+    "size_bytes": 1875,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "571c611785d245cce6be96d60f498a90a779a714381e98ee1ade316b5ac2b14b"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/10_EVENT_BUS.md",
+    "line_count": 122,
+    "word_count": 224,
+    "size_bytes": 2058,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "df1ab01edecd3dd31b50ebfd0b8148908ee11fc9d5b42110bc7b2ca186c83ccc"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/11_BACKGROUND_WORKERS.md",
+    "line_count": 133,
+    "word_count": 268,
+    "size_bytes": 2081,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "e682ec9e76859df0beb90bee2283b237c088681ced679e4ccc2408607ed28b0c"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/12_PLUGIN_ADAPTER_AND_ROUTER_ARCHITECTURE.md",
+    "line_count": 58,
+    "word_count": 143,
+    "size_bytes": 1320,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "91d216d90e81dfd14220e06cc3c2e651118297d614f4609f7ddd9d111a2019ef"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/13_AI_PROVIDER_MODEL_ROUTER_ARCHITECTURE.md",
+    "line_count": 43,
+    "word_count": 133,
+    "size_bytes": 1160,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "b141ab4b513c40c7f2c511c090de4064627c8a3e234d596bf39ec218f00bb129"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/14_CREDENTIAL_VAULT_ARCHITECTURE.md",
+    "line_count": 52,
+    "word_count": 118,
+    "size_bytes": 1029,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "e3a39fad1a830d47a60f46b2b2bb335123d6e2ae97b9c726670e85e87279d216"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/15_RECOMMENDATION_DATA_SCHEMA.md",
+    "line_count": 43,
+    "word_count": 85,
+    "size_bytes": 1087,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "4230556ec6c4c4f5cf7f819842b05a83205452fdad740f753cf3dbb411446678"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/21_PROVIDER_COST_MANAGEMENT_ARCHITECTURE.md",
+    "line_count": 13,
+    "word_count": 42,
+    "size_bytes": 409,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "da866e3cffd93460a35f1f2f21888ab1aebaf71191b5ee210aeeeecae2cc1b96"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/22_PROVIDER_CAPABILITY_REGISTRY.md",
+    "line_count": 5,
+    "word_count": 36,
+    "size_bytes": 320,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "31e193be2b3f9418fb2938409926c4cb68e8c7f501247eb05cff61741ab2503d"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/23_SUBSCRIPTION_LICENSE_SCHEMA.md",
+    "line_count": 12,
+    "word_count": 20,
+    "size_bytes": 239,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "23bec4f5e6674756b6bfff20cddee8b841ef2628a9cb62437022ab02246e1153"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/24_PROVIDER_COMPARISON_AND_RECOMMENDATION_SCHEMA.md",
+    "line_count": 6,
+    "word_count": 40,
+    "size_bytes": 359,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "16ae3134672386a9e387f490848ed365d33bfd58fd5b61c95ede6644032b2fec"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/25_INFRASTRUCTURE_MONITORING_ARCHITECTURE.md",
+    "line_count": 5,
+    "word_count": 37,
+    "size_bytes": 310,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "11b77db19d9e5820d4fd3cf6a0d95d154ba8ba3573c6e948d6f871d6030ece92"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/26_NEWS_INTELLIGENCE_ARCHITECTURE.md",
+    "line_count": 4,
+    "word_count": 20,
+    "size_bytes": 210,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "ac9899d3f669e51bd2fdb7f42e8fa8e5e6d30401e4b3c343f1516be5a946b367"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/27_SIGNAL_TRADE_DATA_MODEL.md",
+    "line_count": 2,
+    "word_count": 31,
+    "size_bytes": 227,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "52e27dd7d103862928f4b23b8c90cf1ff8e9ea6a9bbd74c1840afec281e94046"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/28_ACCOUNT_RULES_AI_ARCHITECTURE.md",
+    "line_count": 4,
+    "word_count": 28,
+    "size_bytes": 219,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "72cb69994df86d321737ed087eab7e4c2781a5f6cc0b8e1dafbce96cf457c519"
+  },
+  {
+    "current_path": "13_DATA_AND_BACKEND/29_ACCOUNT_AWARE_SIGNAL_ARCHITECTURE.md",
+    "line_count": 2,
+    "word_count": 30,
+    "size_bytes": 242,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "575172e688276ffae0066f160d4c0f3488e69b9c33fe78a1c177db1eb72e7264"
+  },
+  {
+    "current_path": "14_WORKFLOWS/01_MARKET_INTELLIGENCE_WORKFLOW.md",
+    "line_count": 152,
+    "word_count": 435,
+    "size_bytes": 3451,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "8cfb88174055f75cf5a85de336da5dc6dd318aeb3e17550a219ea495cb3cb5af"
+  },
+  {
+    "current_path": "14_WORKFLOWS/02_SIGNAL_GENERATION_WORKFLOW.md",
+    "line_count": 149,
+    "word_count": 412,
+    "size_bytes": 3149,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "51bd2c433384a19ea34318e93a9af1fc99946d7eb200976fa7b3dc66c7c00299"
+  },
+  {
+    "current_path": "14_WORKFLOWS/03_ACTIVE_TRADE_MANAGEMENT_WORKFLOW.md",
+    "line_count": 159,
+    "word_count": 358,
+    "size_bytes": 2736,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "8c84ff0ed79380ebd025a51a8bdea726686a89f237097699c07401bbe1e88c37"
+  },
+  {
+    "current_path": "14_WORKFLOWS/04_SIGNAL_REVIEW_WORKFLOW.md",
+    "line_count": 135,
+    "word_count": 341,
+    "size_bytes": 2676,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "16fd2d32c0799fa40fc58cf1e4da245248adb01cbb78ff8751aaf8a8c5718816"
+  },
+  {
+    "current_path": "14_WORKFLOWS/05_STRATEGY_RESEARCH_WORKFLOW.md",
+    "line_count": 126,
+    "word_count": 325,
+    "size_bytes": 2621,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "4bbc0478c560f015bcbdef58d464a666666f4ec219b48171fbad591c50a60b2a"
+  },
+  {
+    "current_path": "14_WORKFLOWS/06_ENGINE_EVOLUTION_WORKFLOW.md",
+    "line_count": 126,
+    "word_count": 286,
+    "size_bytes": 2338,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "e42fc7153034faa298e46d47ad33a952866f10ed401f12032842d82a340a7fae"
+  },
+  {
+    "current_path": "14_WORKFLOWS/07_RISK_MANAGEMENT_WORKFLOW.md",
+    "line_count": 124,
+    "word_count": 313,
+    "size_bytes": 2339,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "cf7dcb04261b7a2b63877f4c2ae08b217ce13871d41329d196fd042d616f4476"
+  },
+  {
+    "current_path": "14_WORKFLOWS/08_ACCOUNT_MANAGEMENT_WORKFLOW.md",
+    "line_count": 125,
+    "word_count": 279,
+    "size_bytes": 2179,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "c6d8b98aba89b8e92c36f9f2adfea6c367c1748da53225cc9f272c5f5a4bb1fc"
+  },
+  {
+    "current_path": "14_WORKFLOWS/09_DAILY_TRADING_WORKFLOW.md",
+    "line_count": 158,
+    "word_count": 455,
+    "size_bytes": 3179,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "bc0a7652e537cb95450ef62900ae3f2ce7ed4563ced9e267dd334822dc6683d0"
+  },
+  {
+    "current_path": "14_WORKFLOWS/11_PROVIDER_PROCUREMENT_AND_APPROVAL_WORKFLOW.md",
+    "line_count": 21,
+    "word_count": 44,
+    "size_bytes": 444,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "b9f5a93daf082caca5c3c54673cd78b408392bca5637b4ecc7edc80823f629ff"
+  },
+  {
+    "current_path": "14_WORKFLOWS/12_LIVE_TO_HISTORICAL_WORKFLOW.md",
+    "line_count": 14,
+    "word_count": 24,
+    "size_bytes": 234,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "943e727b8994a21d82d92cd160da4a37f117f331b0b258294005068c94930b95"
+  },
+  {
+    "current_path": "14_WORKFLOWS/13_DAILY_HISTORICAL_COMPILATION_WORKFLOW.md",
+    "line_count": 14,
+    "word_count": 32,
+    "size_bytes": 296,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "05754d0bdc49cf8356e1c9935b5b3ae7a90a65afec2c32dedcffa458619b4382"
+  },
+  {
+    "current_path": "14_WORKFLOWS/14_NEWS_AWARE_SIGNAL_TO_TRADE_WORKFLOW.md",
+    "line_count": 4,
+    "word_count": 36,
+    "size_bytes": 311,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "497cc684f65c18504138871053496e453c4bbed9dc37f80498d019a51b32dccd"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/01_IMPLEMENTATION_STATUS.md",
+    "line_count": 139,
+    "word_count": 356,
+    "size_bytes": 2889,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "4566a8af1e00fc0db636d95f8ebc74cca98d75d8ceeb07f5ed74c79b2b31d33a"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/02_MVP_SCOPE.md",
+    "line_count": 173,
+    "word_count": 453,
+    "size_bytes": 3106,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "c2f248ab0ffa5dc9726bb6c4d83d10b952326528b76a95a225b37c7012c73bdc"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/03_PHASE_1_BUILD_PLAN.md",
+    "line_count": 184,
+    "word_count": 397,
+    "size_bytes": 3004,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "f15286cbbe92ebef1465685aa67e6ff7593cb300a53102101678cc07272db38c"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/04_PHASE_2_BUILD_PLAN.md",
+    "line_count": 159,
+    "word_count": 356,
+    "size_bytes": 2664,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "bcf1a28a7b337bf213839e67c3c88ec21f07f7682035773a3fa6cc983621369b"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/05_BACKEND_MODULE_MAP.md",
+    "line_count": 164,
+    "word_count": 246,
+    "size_bytes": 2681,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "47d185e7cc0ba921d8ee63b728769c989a59646a742d10c62d172cffb64bdca3"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/06_FRONTEND_MODULE_MAP.md",
+    "line_count": 156,
+    "word_count": 244,
+    "size_bytes": 2529,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "cc3b8f8482db32c76c900a181f6aeff6a6f5409f13db7289c68c68ad99d62628"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/07_DATABASE_MODULE_MAP.md",
+    "line_count": 159,
+    "word_count": 225,
+    "size_bytes": 2148,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "4cf688aa5ea20c503023d549b0b53edeb56d39183377356497196b8b1700e101"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/08_API_MODULE_MAP.md",
+    "line_count": 149,
+    "word_count": 323,
+    "size_bytes": 2258,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "96bf5a462f02daa9be35770ee5bd489a5c6364cd2ea7106acbba15566c75b480"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/09_CLAUDE_BUILD_PROMPT.md",
+    "line_count": 137,
+    "word_count": 446,
+    "size_bytes": 3381,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "8c567e5deaaaeb5f75cec0ebaa25e1ea715b81c43e301464f9fe001e57d3e6d8"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/10_STAGE18_FULL_STARTER_CONTENT.md",
+    "line_count": 74,
+    "word_count": 156,
+    "size_bytes": 1205,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "3e3d98722c53b9e0290686870b0b41600d7c64fae9e8f3f55398931dba1fb428"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/11_BACKEND_IMPLEMENTATION_SPEC.md",
+    "line_count": 389,
+    "word_count": 1089,
+    "size_bytes": 8213,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "4797b0e813e2671011b24dc28a044a241ddd330f40c745ed6e2316f4dde9fee8"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/12_FRONTEND_IMPLEMENTATION_SPEC.md",
+    "line_count": 311,
+    "word_count": 857,
+    "size_bytes": 6505,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "19008cb78bbc126e9ceb1b8d7118f5a1c61960e09080ad9eb3329c3589bc01cb"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/13_DATABASE_IMPLEMENTATION_SPEC.md",
+    "line_count": 269,
+    "word_count": 698,
+    "size_bytes": 5420,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "d9d67d63e60fb2ccf5808f6eb8375b032a61fcef34214d96726b0e31271f0b61"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/14_ENGINE_IMPLEMENTATION_SPEC.md",
+    "line_count": 262,
+    "word_count": 737,
+    "size_bytes": 5546,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "17f3b0b94c4a09cf3b6e20c2bce607c1ad24f85049c18f096758d4bd22473fd6"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/15_SIGNAL_SYSTEM_IMPLEMENTATION_SPEC.md",
+    "line_count": 216,
+    "word_count": 629,
+    "size_bytes": 4761,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "ca444ec2e2da62635e49911b89a2cdb0ba05b51dab095ae32beadb401d59f2dd"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/16_RISK_ACCOUNT_IMPLEMENTATION_SPEC.md",
+    "line_count": 217,
+    "word_count": 610,
+    "size_bytes": 4544,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "9e5cc654500bea5677d3370895a0bc30904711dfd6d9f865719f2494a03bbd26"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/17_GOD_ENGINE_IMPLEMENTATION_SPEC.md",
+    "line_count": 223,
+    "word_count": 663,
+    "size_bytes": 5050,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "d87ad50d60e4203ef66adf8945c973e552b859ac75df71f39b0168c4becf7232"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/18_API_ENDPOINT_IMPLEMENTATION_SPEC.md",
+    "line_count": 237,
+    "word_count": 591,
+    "size_bytes": 4574,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "fcc4196ad760e2213612b15d5dab169f8d2d5e7f87bdb488f8f59605022bd8ef"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/19_TESTING_IMPLEMENTATION_SPEC.md",
+    "line_count": 208,
+    "word_count": 564,
+    "size_bytes": 4160,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "94b620aa21d34eef5143e390ccd2b725280e152d40e356b2744477a672bbe005"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/20_BUILD_ORDER_FOR_CLAUDE.md",
+    "line_count": 134,
+    "word_count": 423,
+    "size_bytes": 3028,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "1cda9e08c8c2e394ddf6faf3d2c8fb58489f9dd7c7dd21ce8fe5b5f4b793d988"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/00_HEAVY_SPEC_INDEX.md",
+    "line_count": 41,
+    "word_count": 114,
+    "size_bytes": 1303,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "3672f1cbccc340da1124061a37968d61ee17fdd520f05334261c765a34556e32"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/21_STAGE19_LINE_COUNT_REPORT.md",
+    "line_count": 16,
+    "word_count": 104,
+    "size_bytes": 1078,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "9dd2de74b542e69570408577ab58d845bdcd7d6dbc04014ea23bafd042a3f1e1"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/24_GENOME_DECK_IMPLEMENTATION_SPEC.md",
+    "line_count": 179,
+    "word_count": 503,
+    "size_bytes": 3812,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "5632197ffe1d2850c4bbc3b88bdd9a9462fe016b998aaa045c1749feed0a23e5"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/25_PLUGIN_AI_INFRASTRUCTURE_IMPLEMENTATION_SPEC.md",
+    "line_count": 78,
+    "word_count": 355,
+    "size_bytes": 2808,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "755910fe81565358ed61076361fbc044e7e346bb731c8d19812cfba1ffc080b8"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/27_INFRASTRUCTURE_PROVIDER_MANAGEMENT_SPEC.md",
+    "line_count": 18,
+    "word_count": 91,
+    "size_bytes": 797,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "ab966b99767c3e0d448702bfd714454cc4739a1da436be35ef696e133aefdf48"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/28_HISTORICAL_DATA_MANAGEMENT_BUILD_SPEC.md",
+    "line_count": 25,
+    "word_count": 56,
+    "size_bytes": 571,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "b0e145db992fecad81e01d9944c711d181dec3a6c6520938194ca4140a750f8a"
+  },
+  {
+    "current_path": "15_IMPLEMENTATION/29_NEWS_SIGNAL_TRADE_ACCOUNT_BUILD_SPEC.md",
+    "line_count": 2,
+    "word_count": 54,
+    "size_bytes": 378,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "88370b5309b81c833434bdf9d0ac985b0460039a0c302e32a42199926c20d7a4"
+  },
+  {
+    "current_path": "16_AUDIT_AND_ARCHIVE/01_CONSISTENCY_RULES.md",
+    "line_count": 222,
+    "word_count": 626,
+    "size_bytes": 4695,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "62a1f48a415d56bff1df71871a90bee36123831b1e1cf12a63403181b1c15d32"
+  },
+  {
+    "current_path": "16_AUDIT_AND_ARCHIVE/02_OUTDATED_FILE_POLICY.md",
+    "line_count": 114,
+    "word_count": 352,
+    "size_bytes": 2428,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "bf44a83fb323f4118b2682fc47e8a2ae8d359d66c1ef4697a12ce502d63dda60"
+  },
+  {
+    "current_path": "16_AUDIT_AND_ARCHIVE/03_FOLDER_AUDIT_RULES.md",
+    "line_count": 178,
+    "word_count": 442,
+    "size_bytes": 3415,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "b9ccb2258ccabfaccac1c76603a4e253de3ec4f44f0541385bdbf6ce35acea4d"
+  },
+  {
+    "current_path": "16_AUDIT_AND_ARCHIVE/04_CONFLICT_RESOLUTION_RULES.md",
+    "line_count": 152,
+    "word_count": 474,
+    "size_bytes": 3241,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "9f30f3efafc9f6d07b7bd6a006f0cde39cceb36ddd885269e6d5b09e1b7c4a2a"
+  },
+  {
+    "current_path": "16_AUDIT_AND_ARCHIVE/05_CHANGELOG.md",
+    "line_count": 715,
+    "word_count": 1653,
+    "size_bytes": 16743,
+    "status": "DETAILED_SPEC_RECONCILE",
+    "sha256": "c71a249d8f54b8b422fbda5043f77c513aa27e60d100b44b6778bae02c7f44e8"
+  },
+  {
+    "current_path": "16_AUDIT_AND_ARCHIVE/06_FINAL_ARCHITECTURE_AUDIT_REPORT.md",
+    "line_count": 124,
+    "word_count": 273,
+    "size_bytes": 2458,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "db164ea61bbaa41b0c7beaac31e8d48918f7abec54f9f9cc0e00e296939eb6f0"
+  },
+  {
+    "current_path": "16_AUDIT_AND_ARCHIVE/06_OLD_ARCHIVE_AUDIT_PLAN.md",
+    "line_count": 39,
+    "word_count": 104,
+    "size_bytes": 842,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "1d72426b24dcc83386b102598fc7de1672fe4fb3a0fed95664785803734b6349"
+  },
+  {
+    "current_path": "backend/README.md",
+    "line_count": 49,
+    "word_count": 125,
+    "size_bytes": 854,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "2021fbbf3628ffce57e65ebf95c7129d9559c5c8edff1aaf32d7ec1cf57877ff"
+  },
+  {
+    "current_path": "backend/requirements.txt",
+    "line_count": 4,
+    "word_count": 17,
+    "size_bytes": 73,
+    "status": "REVIEW",
+    "sha256": "7e5b2ee117b440a68200769c534331a435b84c95bac4a2abdbc1737a483d765b"
+  },
+  {
+    "current_path": "frontend/README.md",
+    "line_count": 29,
+    "word_count": 122,
+    "size_bytes": 867,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "b2a6e968a9e1a9f795d7f9ed5b640ef88b9c8a08f2cefe2ae358e453201c16ba"
+  },
+  {
+    "current_path": "frontend/package.json",
+    "line_count": 17,
+    "word_count": 27,
+    "size_bytes": 317,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "c51f40d73330f171072eeb9bfe5c7db418319e36cb6cb11577e41c60502b1b71"
+  },
+  {
+    "current_path": "frontend/index.html",
+    "line_count": 12,
+    "word_count": 40,
+    "size_bytes": 297,
+    "status": "REVIEW",
+    "sha256": "45fb31bd6958789fdf002273e7294f0fa693b453013e2662b72e97fe98f36058"
+  },
+  {
+    "current_path": "app/README.md",
+    "line_count": 24,
+    "word_count": 75,
+    "size_bytes": 585,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "560eb5a2953ae608d04658c9e03ae117a289495ce5677e54cd90ed50b3869aa0"
+  },
+  {
+    "current_path": "app/APP_OVERVIEW.md",
+    "line_count": 37,
+    "word_count": 131,
+    "size_bytes": 907,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "00082c3e38f4b764e75e45f8ac735f8056e20a7a058cacbb6dd35e79c51730f2"
+  },
+  {
+    "current_path": "app/APP_RUNTIME_FLOW.md",
+    "line_count": 39,
+    "word_count": 128,
+    "size_bytes": 997,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "73005042ae9e5a45ef7684c0a303dc0e2d500dcfb00c54871b6813608321df0c"
+  },
+  {
+    "current_path": "app/APP_CONFIG_TEMPLATE.json",
+    "line_count": 25,
+    "word_count": 33,
+    "size_bytes": 463,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "47c71760583963bb9b57edbc40a3158843198217e2f0e6d70bf10d09f1b75711"
+  },
+  {
+    "current_path": "app/APP_ENVIRONMENT_NOTES.md",
+    "line_count": 33,
+    "word_count": 79,
+    "size_bytes": 641,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "5deab78e638774148d2515189a9f6139d23cae508691650cfc1c07c109c32a5a"
+  },
+  {
+    "current_path": "data/README.md",
+    "line_count": 12,
+    "word_count": 41,
+    "size_bytes": 286,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "dd1571ea551f593c94e67bdd1603fe267f75c6644a38f521616961b23aa49cd5"
+  },
+  {
+    "current_path": "tests/README.md",
+    "line_count": 13,
+    "word_count": 33,
+    "size_bytes": 232,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "65344c60c2b4555245e29dd915cee8600bc91a13b32471513579251ed35a0d3d"
+  },
+  {
+    "current_path": "prompts/README.md",
+    "line_count": 5,
+    "word_count": 25,
+    "size_bytes": 172,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "d6d3e2989777097e7375417fdd114b0b3d67872191883576163821058966899e"
+  },
+  {
+    "current_path": "17_BUILD_VOLUMES/VOL-01_BACKEND_FOUNDATION.md",
+    "line_count": 71,
+    "word_count": 243,
+    "size_bytes": 1706,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "1ae023113a7c8c8a05d1ab5e2caaf8c491e0bae97cccd7c07ea084658d974c8a"
+  },
+  {
+    "current_path": "17_BUILD_VOLUMES/VOL-02_DATABASE_AND_MODELS.md",
+    "line_count": 69,
+    "word_count": 208,
+    "size_bytes": 1562,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "75a54b6fce5b6275ac732a730cf3a4c6ec97860569e05485670a5118d14a160b"
+  },
+  {
+    "current_path": "17_BUILD_VOLUMES/VOL-03_RISK_ACCOUNT_SYSTEM.md",
+    "line_count": 71,
+    "word_count": 210,
+    "size_bytes": 1533,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "be66a6519ebd1e6db764fd62361853dfa08a88ec9a0203e7d42a6e77083a4231"
+  },
+  {
+    "current_path": "17_BUILD_VOLUMES/VOL-04_SIGNAL_SYSTEM.md",
+    "line_count": 66,
+    "word_count": 207,
+    "size_bytes": 1511,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "61e0487148fe24262cdb7625de84b839e9b2ede50bb0249c0cb9651a652995e2"
+  },
+  {
+    "current_path": "17_BUILD_VOLUMES/VOL-05_GOD_ENGINE_MVP.md",
+    "line_count": 66,
+    "word_count": 195,
+    "size_bytes": 1417,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "7de9fe1833d3e99dd2e0be2e589a9df782a8a27d5c575465548ce10f959dabb1"
+  },
+  {
+    "current_path": "17_BUILD_VOLUMES/VOL-06_FRONTEND_TERMINAL.md",
+    "line_count": 68,
+    "word_count": 191,
+    "size_bytes": 1368,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "e13e9489d23bc661339dbbe4b5a6f6212bd320d8a2d4fa337833daaf2d538e4b"
+  },
+  {
+    "current_path": "17_BUILD_VOLUMES/VOL-07_TESTING_AND_QA.md",
+    "line_count": 67,
+    "word_count": 182,
+    "size_bytes": 1295,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "7b4bd3a9eee3e81868d52f377f4b88a38c05996ba2ea84105dfdbacbf7cbf471"
+  },
+  {
+    "current_path": "17_BUILD_VOLUMES/VOL-08_CLAUDE_BUILD_SEQUENCE.md",
+    "line_count": 70,
+    "word_count": 194,
+    "size_bytes": 1416,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "ab9e974af7f05362b7ae17f7f949bb3c9924f10b84228c820391499b3d82f7d3"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/00_FREEZE.md",
+    "line_count": 23,
+    "word_count": 82,
+    "size_bytes": 717,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "7d8061d9f944470c14dcc7bd981cbc523c19bab83bb36e1e95d5c3aef04abf46"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/01_HISTORICAL_DATA_MANAGEMENT_OVERVIEW.md",
+    "line_count": 47,
+    "word_count": 98,
+    "size_bytes": 798,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "f8dba58fcb9ff91b28de3104a56a59e47ba3ee1455790e775bd4f05dbcbca887"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/02_HISTORICAL_DATA_MANAGER.md",
+    "line_count": 45,
+    "word_count": 96,
+    "size_bytes": 814,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "fcfe65b6a1d4a40161e73632b207c9a783eb70d96c2b0b3a496452afbdeff814"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/03_HISTORICAL_DATA_CREATOR.md",
+    "line_count": 53,
+    "word_count": 89,
+    "size_bytes": 736,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "2c90e6de1fe80223e7b4e8cdd8006f0df2f63dd5ce80191e078cdd85897a6a13"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/04_LIVE_DATA_CAPTURE_PIPELINE.md",
+    "line_count": 32,
+    "word_count": 54,
+    "size_bytes": 515,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "2ee26d3d90cd263930a4308691440214e522cf7352971b1e38bfe51b01461c9c"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/05_RAW_EVENT_STORE.md",
+    "line_count": 26,
+    "word_count": 42,
+    "size_bytes": 421,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "ee72ef4b4c90e48958c4cdd08a608dca0576ffdac45df604646a835aa690c79a"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/06_HISTORICAL_COMPILER.md",
+    "line_count": 31,
+    "word_count": 57,
+    "size_bytes": 505,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "5ecfc9910fb2f4e136a17b29d6375a09e80a9ddb41d1f17ff96e1f2db83bc4f7"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/07_BAR_BUILDER.md",
+    "line_count": 36,
+    "word_count": 58,
+    "size_bytes": 421,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "d2c7360233d6f6ea2f687f6a515c9704eefee2d894a8ea3444531fbf2a738fd5"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/08_SESSION_COMPILER.md",
+    "line_count": 26,
+    "word_count": 33,
+    "size_bytes": 277,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "f7c644e96646f0399905de82fe54f7a935a9ad5538eed6b90437fc0b597f113b"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/09_DATA_VALIDATION_ENGINE.md",
+    "line_count": 31,
+    "word_count": 55,
+    "size_bytes": 462,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "38aa8f0994275ed0970ab292f71b1d57fb3997c5704893b819a803349c06a39f"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/10_DATA_QUALITY_ENGINE.md",
+    "line_count": 24,
+    "word_count": 34,
+    "size_bytes": 327,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "f43fcc2e93ca2f471de7f82de9f9a191897926d7d806aadb509b3f4184cfa90d"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/11_DATA_REPAIR_ENGINE.md",
+    "line_count": 17,
+    "word_count": 44,
+    "size_bytes": 350,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "f4f5730547ce95683129798e170284cad298cb0ed32694eed61dbdd2fa58ac10"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/12_DATASET_CATALOG.md",
+    "line_count": 39,
+    "word_count": 47,
+    "size_bytes": 490,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "5513de131dde7f9172e826f1ed22ff062e89f84f98366f3dde9640fdf3052d1c"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/13_STORAGE_ARCHITECTURE.md",
+    "line_count": 41,
+    "word_count": 63,
+    "size_bytes": 521,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "4a3cd119129ba25b8caf42e3e6ad9054e3e3c7b7e4d3accc6bb4459966278e29"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/14_REPLAY_PREPARATION.md",
+    "line_count": 26,
+    "word_count": 44,
+    "size_bytes": 351,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "305c0d10971714772562cb8d89ea2d39a599e5538cf4678f1b5499e49b2dd6f0"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/15_BACKTEST_PREPARATION.md",
+    "line_count": 26,
+    "word_count": 54,
+    "size_bytes": 458,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "fbeb8bbb758859ae4088a8985f6a5cfd99c3ae05219229577d07967437dede29"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/16_DATA_RETENTION_POLICY.md",
+    "line_count": 21,
+    "word_count": 54,
+    "size_bytes": 421,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "ca7fde46a491ca3ac207cedbda2f26d8ce61c7fb9a7eb5a1fb99adebf522dc6b"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/17_PROVIDER_HISTORY_INTEGRATION.md",
+    "line_count": 18,
+    "word_count": 48,
+    "size_bytes": 375,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "2524b97c1c2a75a8f634d652dfa0ada92e2be757380115cc36cce13028634361"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/18_SIXEYES_HISTORICAL_ARCHIVE.md",
+    "line_count": 18,
+    "word_count": 49,
+    "size_bytes": 376,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "bdb24984f6f97f3f8c6ed9020f3125c27d15eca31c0783b1ef3068ca829635d1"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/19_UI_AND_WORKFLOWS.md",
+    "line_count": 37,
+    "word_count": 60,
+    "size_bytes": 775,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "88e3d71a7edbdd897e34e68f34cf0ceae077a7f75fb84980fc67f2d2ba34385d"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/20_IMPLEMENTATION_SPECIFICATION.md",
+    "line_count": 38,
+    "word_count": 83,
+    "size_bytes": 681,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "d546c691ce85baafbd5307cd1d4b5f7200ba4cd4adcb0cc0424faa226fb998d7"
+  },
+  {
+    "current_path": "18_HISTORICAL_DATA_MANAGEMENT/21_NEWS_SIGNAL_TRADE_ACCOUNT_HISTORY.md",
+    "line_count": 2,
+    "word_count": 50,
+    "size_bytes": 383,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "a4df36be9433c43a7a65d730cb9dcfe11e1c3e7dcc531d2002c2a13edac1b5b2"
+  },
+  {
+    "current_path": "19_NEWS_INTELLIGENCE/00_FREEZE.md",
+    "line_count": 6,
+    "word_count": 26,
+    "size_bytes": 166,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "e275a2f7e5bc4b3ce357f2c1a2e96312a4ed4acd4ee0e484fdda08cd8ebceac9"
+  },
+  {
+    "current_path": "19_NEWS_INTELLIGENCE/01_NEWS_INTELLIGENCE_OVERVIEW.md",
+    "line_count": 2,
+    "word_count": 34,
+    "size_bytes": 265,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "57f1f890354dab2d0a1d64bd42281180ef267c11de9f332afb4968b26fa7955d"
+  },
+  {
+    "current_path": "19_NEWS_INTELLIGENCE/02_NEWS_INTELLIGENCE_ENGINE.md",
+    "line_count": 2,
+    "word_count": 34,
+    "size_bytes": 271,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "8b5a12c682b48a03b7ceb3aa98e01fa1d26db28763042279ba478d5328ad07dc"
+  },
+  {
+    "current_path": "19_NEWS_INTELLIGENCE/03_WORLD_MONITOR_PLUGIN.md",
+    "line_count": 2,
+    "word_count": 35,
+    "size_bytes": 301,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "ebb1a6b1239195bc030c88aa334973fa96c547fe333933432ce2382b8a5e6645"
+  },
+  {
+    "current_path": "19_NEWS_INTELLIGENCE/04_NEWS_SOURCE_MANAGER.md",
+    "line_count": 2,
+    "word_count": 21,
+    "size_bytes": 169,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "707e650252ff3ca36d17a20eb35c59805e5ef9bcbf38bc4816b4b6fc26ae69ce"
+  },
+  {
+    "current_path": "19_NEWS_INTELLIGENCE/05_NEWS_CLASSIFICATION_AND_CORRELATION.md",
+    "line_count": 2,
+    "word_count": 32,
+    "size_bytes": 297,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "af708f987e210ef9d049a1a47189cc1aaf38416f18dfee6ee177dad9347ea2cd"
+  },
+  {
+    "current_path": "19_NEWS_INTELLIGENCE/06_MARKET_IMPACT_ENGINE.md",
+    "line_count": 2,
+    "word_count": 25,
+    "size_bytes": 205,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "da7e991a9de6e9a8a79bf6b181775331b8389c582dd1bc9a303a058304854dbe"
+  },
+  {
+    "current_path": "19_NEWS_INTELLIGENCE/07_NEWS_ARCHIVE_AND_REPLAY.md",
+    "line_count": 2,
+    "word_count": 33,
+    "size_bytes": 223,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "5f7df8ca6b4f5ed41a17535782d0846daec9b26859e293498a37036fed149946"
+  },
+  {
+    "current_path": "19_NEWS_INTELLIGENCE/08_AI_NEWS_SUMMARIZER.md",
+    "line_count": 2,
+    "word_count": 20,
+    "size_bytes": 152,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "6ad6931960701a15cd6635a69da71976780243ed55f657a87e0c454ba629ac8c"
+  },
+  {
+    "current_path": "prompts/build/CLAUDE_MVP_BACKEND_PROMPT.md",
+    "line_count": 30,
+    "word_count": 94,
+    "size_bytes": 660,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "7e0cb1f41028728a0756fd46e3ea34c563c6b3ce5925d5d02325723b207f7fc9"
+  },
+  {
+    "current_path": "prompts/build/CLAUDE_FRONTEND_PROMPT.md",
+    "line_count": 27,
+    "word_count": 60,
+    "size_bytes": 440,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "1d20e18d529aa4fa342004b1b03347a93821ec77335db5233f6cb53d7380190d"
+  },
+  {
+    "current_path": "prompts/build/CLAUDE_HEAVY_IMPLEMENTATION_MASTER_PROMPT.md",
+    "line_count": 58,
+    "word_count": 212,
+    "size_bytes": 1817,
+    "status": "SHORT_SPEC_EXPANSION_REQUIRED",
+    "sha256": "00a495eb779f8c4d735a5ad42f4e3b33956227e1869415e40a2c34a5f439eec5"
+  },
+  {
+    "current_path": "prompts/build/CLAUDE_GENOME_DECK_IMPLEMENTATION_PROMPT.md",
+    "line_count": 30,
+    "word_count": 138,
+    "size_bytes": 964,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "3f12b36f1dc08b80a72b919b0192a3a4c87b809154f966042ca76f5e13c07766"
+  },
+  {
+    "current_path": "prompts/build/CLAUDE_PLUGIN_AI_INFRASTRUCTURE_PROMPT.md",
+    "line_count": 20,
+    "word_count": 98,
+    "size_bytes": 971,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "41abfd73263b40a605b8bbd45d11f20586ddcb524cfe7d4a45658f4311bb7f03"
+  },
+  {
+    "current_path": "prompts/build/CLAUDE_PROVIDER_INFRASTRUCTURE_PROMPT.md",
+    "line_count": 5,
+    "word_count": 52,
+    "size_bytes": 386,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "58c3bd362c3d9f94b4857a7ee27f5806743a8b6d1dd83eedbee5e4739911094e"
+  },
+  {
+    "current_path": "prompts/build/CLAUDE_HISTORICAL_DATA_MANAGEMENT_PROMPT.md",
+    "line_count": 15,
+    "word_count": 60,
+    "size_bytes": 474,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "c0cacb38c6d1f60320c6ca1d526890b63d4a9ce88cd5660977055f7ebbf7917f"
+  },
+  {
+    "current_path": "prompts/build/CLAUDE_NEWS_SIGNAL_TRADE_ACCOUNT_PROMPT.md",
+    "line_count": 2,
+    "word_count": 44,
+    "size_bytes": 304,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "576919b6ee155c6db06a4bcf6c241277432579f0b934dedde554bfe61fbc58a7"
+  },
+  {
+    "current_path": "prompts/research/NEW_STRATEGY_RESEARCH_PROMPT.md",
+    "line_count": 21,
+    "word_count": 65,
+    "size_bytes": 392,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "ba81f155a4f53a07658c019d6d5dc461476bcf82b5560274176a67b957464db2"
+  },
+  {
+    "current_path": "prompts/audit/FOLDER_AUDIT_PROMPT.md",
+    "line_count": 22,
+    "word_count": 67,
+    "size_bytes": 474,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "8d17cb542362071b9f61fddc6ac2db2b6de21d0baa53339dd0c347509de83b42"
+  },
+  {
+    "current_path": "prompts/ai_features/AI_SIGNAL_EXPLANATION_PROMPT.md",
+    "line_count": 16,
+    "word_count": 49,
+    "size_bytes": 343,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "bb1688c7baf4e0bc8655445b7d31751069dc2f0f1efa65f609e4ab8bcf0d19aa"
+  },
+  {
+    "current_path": "tests/smoke/MVP_SMOKE_TEST_CHECKLIST.md",
+    "line_count": 29,
+    "word_count": 111,
+    "size_bytes": 876,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "66a041ab207a5f14b1500af1feb6fb44dc09522ac1bdf36225d3bf890ad86eb9"
+  },
+  {
+    "current_path": "tests/manual/QA_CHECKLIST.md",
+    "line_count": 28,
+    "word_count": 88,
+    "size_bytes": 665,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "6f11ab4d0b52f6f66505e627cf5b25e1ddb5ddf0a8452e7726b9a3cb633a1a8e"
+  },
+  {
+    "current_path": "tests/api_examples/create_account.curl",
+    "line_count": 15,
+    "word_count": 41,
+    "size_bytes": 440,
+    "status": "REVIEW",
+    "sha256": "d890308e345ca3068ba8e22a31afe5f442ec51e8d79695f909c99631151153b0"
+  },
+  {
+    "current_path": "tests/api_examples/create_signal.curl",
+    "line_count": 17,
+    "word_count": 49,
+    "size_bytes": 487,
+    "status": "REVIEW",
+    "sha256": "3a2fa5728dd8ea43df869445ad86e7cf83f7c367b5d8df3c42a0ddbcf9e76889"
+  },
+  {
+    "current_path": "data/schemas/README.md",
+    "line_count": 3,
+    "word_count": 9,
+    "size_bytes": 60,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "0d972354223017055ca3c89b391c50de23d92b4426018ab3433241457a984368"
+  },
+  {
+    "current_path": "data/schemas/account.schema.json",
+    "line_count": 53,
+    "word_count": 60,
+    "size_bytes": 960,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "a246e00be4dd9e7ce6ec42e8e0c6db709fef241da6c8b7b154857a4c5636ccef"
+  },
+  {
+    "current_path": "data/schemas/signal.schema.json",
+    "line_count": 66,
+    "word_count": 65,
+    "size_bytes": 1043,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "1bbcc3d98edbc6b89d6a2626018ba6fa50f0fe4eac64be487bb84984e909d0ff"
+  },
+  {
+    "current_path": "data/schemas/genome.schema.json",
+    "line_count": 29,
+    "word_count": 100,
+    "size_bytes": 1041,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "870d64aa62fcae4a1cc7a9a261f23ab14ca4703425ddc6f60cd7386ed8505d67"
+  },
+  {
+    "current_path": "data/schemas/plugin_provider.schema.json",
+    "line_count": 53,
+    "word_count": 59,
+    "size_bytes": 858,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "8124468a37e6cddb71df5ec5af56702c8724d546c3c2e7bfdd19ee501670cc49"
+  },
+  {
+    "current_path": "data/schemas/ai_model.schema.json",
+    "line_count": 40,
+    "word_count": 46,
+    "size_bytes": 667,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "4c95917a4e8539ab78bf80d4c0d8b9d10b58cafc20bdf9e544cde864c85f000e"
+  },
+  {
+    "current_path": "data/schemas/provider_management.schema.json",
+    "line_count": 67,
+    "word_count": 68,
+    "size_bytes": 1149,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "a7b96b10d9efa01aa53552876e9b7ae9f318bddcd0fcdaa5a6f44874924b6e37"
+  },
+  {
+    "current_path": "data/schemas/news_risk.schema.json",
+    "line_count": 33,
+    "word_count": 41,
+    "size_bytes": 552,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "fb8ac2b95022beb6f3fa99d541cc4fd150a18f522330c35a2143ab7a346f178f"
+  },
+  {
+    "current_path": "data/schemas/trade.schema.json",
+    "line_count": 61,
+    "word_count": 63,
+    "size_bytes": 1014,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "c78b81340af80fc13053f65682f5055364f8219cb74e75958db96a5a45103ebd"
+  },
+  {
+    "current_path": "data/sample/README.md",
+    "line_count": 3,
+    "word_count": 9,
+    "size_bytes": 55,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "0f6d074487a5720f8047931ee298cbe3e248299172c46089861f1578682791f0"
+  },
+  {
+    "current_path": "data/sample/account_lucid_50k.json",
+    "line_count": 16,
+    "word_count": 26,
+    "size_bytes": 327,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "59f8eee555fb9f5e5ddcbbdef88ca3f1c30d12ecd932c56aba4213c83c0b63fe"
+  },
+  {
+    "current_path": "data/sample/signal_nq_long_1_to_2.json",
+    "line_count": 14,
+    "word_count": 29,
+    "size_bytes": 315,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "8c554d992fcde133cdc9a2bceb385a09588c0acf9fa35c0182f7143b4286783c"
+  },
+  {
+    "current_path": "data/sample/provider_management.sample.json",
+    "line_count": 51,
+    "word_count": 72,
+    "size_bytes": 1221,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "d0bbe945c63b2179579fb6defc60a1eb70b69708d14a0c17fbc02fbac7e1dddf"
+  },
+  {
+    "current_path": "data/sample/funded_account_rule_profile.sample.json",
+    "line_count": 28,
+    "word_count": 41,
+    "size_bytes": 701,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "e9a77f094fbba6f7d5d1de61f858ef9e84b92777570b9ea442fa49ad5f4afa6e"
+  },
+  {
+    "current_path": "data/seed/strategies.seed.json",
+    "line_count": 36,
+    "word_count": 55,
+    "size_bytes": 732,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "e1f9e495f422f2d7ba2f90b3c981a32f30569f18bc0e856758a75743e3401bd8"
+  },
+  {
+    "current_path": "data/mock_market/nq_snapshot.json",
+    "line_count": 12,
+    "word_count": 24,
+    "size_bytes": 343,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "6f73bbfe86610f2bdfe232c1929dea5e2195c32f5abdf4499baef0e193c32747"
+  },
+  {
+    "current_path": "frontend/src/main.jsx",
+    "line_count": 6,
+    "word_count": 24,
+    "size_bytes": 187,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "d04b56a28386f0556087337a1b802dd6619b9ddc367c66e6b7e1fcbc91a392bf"
+  },
+  {
+    "current_path": "frontend/src/App.jsx",
+    "line_count": 113,
+    "word_count": 403,
+    "size_bytes": 4320,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "ae5897cd6be77012c8ffc9345e4a1b9d3efdd93716ec374d70b877cf26c70ba0"
+  },
+  {
+    "current_path": "frontend/src/styles.css",
+    "line_count": 330,
+    "word_count": 1820,
+    "size_bytes": 12983,
+    "status": "REVIEW",
+    "sha256": "176eee52bd0af1f45a246802cfd2bf77154d6efa1cbddbcb3ec45458fdcb85ac"
+  },
+  {
+    "current_path": "frontend/src/components/AccountStatusCard.jsx",
+    "line_count": 14,
+    "word_count": 74,
+    "size_bytes": 551,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "38b52239651c70a8dcaf57a23911b1aaa6aea41b7d363174a064b72ae188a6a4"
+  },
+  {
+    "current_path": "frontend/src/components/SignalCard.jsx",
+    "line_count": 24,
+    "word_count": 108,
+    "size_bytes": 806,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "8a5f2622602f4f48df5f1b89ddf5e76bcc0d8356bc9431be70a9e25917b67293"
+  },
+  {
+    "current_path": "frontend/src/components/GodEnginePanel.jsx",
+    "line_count": 17,
+    "word_count": 72,
+    "size_bytes": 567,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "0057b1e653baea3b44f8f8a93a82d6f63f4f3ec510e823979c860a05b7510c9d"
+  },
+  {
+    "current_path": "frontend/src/components/AlertsPanel.jsx",
+    "line_count": 9,
+    "word_count": 33,
+    "size_bytes": 299,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "06b0f429d2d16eb91089573c996c4026162478cb4a472062c5fb815ce8c3a3bf"
+  },
+  {
+    "current_path": "frontend/src/components/SixEyesLogo.jsx",
+    "line_count": 18,
+    "word_count": 58,
+    "size_bytes": 606,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "a60f4f1940fa37ec58fb27f03d024b39d9005760a9acee48b804001267ae3232"
+  },
+  {
+    "current_path": "frontend/src/lib/api.js",
+    "line_count": 21,
+    "word_count": 70,
+    "size_bytes": 556,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "e523fa0391a897bf0f5e3fe1a4b1f01da5c3178468f33d4f95152b66d71152ae"
+  },
+  {
+    "current_path": "frontend/src/pages/SettingsCenter.jsx",
+    "line_count": 3,
+    "word_count": 69,
+    "size_bytes": 628,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "b06ab9f7bb29779bb4c78c154ae6996077d18efed57f992dff8b5668124e1107"
+  },
+  {
+    "current_path": "frontend/src/pages/GenomeDeck/genomeData.js",
+    "line_count": 61,
+    "word_count": 281,
+    "size_bytes": 2334,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "50a534f865cf22edfe2d8d99a4953804e345aa2a2b34d4c0165b112355aa511e"
+  },
+  {
+    "current_path": "frontend/src/pages/GenomeDeck/GenomeGalaxyCanvas.jsx",
+    "line_count": 238,
+    "word_count": 1079,
+    "size_bytes": 9096,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "3f6f85c7c83c0c4ab305354becec833622cadaf48a3c45b69ed80295248ef19c"
+  },
+  {
+    "current_path": "frontend/src/pages/GenomeDeck/GenomeFilters.jsx",
+    "line_count": 52,
+    "word_count": 213,
+    "size_bytes": 2103,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "f94bcd07d133bd802117223b47d5fbfb095d08e533e8e60a78927c1a75856dfe"
+  },
+  {
+    "current_path": "frontend/src/pages/GenomeDeck/GenomeDetailsPanel.jsx",
+    "line_count": 49,
+    "word_count": 194,
+    "size_bytes": 1755,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "de2bece55c7da1e8ade381cec1d29c9c457461f384c19c7c5b4fffa72105b13f"
+  },
+  {
+    "current_path": "frontend/src/pages/GenomeDeck/GenomeDeck.jsx",
+    "line_count": 53,
+    "word_count": 200,
+    "size_bytes": 2049,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "8cda835c0cc8ae954f96912992745ab29b6d7a12fee993edbdbd9fd592a49a4c"
+  },
+  {
+    "current_path": "frontend/src/components/settings/CredentialStatusBadge.jsx",
+    "line_count": 4,
+    "word_count": 27,
+    "size_bytes": 305,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "81b42cff4bd91d80e37e92038ba2c19e6f79bd2f1c3b795f6fce40732e5813ca"
+  },
+  {
+    "current_path": "frontend/src/components/settings/PluginRegistryPanel.jsx",
+    "line_count": 7,
+    "word_count": 130,
+    "size_bytes": 1062,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "dbb7761bd982d8fbbf835469e76b965aad88b6e14a95b30fe8f480da7c682a45"
+  },
+  {
+    "current_path": "frontend/src/components/settings/AIModelRegistryPanel.jsx",
+    "line_count": 2,
+    "word_count": 120,
+    "size_bytes": 1021,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "edd18fdeab05829b2e272c701bcbc7344ab00a01ede6865af6ef7841af3688bc"
+  },
+  {
+    "current_path": "backend/app/__init__.py",
+    "line_count": 1,
+    "word_count": 4,
+    "size_bytes": 35,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "422b75da56d7d817aafbf887f828966cae951edb842fe411e25945e8e10471fd"
+  },
+  {
+    "current_path": "backend/app/config.py",
+    "line_count": 13,
+    "word_count": 28,
+    "size_bytes": 271,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "86033329ce4aead84da6ce19a3d68f30c67f2424756d8ab3cd5cec74e1ad6911"
+  },
+  {
+    "current_path": "backend/app/database.py",
+    "line_count": 49,
+    "word_count": 172,
+    "size_bytes": 1835,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "570783a93c916bee20115f6d89624f7a111fd56687bacd719ad70fca4ddb5d19"
+  },
+  {
+    "current_path": "backend/app/main.py",
+    "line_count": 23,
+    "word_count": 85,
+    "size_bytes": 694,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "a53ce6c62ef7be5d102b48cbe946b46ddf563b5147d92f1f4f6742a09887b697"
+  },
+  {
+    "current_path": "backend/scripts/run_tests.py",
+    "line_count": 7,
+    "word_count": 30,
+    "size_bytes": 240,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "1d4903247fbe398527c681aaecd07401d391274a9d0cd2b43d40b2ea711b52b8"
+  },
+  {
+    "current_path": "backend/data/sample/sample_account.json",
+    "line_count": 16,
+    "word_count": 26,
+    "size_bytes": 327,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "59f8eee555fb9f5e5ddcbbdef88ca3f1c30d12ecd932c56aba4213c83c0b63fe"
+  },
+  {
+    "current_path": "backend/data/sample/sample_signal.json",
+    "line_count": 17,
+    "word_count": 36,
+    "size_bytes": 372,
+    "status": "STARTER_SCHEMA_OR_SAMPLE_VALIDATE",
+    "sha256": "9349dd5840c83efe27d5a21378b7a57507538d2f2b25e74817518bfe5261fd2e"
+  },
+  {
+    "current_path": "backend/app/api/__init__.py",
+    "line_count": 1,
+    "word_count": 4,
+    "size_bytes": 35,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "422b75da56d7d817aafbf887f828966cae951edb842fe411e25945e8e10471fd"
+  },
+  {
+    "current_path": "backend/app/api/status.py",
+    "line_count": 14,
+    "word_count": 32,
+    "size_bytes": 360,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "79f597e5a356095b5d6b53e7feac6055e1b78c534e13de16edf307d5113c46b0"
+  },
+  {
+    "current_path": "backend/app/api/accounts.py",
+    "line_count": 42,
+    "word_count": 156,
+    "size_bytes": 1647,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "f00ed00c4d0a119f506bd1e5d485101debe2eb5cc8707db24206a5e7513e3dab"
+  },
+  {
+    "current_path": "backend/app/api/signals.py",
+    "line_count": 27,
+    "word_count": 91,
+    "size_bytes": 923,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "f4db8884b34e4c3d16b037e252ae244310eacdf0927ba948c06374a9dd65911f"
+  },
+  {
+    "current_path": "backend/app/api/engines.py",
+    "line_count": 28,
+    "word_count": 91,
+    "size_bytes": 926,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "f5434a28d9e11cbb0cbd805d85a1f5b7ce42aa51586a046df1a4fbf0b63d2bfe"
+  },
+  {
+    "current_path": "backend/app/api/integrations.py",
+    "line_count": 44,
+    "word_count": 179,
+    "size_bytes": 1960,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "fb0897fe1fbdc2514f71441007451c8777c4173472607853795763e28d14253f"
+  },
+  {
+    "current_path": "backend/app/api/provider_management.py",
+    "line_count": 8,
+    "word_count": 26,
+    "size_bytes": 295,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "11c48bb2db4e08a238983c9c5d774626d9449094ede5432f457fb791c1fab12c"
+  },
+  {
+    "current_path": "backend/app/core/__init__.py",
+    "line_count": 1,
+    "word_count": 4,
+    "size_bytes": 35,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "422b75da56d7d817aafbf887f828966cae951edb842fe411e25945e8e10471fd"
+  },
+  {
+    "current_path": "backend/app/core/id_factory.py",
+    "line_count": 7,
+    "word_count": 35,
+    "size_bytes": 210,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "f7f8944a3fd840879b4c71015e9970e3e68752e98518056fafa2662b2ca632ca"
+  },
+  {
+    "current_path": "backend/app/engines/__init__.py",
+    "line_count": 1,
+    "word_count": 4,
+    "size_bytes": 35,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "422b75da56d7d817aafbf887f828966cae951edb842fe411e25945e8e10471fd"
+  },
+  {
+    "current_path": "backend/app/engines/reward_to_risk_engine.py",
+    "line_count": 46,
+    "word_count": 176,
+    "size_bytes": 1592,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "8958168ec890b5373129c2ea74b68e0442fd699a50d081caba8b32e0e9c41239"
+  },
+  {
+    "current_path": "backend/app/engines/daily_profit_target_engine.py",
+    "line_count": 23,
+    "word_count": 96,
+    "size_bytes": 850,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "3bd5a397ba6f75faa4fbd6e1407bb39a0ac8c1a05e82e3f1b4a7059fecf00dcd"
+  },
+  {
+    "current_path": "backend/app/engines/daily_trade_governor.py",
+    "line_count": 30,
+    "word_count": 127,
+    "size_bytes": 1123,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "e01646410778b4d076ccfac65f462f122e13e24c9aba4bd150ca816d29578d76"
+  },
+  {
+    "current_path": "backend/app/engines/risk_management_engine.py",
+    "line_count": 85,
+    "word_count": 327,
+    "size_bytes": 3268,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "a122e916e674f0129a97e6713510102f73de6638529cc297bb3f1ec75c4d867a"
+  },
+  {
+    "current_path": "backend/app/engines/signal_qa_engine.py",
+    "line_count": 31,
+    "word_count": 121,
+    "size_bytes": 977,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "e1fa72c6aa78556065d5fb54db769ee85b93cdbac75e19f89da6a1fb752125ee"
+  },
+  {
+    "current_path": "backend/app/engines/god_engine.py",
+    "line_count": 68,
+    "word_count": 237,
+    "size_bytes": 2444,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "a4a07fc10ed0f0c320574b42c1d299c8071e52476f0a79e15735b47aaa7ea724"
+  },
+  {
+    "current_path": "backend/app/models/__init__.py",
+    "line_count": 1,
+    "word_count": 4,
+    "size_bytes": 35,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "422b75da56d7d817aafbf887f828966cae951edb842fe411e25945e8e10471fd"
+  },
+  {
+    "current_path": "backend/app/models/domain.py",
+    "line_count": 121,
+    "word_count": 275,
+    "size_bytes": 2836,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "e0d62e9374ea9449086dc5c2e65f2e4bcd5e91cd9a04a14ea7b335f5d3ccd482"
+  },
+  {
+    "current_path": "backend/app/models/integration_models.py",
+    "line_count": 60,
+    "word_count": 174,
+    "size_bytes": 1753,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "f8d7e5c278496579a61b6e3de528092696ac02e03a58eed056e0f4977866a95e"
+  },
+  {
+    "current_path": "backend/app/schemas/__init__.py",
+    "line_count": 1,
+    "word_count": 4,
+    "size_bytes": 35,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "422b75da56d7d817aafbf887f828966cae951edb842fe411e25945e8e10471fd"
+  },
+  {
+    "current_path": "backend/app/schemas/accounts.py",
+    "line_count": 40,
+    "word_count": 108,
+    "size_bytes": 1002,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "ae6019d1a1754949ce0541b2010468fa88f3eaf2244846019e255bfee77e1c66"
+  },
+  {
+    "current_path": "backend/app/schemas/signals.py",
+    "line_count": 37,
+    "word_count": 125,
+    "size_bytes": 1011,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "488eb31dc6e2cacf60700f139904b04444666f2a0d71e60baeea345bae27ce56"
+  },
+  {
+    "current_path": "backend/app/schemas/integrations.py",
+    "line_count": 48,
+    "word_count": 130,
+    "size_bytes": 1214,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "e3bf6324a66b67422bbef6bf19298b75615e938d493163a9a57c146ea8ac642c"
+  },
+  {
+    "current_path": "backend/app/schemas/news_risk.py",
+    "line_count": 14,
+    "word_count": 77,
+    "size_bytes": 582,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "fab34be15fa6c107beefd865b32b98671b9718774dac18b307a59892f7b7e2e9"
+  },
+  {
+    "current_path": "backend/app/schemas/trades.py",
+    "line_count": 15,
+    "word_count": 63,
+    "size_bytes": 608,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "403829d310aff85114f1ec0088f997d29228aaf50b7c2cdd9e15b5bd3189380c"
+  },
+  {
+    "current_path": "backend/app/schemas/account_management.py",
+    "line_count": 10,
+    "word_count": 53,
+    "size_bytes": 533,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "64a1f1bc3a9a694ed86b0d08cbe32adf505ca9dcb93edb70bb7a26b74ac9c372"
+  },
+  {
+    "current_path": "backend/app/services/__init__.py",
+    "line_count": 1,
+    "word_count": 4,
+    "size_bytes": 35,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "422b75da56d7d817aafbf887f828966cae951edb842fe411e25945e8e10471fd"
+  },
+  {
+    "current_path": "backend/app/services/account_service.py",
+    "line_count": 63,
+    "word_count": 211,
+    "size_bytes": 2417,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "86e6783d77d3024485fd7991371b6895f99a23885de8f9e62e334e39d217e438"
+  },
+  {
+    "current_path": "backend/app/services/signal_service.py",
+    "line_count": 68,
+    "word_count": 214,
+    "size_bytes": 2293,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "4cee0db5827fd91599206afe81c5a04eaebbc510d2820f3a537848a2aabc2957"
+  },
+  {
+    "current_path": "backend/app/services/plugin_registry_service.py",
+    "line_count": 28,
+    "word_count": 122,
+    "size_bytes": 1423,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "468ae28add88c00cba9bd62cb209940081ce95a8cb50beaca92e254431e9bc7d"
+  },
+  {
+    "current_path": "backend/app/services/credential_service.py",
+    "line_count": 33,
+    "word_count": 152,
+    "size_bytes": 1377,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "c68b8cdc629a920f9696dfa44180fc16c5ba6c01897d43410b80f6f21fcc1dec"
+  },
+  {
+    "current_path": "backend/app/services/recommendation_service.py",
+    "line_count": 23,
+    "word_count": 95,
+    "size_bytes": 973,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "44b00d05cab3af73b19f05359b9bb365f0fc2fcd432c7f21c1d3133780298069"
+  },
+  {
+    "current_path": "backend/app/services/provider_management_service.py",
+    "line_count": 17,
+    "word_count": 26,
+    "size_bytes": 697,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "7a6002f437d125c6161194a3a32aa2012d3e46b6080a17581db264eb1ea09374"
+  },
+  {
+    "current_path": "backend/app/services/pnl_service.py",
+    "line_count": 5,
+    "word_count": 35,
+    "size_bytes": 310,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "ef58a4d61477f8aae525bdc388c882a36323d11d91a15b17f0b160270469c223"
+  },
+  {
+    "current_path": "backend/app/services/funded_rules_ai_service.py",
+    "line_count": 2,
+    "word_count": 25,
+    "size_bytes": 242,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "9aaf53ae0eca64c10ef30cedb4bea1e3ef0969e132011b729d3cbd4d55fa42a4"
+  },
+  {
+    "current_path": "backend/app/services/news_risk_service.py",
+    "line_count": 2,
+    "word_count": 18,
+    "size_bytes": 174,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "41cc34e551f671702e20a2cec818bc9c45edab92e4e66287e8aef807a43d8a58"
+  },
+  {
+    "current_path": "backend/app/tests/__init__.py",
+    "line_count": 1,
+    "word_count": 4,
+    "size_bytes": 35,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "422b75da56d7d817aafbf887f828966cae951edb842fe411e25945e8e10471fd"
+  },
+  {
+    "current_path": "backend/app/tests/test_reward_to_risk.py",
+    "line_count": 14,
+    "word_count": 59,
+    "size_bytes": 475,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "c95227d3a9243a18e76fccf13e39caaf9e7e35cfb51e082734ac6ec7d0b02ad3"
+  },
+  {
+    "current_path": "backend/app/tests/test_risk_blocking.py",
+    "line_count": 42,
+    "word_count": 117,
+    "size_bytes": 1305,
+    "status": "STARTER_STUB_NOT_PRODUCTION",
+    "sha256": "b967b7e3ea5fcbf973bd9f02f14e0a30a01c58f7ea44f09155e075ed22c05c0a"
+  },
+  {
+    "current_path": "16_AUDIT_AND_ARCHIVE/archived_old_files/README_ARCHIVE_WARNING.md",
+    "line_count": 9,
+    "word_count": 48,
+    "size_bytes": 341,
+    "status": "CONCEPT_STUB_HEAVY_REWRITE_REQUIRED",
+    "sha256": "8092b3d6e485a6bb9c2c4f90272d9abcc9b1814facf243eabdc3646d60096262"
+  }
+]

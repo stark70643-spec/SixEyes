@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/market-dna.schema.json",
+  "title": "SixEyes MarketDNA",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "market_dna_id",
+    "instrument",
+    "contract_id",
+    "event_time",
+    "window_start",
+    "window_end",
+    "dna_version",
+    "feature_schema_version",
+    "normalization_version",
+    "distance_metric_version",
+    "categorical_signature",
+    "quality_state",
+    "confidence",
+    "missing_dimensions",
+    "source_market_state_id",
+    "source_market_context_id",
+    "source_dataset_ids",
+    "created_at"
+  ],
+  "properties": {
+    "market_dna_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dna_version": {
+      "type": "string"
+    },
+    "feature_schema_version": {
+      "type": "string"
+    },
+    "normalization_version": {
+      "type": "string"
+    },
+    "distance_metric_version": {
+      "type": "string"
+    },
+    "signature_vector_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "categorical_signature": {
+      "type": "object"
+    },
+    "quality_state": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "missing_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_market_state_id": {
+      "type": "string"
+    },
+    "source_market_context_id": {
+      "type": "string"
+    },
+    "source_dataset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

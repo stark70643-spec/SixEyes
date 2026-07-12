@@ -1,0 +1,44 @@
+# Strategy, Campaign, Genome, and Vault Events
+
+```text
+StrategySpecificationCreated
+StrategySpecificationVersioned
+CampaignCreated
+CampaignConfigured
+CampaignStarted
+CampaignPaused
+CampaignCompleted
+CampaignFailed
+GenerationPlanned
+GenerationCreated
+GenerationEvaluationStarted
+GenerationScored
+GenerationCompleted
+GenomeCreated
+GenomeMutationApplied
+GenomeCrossoverApplied
+GenomeEvaluationStarted
+GenomeEvaluationCompleted
+GenomeRejected
+GenomeSelectedAsSurvivor
+GenomeSelectedAsElite
+GenomeQuarantined
+FitnessReportCreated
+SurvivabilityReportCreated
+ValidationGatePassed
+ValidationGateFailed
+StrategyVaultCandidateCreated
+StrategyVaulted
+StrategyBecameProductionEligible
+StrategyActivated
+StrategyDegraded
+StrategyPaused
+StrategyRetired
+StrategyResurrected
+GenomeDeckLayoutCreated
+GenomeDeckNodeUpdated
+```
+
+Events store IDs, versions, lineage, artifact references, quality, warnings, and approvals.
+
+Large result datasets are referenced rather than embedded.

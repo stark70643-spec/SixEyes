@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/news-source.schema.json",
+  "title": "SixEyes News Source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "name",
+    "source_class",
+    "operator",
+    "capabilities",
+    "delivery_modes",
+    "source_priority",
+    "base_confidence",
+    "licensing_status",
+    "storage_rights",
+    "redistribution_rights",
+    "credential_requirement",
+    "health_policy",
+    "retention_policy",
+    "effective_from",
+    "verification_status",
+    "source_references"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "source_class": {
+      "type": "string"
+    },
+    "operator": {
+      "type": "string"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "delivery_modes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "original_source_behavior": {
+      "type": "string"
+    },
+    "correction_behavior": {
+      "type": "string"
+    },
+    "publication_time_support": {
+      "type": "boolean"
+    },
+    "update_time_support": {
+      "type": "boolean"
+    },
+    "source_priority": {
+      "type": "string"
+    },
+    "base_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "licensing_status": {
+      "type": "string"
+    },
+    "storage_rights": {
+      "type": "string"
+    },
+    "redistribution_rights": {
+      "type": "string"
+    },
+    "attribution_requirements": {
+      "type": "string"
+    },
+    "credential_requirement": {
+      "type": "string"
+    },
+    "health_policy": {
+      "type": "object"
+    },
+    "rate_limit_policy": {
+      "type": "object"
+    },
+    "retention_policy": {
+      "type": "object"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "verification_status": {
+      "type": "string"
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/options-methodology.schema.json",
+  "title": "SixEyes Options Methodology",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "methodology_id",
+    "name",
+    "version",
+    "analytic_family",
+    "source_class",
+    "model_family",
+    "underlying_reference",
+    "time_basis",
+    "volatility_unit",
+    "greek_units",
+    "exposure_units",
+    "sign_convention",
+    "dealer_position_assumption",
+    "aggregation_scope",
+    "verification_state",
+    "source_references"
+  ],
+  "properties": {
+    "methodology_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "analytic_family": {
+      "type": "string"
+    },
+    "source_class": {
+      "type": "string",
+      "enum": [
+        "RAW_PROVIDER",
+        "PROVIDER_DERIVED",
+        "SIXEYES_DERIVED",
+        "SIXEYES_HEURISTIC",
+        "MODEL_OUTPUT",
+        "HUMAN_CONFIRMED",
+        "UNAVAILABLE"
+      ]
+    },
+    "model_family": {
+      "type": "string"
+    },
+    "exercise_style": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "settlement_style": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "underlying_reference": {
+      "type": "string"
+    },
+    "discounting_convention": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rate_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "carry_assumption": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "time_basis": {
+      "type": "string"
+    },
+    "volatility_unit": {
+      "type": "string"
+    },
+    "greek_units": {
+      "type": "object"
+    },
+    "exposure_units": {
+      "type": "object"
+    },
+    "sign_convention": {
+      "type": "string"
+    },
+    "dealer_position_assumption": {
+      "type": "string"
+    },
+    "aggregation_scope": {
+      "type": "string"
+    },
+    "calibration_dataset": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "effective_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "verification_state": {
+      "type": "string"
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

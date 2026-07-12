@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-07-11T19:31:18.546740+00:00",
+  "release_status": "RELEASE_CANDIDATE_WITH_WARNINGS",
+  "findings": [
+    {
+      "finding_id": "ST17-JSON-001",
+      "category": "STRUCTURAL",
+      "severity": "INFO",
+      "title": "JSON parse audit passed",
+      "evidence": "127 JSON files parsed successfully.",
+      "resolution": "No action required.",
+      "status": "RESOLVED"
+    },
+    {
+      "finding_id": "ST17-JSON-002",
+      "category": "IDENTITY",
+      "severity": "WARNING",
+      "title": "Duplicate JSON identifiers detected",
+      "evidence": "4 duplicate identifier groups found.",
+      "resolution": "Review whether duplicate schema IDs are intentional aliases or accidental collisions.",
+      "status": "OPEN"
+    },
+    {
+      "finding_id": "ST17-DOC-001",
+      "category": "IDENTITY",
+      "severity": "WARNING",
+      "title": "Duplicate Markdown Document IDs detected",
+      "evidence": "2 duplicate document ID groups found.",
+      "resolution": "Assign unique IDs or explicitly mark aliases.",
+      "status": "OPEN"
+    },
+    {
+      "finding_id": "ST17-LINK-001",
+      "category": "NAVIGATION",
+      "severity": "INFO",
+      "title": "Local Markdown link audit passed",
+      "evidence": "No broken local repository links detected.",
+      "resolution": "No action required.",
+      "status": "RESOLVED"
+    },
+    {
+      "finding_id": "ST17-PY-001",
+      "category": "CODE",
+      "severity": "INFO",
+      "title": "Python syntax audit passed",
+      "evidence": "149 Python files compiled successfully including Stage 17 additions.",
+      "resolution": "No action required.",
+      "status": "RESOLVED"
+    },
+    {
+      "finding_id": "ST17-TEST-001",
+      "category": "TESTING",
+      "severity": "INFO",
+      "title": "Executable unit tests passed",
+      "evidence": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 32%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 64%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 96%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                                [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m225 passed\u001b[0m\u001b[32m in 0.68s\u001b[0m\u001b[0m",
+      "resolution": "No action required.",
+      "status": "RESOLVED"
+    },
+    {
+      "finding_id": "ST17-STAGE-001",
+      "category": "STAGE_HISTORY",
+      "severity": "INFO",
+      "title": "Canonical stage sequence is continuous",
+      "evidence": "Stage records found for: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]",
+      "resolution": "No action required.",
+      "status": "RESOLVED"
+    },
+    {
+      "finding_id": "ST17-CONTRA-001",
+      "category": "CONTRADICTION",
+      "severity": "WARNING",
+      "title": "Potential contradictory claims require review",
+      "evidence": "3 risky statements lacked an obvious negation/boundary marker.",
+      "resolution": "Review the detailed contradiction scan and rewrite or classify each item.",
+      "status": "OPEN"
+    },
+    {
+      "finding_id": "ST17-GAP-001",
+      "category": "IMPLEMENTATION",
+      "severity": "WARNING",
+      "title": "Repository is architecture and starter-contract complete, not production complete",
+      "evidence": "The repository contains canonical documentation, schemas, starter deterministic code, and tests, but no deployed production services.",
+      "resolution": "Use the implementation gap register and Claude build plan.",
+      "status": "OPEN"
+    },
+    {
+      "finding_id": "ST17-FREEZE-001",
+      "category": "FREEZE",
+      "severity": "WARNING",
+      "title": "Candidate architecture remains pending explicit freeze",
+      "evidence": "Freeze Registry contains 188 CANDIDATE markers and 0 FROZEN markers across 19 sections.",
+      "resolution": "User/Governance must explicitly approve Stage 1–17 candidate items before replacing CANDIDATE with FROZEN.",
+      "status": "OPEN"
+    }
+  ]
+}

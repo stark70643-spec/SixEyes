@@ -1,0 +1,30 @@
+# MIP Domain Events
+
+```text
+MarketStateDrafted
+MarketStateCertified
+MarketStateDegraded
+MarketStateRejected
+MarketStateTransitioned
+MarketContextCreated
+MarketContextCertified
+MarketContextStale
+MarketMemoryCreated
+MarketMemoryUpdated
+MarketMemoryCompressed
+FailureMemoryCreated
+FailureMemoryMatched
+MarketDNACreated
+MarketDNASimilarityCalculated
+KnowledgeGraphEntityCreated
+KnowledgeGraphEdgeCreated
+KnowledgeGraphConflictDetected
+InstitutionalAssessmentCreated
+InstitutionalAssessmentCertified
+InstitutionalAssessmentDegraded
+InstitutionalAssessmentRejected
+```
+
+Events carry artifact references, quality state, confidence, warnings, and lineage references.
+
+Large vectors and graph payloads are referenced rather than embedded.

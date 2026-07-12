@@ -1,0 +1,1066 @@
+[
+  {
+    "component_id": "ENG-001",
+    "name": "God Engine",
+    "purpose": "Final meta-controller; supervises, audits, coordinates, reweights, and evolves other engines.",
+    "group": "Meta-Intelligence and Orchestration",
+    "component_type": "ENGINE",
+    "canonical_domain": "05_GOD_GOVERNANCE_RUNTIME/"
+  },
+  {
+    "component_id": "ENG-002",
+    "name": "Decision Intelligence Engine",
+    "purpose": "Combines validated evidence into final decision-ready context.",
+    "group": "Meta-Intelligence and Orchestration",
+    "component_type": "ENGINE",
+    "canonical_domain": "05_GOD_GOVERNANCE_RUNTIME/"
+  },
+  {
+    "component_id": "ENG-003",
+    "name": "Explainable Decision Engine",
+    "purpose": "Produces evidence-based explanations, invalidation, uncertainty, and audit details.",
+    "group": "Meta-Intelligence and Orchestration",
+    "component_type": "ENGINE",
+    "canonical_domain": "05_GOD_GOVERNANCE_RUNTIME/"
+  },
+  {
+    "component_id": "ENG-004",
+    "name": "Confluence Engine",
+    "purpose": "Measures agreement across independent intelligence layers.",
+    "group": "Meta-Intelligence and Orchestration",
+    "component_type": "ENGINE",
+    "canonical_domain": "05_GOD_GOVERNANCE_RUNTIME/"
+  },
+  {
+    "component_id": "ENG-005",
+    "name": "Bias Conflict Engine",
+    "purpose": "Detects contradictory engine outputs and reduces false confidence.",
+    "group": "Meta-Intelligence and Orchestration",
+    "component_type": "ENGINE",
+    "canonical_domain": "05_GOD_GOVERNANCE_RUNTIME/"
+  },
+  {
+    "component_id": "ENG-006",
+    "name": "Confidence Engine",
+    "purpose": "Produces raw confidence from evidence and penalties.",
+    "group": "Meta-Intelligence and Orchestration",
+    "component_type": "ENGINE",
+    "canonical_domain": "05_GOD_GOVERNANCE_RUNTIME/"
+  },
+  {
+    "component_id": "ENG-007",
+    "name": "Confidence Calibration Engine",
+    "purpose": "Calibrates confidence against observed outcomes.",
+    "group": "Meta-Intelligence and Orchestration",
+    "component_type": "ENGINE",
+    "canonical_domain": "05_GOD_GOVERNANCE_RUNTIME/"
+  },
+  {
+    "component_id": "ENG-008",
+    "name": "Negative Evidence Engine",
+    "purpose": "Actively searches for reasons to reject or downgrade a setup.",
+    "group": "Meta-Intelligence and Orchestration",
+    "component_type": "ENGINE",
+    "canonical_domain": "05_GOD_GOVERNANCE_RUNTIME/"
+  },
+  {
+    "component_id": "ENG-009",
+    "name": "No-Trade Intelligence Engine",
+    "purpose": "Identifies environments where avoiding a trade is the best decision.",
+    "group": "Meta-Intelligence and Orchestration",
+    "component_type": "ENGINE",
+    "canonical_domain": "05_GOD_GOVERNANCE_RUNTIME/"
+  },
+  {
+    "component_id": "ENG-010",
+    "name": "Market Intelligence Platform (MIP)",
+    "purpose": "Central market-intelligence environment and coordination layer.",
+    "group": "Market Intelligence",
+    "component_type": "MODULE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-011",
+    "name": "Market DNA Engine",
+    "purpose": "Creates behavioral fingerprints and compares current market behavior with history.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-012",
+    "name": "Market Memory Engine",
+    "purpose": "Stores and retrieves historical market, signal, strategy, and failure analogues.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-013",
+    "name": "Market Knowledge Graph",
+    "purpose": "Links conditions, strategies, genomes, outcomes, options, liquidity, and research.",
+    "group": "Market Intelligence",
+    "component_type": "MODULE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-014",
+    "name": "Market Structure Engine",
+    "purpose": "Analyzes swings, breaks, trend structure, and structural transitions.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-015",
+    "name": "Market Regime Engine",
+    "purpose": "Classifies current market conditions and regime confidence.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-016",
+    "name": "Market Evolution Engine",
+    "purpose": "Detects structural changes in how the market behaves over time.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-017",
+    "name": "Liquidity Engine",
+    "purpose": "Detects liquidity pools, sweeps, reclaims, and auction behavior.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-018",
+    "name": "Volume & Order Flow Engine",
+    "purpose": "Analyzes volume, delta, trades, and participation.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-019",
+    "name": "Volatility Intelligence Engine",
+    "purpose": "Analyzes volatility level, compression, expansion, and shock state.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-020",
+    "name": "Trap Detection Engine",
+    "purpose": "Detects bull traps, bear traps, failed breakouts, and liquidity traps.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-021",
+    "name": "Market Manipulation Pattern Engine",
+    "purpose": "Researches suspicious or deceptive market-behavior patterns.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-022",
+    "name": "Session Intelligence Engine",
+    "purpose": "Models behavior by overnight, London, NY open, midday, and close.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-023",
+    "name": "Kill Zone Engine",
+    "purpose": "Evaluates high-opportunity and high-risk time windows.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-024",
+    "name": "Macro Event Engine",
+    "purpose": "Processes scheduled macro events and event-risk windows.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-025",
+    "name": "News Intelligence Engine",
+    "purpose": "Converts global news into structured NQ/GC relevance and News Risk.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-026",
+    "name": "News Classification Engine",
+    "purpose": "Classifies news by topic, market, urgency, and source credibility.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-027",
+    "name": "News Correlation Engine",
+    "purpose": "Links news to market regime, signals, trades, strategies, and outcomes.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-028",
+    "name": "Market Impact Engine",
+    "purpose": "Scores expected NQ/GC impact, volatility, duration, and risk window.",
+    "group": "Market Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/"
+  },
+  {
+    "component_id": "ENG-029",
+    "name": "Options Intelligence Engine",
+    "purpose": "Coordinates options-chain, dealer, volatility, and exposure intelligence.",
+    "group": "Options and Dealer Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "07_OPTIONS_DEALER/"
+  },
+  {
+    "component_id": "ENG-030",
+    "name": "Option Chain Engine",
+    "purpose": "Normalizes and analyzes options-chain data.",
+    "group": "Options and Dealer Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "07_OPTIONS_DEALER/"
+  },
+  {
+    "component_id": "ENG-031",
+    "name": "Greeks Engine",
+    "purpose": "Computes or imports delta, gamma, vega, theta, vanna, and charm.",
+    "group": "Options and Dealer Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "07_OPTIONS_DEALER/"
+  },
+  {
+    "component_id": "ENG-032",
+    "name": "GEX Engine",
+    "purpose": "Analyzes gamma exposure and gamma-state levels.",
+    "group": "Options and Dealer Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "07_OPTIONS_DEALER/"
+  },
+  {
+    "component_id": "ENG-033",
+    "name": "Vanna Engine",
+    "purpose": "Analyzes vanna exposure and volatility-price interaction.",
+    "group": "Options and Dealer Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "07_OPTIONS_DEALER/"
+  },
+  {
+    "component_id": "ENG-034",
+    "name": "Charm Engine",
+    "purpose": "Analyzes time-decay-related delta pressure.",
+    "group": "Options and Dealer Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "07_OPTIONS_DEALER/"
+  },
+  {
+    "component_id": "ENG-035",
+    "name": "Dealer Position Engine",
+    "purpose": "Estimates or imports dealer-positioning context.",
+    "group": "Options and Dealer Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "07_OPTIONS_DEALER/"
+  },
+  {
+    "component_id": "ENG-036",
+    "name": "IV Surface Engine",
+    "purpose": "Builds and analyzes implied-volatility surfaces and skew.",
+    "group": "Options and Dealer Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "07_OPTIONS_DEALER/"
+  },
+  {
+    "component_id": "ENG-037",
+    "name": "Options Regime Engine",
+    "purpose": "Classifies options/dealer regimes and strategy compatibility.",
+    "group": "Options and Dealer Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "07_OPTIONS_DEALER/"
+  },
+  {
+    "component_id": "ENG-038",
+    "name": "Institutional Intelligence Layer",
+    "purpose": "Institutional interpretation of liquidity, dealer, macro, and participation.",
+    "group": "Institutional Intelligence",
+    "component_type": "LAYER",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/INSTITUTIONAL/"
+  },
+  {
+    "component_id": "ENG-039",
+    "name": "Institutional Regime Engine",
+    "purpose": "Creates multidimensional institutional market regimes.",
+    "group": "Institutional Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/INSTITUTIONAL/"
+  },
+  {
+    "component_id": "ENG-040",
+    "name": "Institutional Risk Engine",
+    "purpose": "Evaluates portfolio heat, tail risk, shock, concentration, and correlation.",
+    "group": "Institutional Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/INSTITUTIONAL/"
+  },
+  {
+    "component_id": "ENG-041",
+    "name": "Institutional Alpha Score Engine",
+    "purpose": "Ranks strategy quality using institutional validation dimensions.",
+    "group": "Institutional Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "06_MARKET_INTELLIGENCE_MIP/INSTITUTIONAL/"
+  },
+  {
+    "component_id": "ENG-042",
+    "name": "Strategy Engine",
+    "purpose": "Defines and evaluates strategy logic.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "ENGINE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-043",
+    "name": "Strategy Selection Engine",
+    "purpose": "Selects strategies suitable for current market and account context.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "ENGINE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-044",
+    "name": "Backtesting Engine",
+    "purpose": "Runs reproducible historical simulations.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "ENGINE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-045",
+    "name": "Walk-Forward Engine",
+    "purpose": "Measures out-of-sample stability through rolling validation.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "ENGINE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-046",
+    "name": "Monte Carlo Validation Engine",
+    "purpose": "Tests robustness under randomized execution and sequence assumptions.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "ENGINE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-047",
+    "name": "Robustness Analysis Engine",
+    "purpose": "Evaluates parameter, regime, session, and data sensitivity.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "ENGINE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-048",
+    "name": "Bias Detection Engine",
+    "purpose": "Checks leakage, look-ahead, overfitting, unrealistic fills, and sample weakness.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "ENGINE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-049",
+    "name": "Genome Engine",
+    "purpose": "Represents, evaluates, and manages strategy genomes.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "ENGINE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-050",
+    "name": "Evolution Engine",
+    "purpose": "Creates and evaluates mutations and generations.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "ENGINE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-051",
+    "name": "Campaign Management Module",
+    "purpose": "Manages hypotheses, campaigns, generations, and research lifecycle.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "MODULE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-052",
+    "name": "Genome Deck",
+    "purpose": "Displays up to 1000+ active strategies as categorized galaxy clusters.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "MODULE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-053",
+    "name": "Replay Engine",
+    "purpose": "Replays historical market and intelligence events.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "ENGINE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-054",
+    "name": "Validation Pipeline",
+    "purpose": "Controls the complete qualification path before live eligibility.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "PIPELINE",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-055",
+    "name": "Strategy Vault",
+    "purpose": "Stores qualified, restricted, testing, and retired strategies.",
+    "group": "Strategy, Genome, and Validation",
+    "component_type": "STORE_OR_VAULT",
+    "canonical_domain": "10_STRATEGY_GENOME_RESEARCH/"
+  },
+  {
+    "component_id": "ENG-056",
+    "name": "Alpha Intelligence & Edge Decay Engine (AIDE)",
+    "purpose": "Measures edge health, persistence, drift, decay, and expected lifetime.",
+    "group": "Alpha, Edge, and Learning",
+    "component_type": "ENGINE",
+    "canonical_domain": "11_ALPHA_EDGE_LEARNING/"
+  },
+  {
+    "component_id": "ENG-057",
+    "name": "Edge Attribution Engine",
+    "purpose": "Attributes performance to price, liquidity, options, macro, timing, and other factors.",
+    "group": "Alpha, Edge, and Learning",
+    "component_type": "ENGINE",
+    "canonical_domain": "11_ALPHA_EDGE_LEARNING/"
+  },
+  {
+    "component_id": "ENG-058",
+    "name": "Alpha Drift Engine",
+    "purpose": "Detects statistical, feature, liquidity, options, session, and regime drift.",
+    "group": "Alpha, Edge, and Learning",
+    "component_type": "ENGINE",
+    "canonical_domain": "11_ALPHA_EDGE_LEARNING/"
+  },
+  {
+    "component_id": "ENG-059",
+    "name": "Survivability Engine",
+    "purpose": "Estimates failure, recovery, and remaining edge lifetime.",
+    "group": "Alpha, Edge, and Learning",
+    "component_type": "ENGINE",
+    "canonical_domain": "11_ALPHA_EDGE_LEARNING/"
+  },
+  {
+    "component_id": "ENG-060",
+    "name": "Mutation Advisor",
+    "purpose": "Recommends evidence-based genome or engine improvements.",
+    "group": "Alpha, Edge, and Learning",
+    "component_type": "MODULE",
+    "canonical_domain": "11_ALPHA_EDGE_LEARNING/"
+  },
+  {
+    "component_id": "ENG-061",
+    "name": "Retirement & Resurrection Engine",
+    "purpose": "Retires decayed strategies and detects conditions for reactivation.",
+    "group": "Alpha, Edge, and Learning",
+    "component_type": "ENGINE",
+    "canonical_domain": "11_ALPHA_EDGE_LEARNING/"
+  },
+  {
+    "component_id": "ENG-062",
+    "name": "Portfolio Alpha Monitor",
+    "purpose": "Tracks combined elite-genome health, correlation, and shared weakness.",
+    "group": "Alpha, Edge, and Learning",
+    "component_type": "MODULE",
+    "canonical_domain": "11_ALPHA_EDGE_LEARNING/"
+  },
+  {
+    "component_id": "ENG-063",
+    "name": "Meta Learning Engine",
+    "purpose": "Learns which engines and strategies perform best under which conditions.",
+    "group": "Alpha, Edge, and Learning",
+    "component_type": "ENGINE",
+    "canonical_domain": "11_ALPHA_EDGE_LEARNING/"
+  },
+  {
+    "component_id": "ENG-064",
+    "name": "Failure Memory Engine",
+    "purpose": "Stores and retrieves comparable historical failures.",
+    "group": "Alpha, Edge, and Learning",
+    "component_type": "ENGINE",
+    "canonical_domain": "11_ALPHA_EDGE_LEARNING/"
+  },
+  {
+    "component_id": "ENG-065",
+    "name": "Signal Outcome Learning Engine",
+    "purpose": "Tracks signal outcomes and feeds learning/calibration.",
+    "group": "Alpha, Edge, and Learning",
+    "component_type": "ENGINE",
+    "canonical_domain": "11_ALPHA_EDGE_LEARNING/"
+  },
+  {
+    "component_id": "ENG-066",
+    "name": "Post-Signal Review Engine",
+    "purpose": "Classifies signal quality and produces improvement records.",
+    "group": "Alpha, Edge, and Learning",
+    "component_type": "ENGINE",
+    "canonical_domain": "11_ALPHA_EDGE_LEARNING/"
+  },
+  {
+    "component_id": "ENG-067",
+    "name": "Instrument-Specific Calibration Engine",
+    "purpose": "Separates NQ and GC behavior, thresholds, and strategy compatibility.",
+    "group": "Alpha, Edge, and Learning",
+    "component_type": "ENGINE",
+    "canonical_domain": "11_ALPHA_EDGE_LEARNING/"
+  },
+  {
+    "component_id": "ENG-068",
+    "name": "Risk Management Engine",
+    "purpose": "Enforces deterministic account, drawdown, R:R, and exposure rules.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-069",
+    "name": "Risk Intelligence Engine",
+    "purpose": "Produces broader risk context and warning analysis.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-070",
+    "name": "Account Management Engine",
+    "purpose": "Coordinates funded and broker account profiles.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-071",
+    "name": "Funded Account Rules Engine",
+    "purpose": "Validates signals/trades against confirmed funded-account rules.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-072",
+    "name": "Account Rule Validation Engine",
+    "purpose": "Applies selected account rules to actionable decisions.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-073",
+    "name": "Account-Aware Signal Engine",
+    "purpose": "Recalculates signal details for the selected account.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-074",
+    "name": "Adaptive Capital Allocation Engine",
+    "purpose": "Provides focus/allocation guidance without executing trades.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-075",
+    "name": "Rule Violation Prediction Engine",
+    "purpose": "Predicts likely account-rule violations before confirmation.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-076",
+    "name": "Trader Behavior Engine",
+    "purpose": "Analyzes user execution behavior and decision patterns.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-077",
+    "name": "Daily Trade Governor Engine",
+    "purpose": "Counts confirmed trades and enforces account-specific daily limits.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-078",
+    "name": "Daily Profit Target Engine",
+    "purpose": "Protects achieved daily target and controls further actionability.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-079",
+    "name": "Reward-to-Risk Validation Engine",
+    "purpose": "Enforces 1:1 or 1:2 signal/trade R:R constraints.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-080",
+    "name": "Position Validation Engine",
+    "purpose": "Validates actual entry, stop, targets, quantity, and account risk.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "ENGINE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-081",
+    "name": "PnL Service",
+    "purpose": "Calculates actual realized and unrealized PnL from fills and costs.",
+    "group": "Risk, Accounts, and Trade Control",
+    "component_type": "SERVICE",
+    "canonical_domain": "04_RISK_AND_ACCOUNTS/"
+  },
+  {
+    "component_id": "ENG-082",
+    "name": "Signal Intelligence Engine",
+    "purpose": "Creates structured signal candidates from validated intelligence.",
+    "group": "Signal and Trade Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "03_SIGNAL_AND_TRADE/"
+  },
+  {
+    "component_id": "ENG-083",
+    "name": "Signal QA Engine",
+    "purpose": "Performs final structural and quality checks.",
+    "group": "Signal and Trade Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "03_SIGNAL_AND_TRADE/"
+  },
+  {
+    "component_id": "ENG-084",
+    "name": "Trade Quality Engine",
+    "purpose": "Evaluates whether a technically valid signal remains a good actual trade.",
+    "group": "Signal and Trade Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "03_SIGNAL_AND_TRADE/"
+  },
+  {
+    "component_id": "ENG-085",
+    "name": "Setup Maturity Engine",
+    "purpose": "Measures whether a setup is forming, ready, late, or invalid.",
+    "group": "Signal and Trade Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "03_SIGNAL_AND_TRADE/"
+  },
+  {
+    "component_id": "ENG-086",
+    "name": "Execution Timing Engine",
+    "purpose": "Evaluates entry timing and execution window.",
+    "group": "Signal and Trade Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "03_SIGNAL_AND_TRADE/"
+  },
+  {
+    "component_id": "ENG-087",
+    "name": "Opportunity Cost Engine",
+    "purpose": "Compares available opportunities and attention cost.",
+    "group": "Signal and Trade Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "03_SIGNAL_AND_TRADE/"
+  },
+  {
+    "component_id": "ENG-088",
+    "name": "Signal Decay Engine",
+    "purpose": "Tracks time, price, regime, and volatility-based signal expiry.",
+    "group": "Signal and Trade Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "03_SIGNAL_AND_TRADE/"
+  },
+  {
+    "component_id": "ENG-089",
+    "name": "Pre-Signal Formation Engine",
+    "purpose": "Identifies developing setups before final confirmation.",
+    "group": "Signal and Trade Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "03_SIGNAL_AND_TRADE/"
+  },
+  {
+    "component_id": "ENG-090",
+    "name": "Late Entry Detection Engine",
+    "purpose": "Detects when price movement makes the original setup unattractive.",
+    "group": "Signal and Trade Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "03_SIGNAL_AND_TRADE/"
+  },
+  {
+    "component_id": "ENG-091",
+    "name": "Multi-Timeframe Alignment Engine",
+    "purpose": "Measures agreement and conflict across timeframes.",
+    "group": "Signal and Trade Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "03_SIGNAL_AND_TRADE/"
+  },
+  {
+    "component_id": "ENG-092",
+    "name": "Signal Blacklist Rules",
+    "purpose": "Hard-blocks known dangerous or unsuitable conditions.",
+    "group": "Signal and Trade Intelligence",
+    "component_type": "MODULE",
+    "canonical_domain": "03_SIGNAL_AND_TRADE/"
+  },
+  {
+    "component_id": "ENG-093",
+    "name": "News Risk Engine",
+    "purpose": "Produces news-risk level, score, risk window, and action recommendation.",
+    "group": "Signal and Trade Intelligence",
+    "component_type": "ENGINE",
+    "canonical_domain": "03_SIGNAL_AND_TRADE/"
+  },
+  {
+    "component_id": "ENG-094",
+    "name": "Data Engine",
+    "purpose": "Collects, validates, normalizes, and routes data.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "ENGINE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-095",
+    "name": "Market Data Pipeline",
+    "purpose": "Moves live and historical futures, options, and context data.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "PIPELINE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-096",
+    "name": "Feature Engine",
+    "purpose": "Creates standardized base, derived, and composite features.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "ENGINE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-097",
+    "name": "Feature Store",
+    "purpose": "Single source of truth for versioned features.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "STORE_OR_VAULT",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-098",
+    "name": "Canonical Intelligence Object",
+    "purpose": "Standard engine-to-engine intelligence contract.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "MODULE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-099",
+    "name": "Event Bus",
+    "purpose": "Coordinates immutable, versioned, asynchronous domain events.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "MODULE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-100",
+    "name": "Background Workers",
+    "purpose": "Run imports, backtests, AI jobs, compilation, and repair.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "MODULE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-101",
+    "name": "Historical Data Manager",
+    "purpose": "Catalogues, validates, repairs, serves, and archives existing datasets.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "MANAGER",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-102",
+    "name": "Historical Data Creator",
+    "purpose": "Continuously builds SixEyes-owned history from live data.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "MODULE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-103",
+    "name": "Historical Compiler",
+    "purpose": "Compiles raw/normalized events into research-ready datasets.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "MODULE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-104",
+    "name": "Bar Builder",
+    "purpose": "Builds time-based bars from trusted base events.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "MODULE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-105",
+    "name": "Session Compiler",
+    "purpose": "Creates session summaries, profiles, and contextual records.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "MODULE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-106",
+    "name": "Data Validation Engine",
+    "purpose": "Checks structure, order, continuity, and field validity.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "ENGINE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-107",
+    "name": "Data Quality Engine",
+    "purpose": "Scores dataset completeness, ordering, validity, and provenance.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "ENGINE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-108",
+    "name": "Data Repair Engine",
+    "purpose": "Repairs recoverable issues without fabricating market events.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "ENGINE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-109",
+    "name": "Provider Cost Manager",
+    "purpose": "Tracks provider and infrastructure costs.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "MANAGER",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-110",
+    "name": "Provider Capability Manager",
+    "purpose": "Tracks verified provider capabilities and restrictions.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "MANAGER",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-111",
+    "name": "License Compliance Engine",
+    "purpose": "Enforces storage, export, retention, research, and redistribution rights.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "ENGINE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-112",
+    "name": "Infrastructure Intelligence Engine",
+    "purpose": "Monitors system resources and operational health.",
+    "group": "Data, Historical, and Infrastructure",
+    "component_type": "ENGINE",
+    "canonical_domain": "14_DATA_BACKEND/"
+  },
+  {
+    "component_id": "ENG-113",
+    "name": "Plugin Registry",
+    "purpose": "Catalogues installed, required, and available plugins.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "REGISTRY",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-114",
+    "name": "Plugin Adapter Layer",
+    "purpose": "Normalizes provider-specific integrations.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "LAYER",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-115",
+    "name": "Data Router",
+    "purpose": "Routes each data type to primary and fallback providers.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "ROUTER",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-116",
+    "name": "Credential Vault",
+    "purpose": "Encrypts, masks, rotates, validates, and audits secrets.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "STORE_OR_VAULT",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-117",
+    "name": "AI Provider Registry",
+    "purpose": "Catalogues configured AI providers.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "REGISTRY",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-118",
+    "name": "AI Model Registry",
+    "purpose": "Catalogues models, capabilities, health, and assigned roles.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "REGISTRY",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-119",
+    "name": "AI Model Router",
+    "purpose": "Routes capability requests to primary and fallback models.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "ROUTER",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-120",
+    "name": "Free-Tier Recommendation AI",
+    "purpose": "Suggests plugin/model improvements; never applies changes.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "MODULE",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-121",
+    "name": "Rules Recommendation Engine",
+    "purpose": "Provides deterministic fallback recommendations.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "ENGINE",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-122",
+    "name": "Funded Account Rules AI",
+    "purpose": "Researches public funded-account rules for user review.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "MODULE",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-123",
+    "name": "AI Model Intelligence & Recommendation Engine",
+    "purpose": "Recommends routing and model changes.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "ENGINE",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-124",
+    "name": "Plugin Intelligence & Recommendation Engine",
+    "purpose": "Recommends provider and plugin changes.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "ENGINE",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-125",
+    "name": "AI Model Health Monitor",
+    "purpose": "Tracks latency, validity, quota, errors, and deprecation.",
+    "group": "Plugin and AI Infrastructure",
+    "component_type": "MODULE",
+    "canonical_domain": "13_PLUGIN_PROVIDER_MODELS/"
+  },
+  {
+    "component_id": "ENG-126",
+    "name": "AI Framework",
+    "purpose": "Coordinates specialized AI roles and structured outputs.",
+    "group": "AI, Knowledge, and Research",
+    "component_type": "FRAMEWORK",
+    "canonical_domain": "12_AI_KNOWLEDGE/"
+  },
+  {
+    "component_id": "ENG-127",
+    "name": "AI Analyst Engine",
+    "purpose": "Produces analysis and explanations.",
+    "group": "AI, Knowledge, and Research",
+    "component_type": "ENGINE",
+    "canonical_domain": "12_AI_KNOWLEDGE/"
+  },
+  {
+    "component_id": "ENG-128",
+    "name": "AI Coach Engine",
+    "purpose": "Suggests research and improvement opportunities.",
+    "group": "AI, Knowledge, and Research",
+    "component_type": "ENGINE",
+    "canonical_domain": "12_AI_KNOWLEDGE/"
+  },
+  {
+    "component_id": "ENG-129",
+    "name": "AI Research Journal Engine",
+    "purpose": "Stores structured research observations and decisions.",
+    "group": "AI, Knowledge, and Research",
+    "component_type": "ENGINE",
+    "canonical_domain": "12_AI_KNOWLEDGE/"
+  },
+  {
+    "component_id": "ENG-130",
+    "name": "Global Knowledge Engine",
+    "purpose": "Stores reusable domain knowledge and research principles.",
+    "group": "AI, Knowledge, and Research",
+    "component_type": "ENGINE",
+    "canonical_domain": "12_AI_KNOWLEDGE/"
+  },
+  {
+    "component_id": "ENG-131",
+    "name": "Research Operating System",
+    "purpose": "Manages hypotheses, experiments, validation, and knowledge extraction.",
+    "group": "AI, Knowledge, and Research",
+    "component_type": "SYSTEM",
+    "canonical_domain": "12_AI_KNOWLEDGE/"
+  },
+  {
+    "component_id": "ENG-132",
+    "name": "Knowledge Curator",
+    "purpose": "Maintains quality, provenance, and confidence of knowledge.",
+    "group": "AI, Knowledge, and Research",
+    "component_type": "MODULE",
+    "canonical_domain": "12_AI_KNOWLEDGE/"
+  },
+  {
+    "component_id": "ENG-133",
+    "name": "AI News Summarizer",
+    "purpose": "Creates concise NQ/GC news summaries with uncertainty.",
+    "group": "AI, Knowledge, and Research",
+    "component_type": "MODULE",
+    "canonical_domain": "12_AI_KNOWLEDGE/"
+  }
+]

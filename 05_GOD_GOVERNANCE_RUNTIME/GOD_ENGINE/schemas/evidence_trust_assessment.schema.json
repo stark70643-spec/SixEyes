@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/evidence-trust-assessment.schema.json",
+  "title": "SixEyes Evidence Trust Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "trust_assessment_id",
+    "evidence_id",
+    "evidence_type",
+    "source_class",
+    "required",
+    "critical",
+    "minimum_trust",
+    "dimensions",
+    "penalties",
+    "trust_score",
+    "trust_level",
+    "usable",
+    "reason_codes",
+    "warnings",
+    "methodology_version",
+    "created_at",
+    "expires_at"
+  ],
+  "properties": {
+    "trust_assessment_id": {
+      "type": "string"
+    },
+    "evidence_id": {
+      "type": "string"
+    },
+    "evidence_type": {
+      "type": "string"
+    },
+    "source_class": {
+      "type": "string"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "critical": {
+      "type": "boolean"
+    },
+    "minimum_trust": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "dimensions": {
+      "type": "object"
+    },
+    "penalties": {
+      "type": "object"
+    },
+    "trust_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "trust_level": {
+      "type": "string"
+    },
+    "usable": {
+      "type": "boolean"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "methodology_version": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

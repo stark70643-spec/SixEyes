@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/governance-policy.schema.json",
+  "title": "SixEyes Governance Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_id",
+    "policy_family",
+    "name",
+    "version",
+    "scope",
+    "status",
+    "precedence",
+    "rules",
+    "effective_from",
+    "owner",
+    "required_approvals",
+    "compatibility_constraints",
+    "created_at"
+  ],
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_family": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string"
+    },
+    "precedence": {
+      "type": "integer"
+    },
+    "rules": {
+      "type": "object"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "required_approvals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supersedes_policy_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "compatibility_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rollback_policy_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approved_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "approved_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

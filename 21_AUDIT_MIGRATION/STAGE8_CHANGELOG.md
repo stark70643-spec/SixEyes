@@ -1,0 +1,37 @@
+# Stage 8 Changelog
+
+Added:
+
+- `04_RISK_AND_ACCOUNTS/ARCHITECTURE.md`
+- `04_RISK_AND_ACCOUNTS/FUNDED_ACCOUNTS/ARCHITECTURE.md`
+- `04_RISK_AND_ACCOUNTS/FUNDED_ACCOUNTS/RULE_PROFILE.md`
+- `04_RISK_AND_ACCOUNTS/FUNDED_ACCOUNTS/FUNDED_RULES_AI.md`
+- `04_RISK_AND_ACCOUNTS/FUNDED_ACCOUNTS/schemas/funded_rule_profile.schema.json`
+- `04_RISK_AND_ACCOUNTS/FUNDED_ACCOUNTS/schemas/funded_rules_ai_result.schema.json`
+- `04_RISK_AND_ACCOUNTS/BROKER_ACCOUNTS/ARCHITECTURE.md`
+- `04_RISK_AND_ACCOUNTS/BROKER_ACCOUNTS/schemas/broker_account.schema.json`
+- `04_RISK_AND_ACCOUNTS/ACCOUNT_RULE_ENGINE/ARCHITECTURE.md`
+- `04_RISK_AND_ACCOUNTS/ACCOUNT_RULE_ENGINE/schemas/account_rule_decision.schema.json`
+- `04_RISK_AND_ACCOUNTS/RISK_ENGINE/USER_RISK_POLICY.md`
+- `04_RISK_AND_ACCOUNTS/RISK_ENGINE/ARCHITECTURE.md`
+- `04_RISK_AND_ACCOUNTS/RISK_ENGINE/POSITION_SIZING.md`
+- `04_RISK_AND_ACCOUNTS/RISK_ENGINE/schemas/user_risk_policy.schema.json`
+- `04_RISK_AND_ACCOUNTS/RISK_ENGINE/schemas/position_proposal.schema.json`
+- `04_RISK_AND_ACCOUNTS/DAILY_GOVERNOR/ARCHITECTURE.md`
+- `04_RISK_AND_ACCOUNTS/DAILY_GOVERNOR/schemas/daily_account_state.schema.json`
+- `04_RISK_AND_ACCOUNTS/ACCOUNT_AWARE_SIGNAL_VALIDATION.md`
+- `04_RISK_AND_ACCOUNTS/ACCOUNTS_RISK_EVENTS.md`
+- `14_DATA_BACKEND/code/backend/app/schemas/account_risk_contracts.py`
+- `14_DATA_BACKEND/code/backend/app/services/account_risk_math.py`
+- `14_DATA_BACKEND/code/backend/app/services/drawdown_engine.py`
+- `14_DATA_BACKEND/code/backend/app/services/account_rule_engine.py`
+- `14_DATA_BACKEND/code/backend/app/services/account_risk_service_contracts.py`
+- `17_TESTS_CERTIFICATION/STAGE8_ACCEPTANCE_MATRIX.md`
+- `17_TESTS_CERTIFICATION/unit/test_account_risk_contracts.py`
+- `17_TESTS_CERTIFICATION/unit/test_account_risk_math.py`
+- `17_TESTS_CERTIFICATION/unit/test_drawdown_engine.py`
+- `17_TESTS_CERTIFICATION/unit/test_account_rule_engine.py`
+- `17_TESTS_CERTIFICATION/integration/ACCOUNT_RISK_PIPELINE_TEST_REQUIREMENTS.md`
+- `17_TESTS_CERTIFICATION/replay/ACCOUNT_RISK_REPLAY_CERTIFICATION.md`
+- `17_TESTS_CERTIFICATION/security/ACCOUNT_CREDENTIAL_BOUNDARY_TEST_REQUIREMENTS.md`
+- `18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_08.md`

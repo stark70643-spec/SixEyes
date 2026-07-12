@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/genome-deck-snapshot.schema.json",
+  "title": "SixEyes Genome Deck Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "snapshot_id",
+    "node_ids",
+    "edge_ids",
+    "category_ids",
+    "layout_method",
+    "layout_version",
+    "filter_state",
+    "node_count",
+    "active_strategy_count",
+    "created_at"
+  ],
+  "properties": {
+    "snapshot_id": {
+      "type": "string"
+    },
+    "node_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 1000
+    },
+    "edge_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "category_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "layout_method": {
+      "type": "string"
+    },
+    "layout_version": {
+      "type": "string"
+    },
+    "filter_state": {
+      "type": "object"
+    },
+    "node_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "active_strategy_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

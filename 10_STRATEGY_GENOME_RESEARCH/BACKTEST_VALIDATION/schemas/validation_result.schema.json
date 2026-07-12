@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/validation-result.schema.json",
+  "title": "SixEyes Validation Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "validation_result_id",
+    "genome_id",
+    "backtest_run_ids",
+    "validation_stages",
+    "metrics",
+    "dimension_scores",
+    "hard_failures",
+    "warnings",
+    "aggregate_score",
+    "confidence_ceiling",
+    "status",
+    "methodology_version",
+    "created_at"
+  ],
+  "properties": {
+    "validation_result_id": {
+      "type": "string"
+    },
+    "genome_id": {
+      "type": "string"
+    },
+    "backtest_run_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_stages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "dimension_scores": {
+      "type": "object"
+    },
+    "hard_failures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aggregate_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "confidence_ceiling": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "status": {
+      "type": "string"
+    },
+    "methodology_version": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

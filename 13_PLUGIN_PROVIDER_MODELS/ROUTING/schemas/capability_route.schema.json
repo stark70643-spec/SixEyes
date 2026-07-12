@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/capability-route.schema.json",
+  "title": "SixEyes Capability Route",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "route_id",
+    "capability_id",
+    "market",
+    "environment",
+    "route_type",
+    "plugin_instance_id",
+    "status",
+    "selection_policy_id",
+    "requirements",
+    "health_state",
+    "entitlement_state",
+    "licensing_state",
+    "credential_state",
+    "last_verified_at"
+  ],
+  "properties": {
+    "route_id": {
+      "type": "string"
+    },
+    "capability_id": {
+      "type": "string"
+    },
+    "market": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "environment": {
+      "type": "string"
+    },
+    "route_type": {
+      "type": "string"
+    },
+    "plugin_instance_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "selection_policy_id": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "object"
+    },
+    "health_state": {
+      "type": "string"
+    },
+    "entitlement_state": {
+      "type": "string"
+    },
+    "licensing_state": {
+      "type": "string"
+    },
+    "credential_state": {
+      "type": "string"
+    },
+    "confidence_ceiling": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "last_verified_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/conflict-arbitration.schema.json",
+  "title": "SixEyes Conflict Arbitration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "conflict_id",
+    "conflict_type",
+    "severity",
+    "claim_records",
+    "evidence_ids",
+    "resolution_policy_id",
+    "state",
+    "rejected_claim_ids",
+    "confidence",
+    "production_impact",
+    "created_at",
+    "expires_at"
+  ],
+  "properties": {
+    "conflict_id": {
+      "type": "string"
+    },
+    "conflict_type": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string"
+    },
+    "claim_records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resolution_policy_id": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "winning_claim_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rejected_claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resolution_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "production_impact": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "resolved_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

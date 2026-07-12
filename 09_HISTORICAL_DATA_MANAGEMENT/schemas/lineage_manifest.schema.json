@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/lineage-manifest.schema.json",
+  "title": "SixEyes Historical Lineage Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lineage_manifest_id",
+    "artifact_id",
+    "edges",
+    "root_source_ids",
+    "created_at"
+  ],
+  "properties": {
+    "lineage_manifest_id": {
+      "type": "string"
+    },
+    "artifact_id": {
+      "type": "string"
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "root_source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

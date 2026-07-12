@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/daily-account-state.schema.json",
+  "title": "SixEyes Daily Account State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "daily_state_id",
+    "account_id",
+    "trading_date",
+    "rule_profile_version",
+    "risk_policy_version",
+    "starting_balance",
+    "current_balance",
+    "realized_pnl",
+    "unrealized_pnl",
+    "high_water_mark",
+    "daily_loss_remaining",
+    "drawdown_remaining",
+    "confirmed_trades_taken",
+    "trades_remaining",
+    "open_contracts",
+    "open_risk",
+    "profit_lock_state",
+    "breach_state",
+    "source_timestamp",
+    "freshness_state",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "daily_state_id": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "trading_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "rule_profile_version": {
+      "type": "string"
+    },
+    "risk_policy_version": {
+      "type": "string"
+    },
+    "starting_balance": {
+      "type": "number"
+    },
+    "current_balance": {
+      "type": "number"
+    },
+    "realized_pnl": {
+      "type": "number"
+    },
+    "unrealized_pnl": {
+      "type": "number"
+    },
+    "high_water_mark": {
+      "type": "number"
+    },
+    "daily_loss_threshold": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "daily_loss_remaining": {
+      "type": "number"
+    },
+    "drawdown_threshold": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "drawdown_remaining": {
+      "type": "number"
+    },
+    "confirmed_trades_taken": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "trades_remaining": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "open_contracts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "open_risk": {
+      "type": "number",
+      "minimum": 0
+    },
+    "profit_lock_state": {
+      "type": "string"
+    },
+    "breach_state": {
+      "type": "string"
+    },
+    "source_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "freshness_state": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

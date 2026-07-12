@@ -1,0 +1,15 @@
+{
+  "validated_at_utc": "2026-07-11T17:51:46.043207+00:00",
+  "result": "PASS",
+  "validated_files": [
+    "14_DATA_BACKEND/code/backend/app/schemas/trade_management_contracts.py",
+    "14_DATA_BACKEND/code/backend/app/services/trade_math.py",
+    "14_DATA_BACKEND/code/backend/app/services/trade_lifecycle.py",
+    "14_DATA_BACKEND/code/backend/app/services/signal_trade_comparison.py",
+    "14_DATA_BACKEND/code/backend/app/services/trade_service_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_trade_management_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_trade_math.py",
+    "17_TESTS_CERTIFICATION/unit/test_trade_lifecycle.py",
+    "17_TESTS_CERTIFICATION/unit/test_signal_trade_comparison.py"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/market-state.schema.json",
+  "title": "SixEyes Market State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "market_state_id",
+    "instrument",
+    "contract_id",
+    "event_time",
+    "created_at",
+    "state_version",
+    "certification_state",
+    "overall_confidence",
+    "price_state",
+    "volatility_state",
+    "volume_state",
+    "order_flow_state",
+    "liquidity_state",
+    "session_state",
+    "options_state",
+    "news_state",
+    "data_trust_state",
+    "supporting_evidence",
+    "negative_evidence",
+    "conflicts",
+    "warnings",
+    "fresh_until"
+  ],
+  "properties": {
+    "market_state_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state_version": {
+      "type": "string"
+    },
+    "certification_state": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "VALIDATING",
+        "CERTIFIED",
+        "CERTIFIED_WITH_WARNINGS",
+        "DEGRADED",
+        "REJECTED",
+        "STALE",
+        "ARCHIVED"
+      ]
+    },
+    "overall_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "price_state": {
+      "type": "object"
+    },
+    "volatility_state": {
+      "type": "object"
+    },
+    "volume_state": {
+      "type": "object"
+    },
+    "order_flow_state": {
+      "type": "object"
+    },
+    "liquidity_state": {
+      "type": "object"
+    },
+    "session_state": {
+      "type": "object"
+    },
+    "options_state": {
+      "type": "object"
+    },
+    "news_state": {
+      "type": "object"
+    },
+    "data_trust_state": {
+      "type": "object"
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "negative_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fresh_until": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/governance-approval.schema.json",
+  "title": "SixEyes Governance Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "approval_request_id",
+    "change_type",
+    "target_scope",
+    "target_version",
+    "reason",
+    "evidence_ids",
+    "validation_report_ids",
+    "risk_assessment",
+    "rollback_plan",
+    "required_roles",
+    "approvals",
+    "rejections",
+    "status",
+    "requested_by",
+    "requested_at",
+    "expires_at"
+  ],
+  "properties": {
+    "approval_request_id": {
+      "type": "string"
+    },
+    "change_type": {
+      "type": "string"
+    },
+    "target_scope": {
+      "type": "object"
+    },
+    "target_version": {
+      "type": "string"
+    },
+    "current_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_report_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk_assessment": {
+      "type": "object"
+    },
+    "rollback_plan": {
+      "type": "object"
+    },
+    "required_roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "rejections": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "status": {
+      "type": "string"
+    },
+    "requested_by": {
+      "type": "string"
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "implemented_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}

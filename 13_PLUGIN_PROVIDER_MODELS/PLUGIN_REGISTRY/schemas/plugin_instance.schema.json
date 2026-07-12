@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/plugin-instance.schema.json",
+  "title": "SixEyes Plugin Instance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plugin_instance_id",
+    "plugin_definition_id",
+    "display_name",
+    "environment",
+    "status",
+    "configuration_reference",
+    "capability_statuses",
+    "health_state",
+    "entitlement_state",
+    "licensing_state",
+    "cost_state",
+    "last_verified_at",
+    "warnings"
+  ],
+  "properties": {
+    "plugin_instance_id": {
+      "type": "string"
+    },
+    "plugin_definition_id": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "credential_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "configuration_reference": {
+      "type": "string"
+    },
+    "capability_statuses": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "health_state": {
+      "type": "string"
+    },
+    "entitlement_state": {
+      "type": "string"
+    },
+    "licensing_state": {
+      "type": "string"
+    },
+    "cost_state": {
+      "type": "string"
+    },
+    "activated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "last_verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

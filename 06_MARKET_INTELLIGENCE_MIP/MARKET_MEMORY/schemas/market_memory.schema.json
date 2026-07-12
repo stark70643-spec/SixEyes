@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/market-memory.schema.json",
+  "title": "SixEyes Market Memory Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "memory_id",
+    "memory_type",
+    "instrument",
+    "source_dataset_ids",
+    "source_artifact_ids",
+    "summary",
+    "conditions",
+    "outcomes",
+    "confidence",
+    "quality_state",
+    "sample_size",
+    "similarity_method",
+    "retention_class",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "memory_id": {
+      "type": "string"
+    },
+    "memory_type": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract_policy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "effective_start": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "effective_end": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "source_dataset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_artifact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "feature_vector_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "conditions": {
+      "type": "object"
+    },
+    "outcomes": {
+      "type": "object"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "quality_state": {
+      "type": "string"
+    },
+    "sample_size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "similarity_method": {
+      "type": "string"
+    },
+    "embedding_model_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retention_class": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

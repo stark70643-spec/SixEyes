@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/compaction-job.schema.json",
+  "title": "SixEyes Historical Compaction Job",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "compaction_job_id",
+    "dataset_id",
+    "input_partition_ids",
+    "output_partition_id",
+    "ordering_policy",
+    "deduplication_policy",
+    "state",
+    "expected_record_count",
+    "actual_record_count",
+    "input_checksum",
+    "output_checksum",
+    "created_at"
+  ],
+  "properties": {
+    "compaction_job_id": {
+      "type": "string"
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "input_partition_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "output_partition_id": {
+      "type": "string"
+    },
+    "ordering_policy": {
+      "type": "string"
+    },
+    "deduplication_policy": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "expected_record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "actual_record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "input_checksum": {
+      "type": "string"
+    },
+    "output_checksum": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/dealer-assessment.schema.json",
+  "title": "SixEyes Dealer Scenario Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dealer_assessment_id",
+    "instrument",
+    "underlying_contract_id",
+    "valuation_timestamp",
+    "assumption_class",
+    "methodology_id",
+    "sign_confidence",
+    "exposure_confidence",
+    "scenario_results",
+    "quality_state",
+    "freshness_state",
+    "warnings",
+    "source_artifact_ids"
+  ],
+  "properties": {
+    "dealer_assessment_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "underlying_contract_id": {
+      "type": "string"
+    },
+    "valuation_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assumption_class": {
+      "type": "string"
+    },
+    "methodology_id": {
+      "type": "string"
+    },
+    "sign_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "exposure_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "scenario_results": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "quality_state": {
+      "type": "string"
+    },
+    "freshness_state": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_artifact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

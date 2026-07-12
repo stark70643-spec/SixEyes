@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/system-readiness-report.schema.json",
+  "title": "SixEyes System Readiness Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "readiness_report_id",
+    "environment",
+    "release_id",
+    "domain_results",
+    "hard_failures",
+    "warnings",
+    "readiness_state",
+    "generated_at",
+    "expires_at"
+  ],
+  "properties": {
+    "readiness_report_id": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "release_id": {
+      "type": "string"
+    },
+    "domain_results": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "hard_failures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "readiness_state": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

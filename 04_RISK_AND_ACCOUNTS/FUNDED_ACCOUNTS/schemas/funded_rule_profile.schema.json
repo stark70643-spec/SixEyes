@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/funded-rule-profile.schema.json",
+  "title": "SixEyes Funded Account Rule Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rule_profile_id",
+    "account_id",
+    "provider",
+    "program",
+    "variant",
+    "stage",
+    "version",
+    "status",
+    "effective_from",
+    "source_record_ids",
+    "overall_confidence",
+    "conflicts",
+    "unknown_critical_rules",
+    "warnings",
+    "rules"
+  ],
+  "properties": {
+    "rule_profile_id": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "program": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "AI_EXTRACTED",
+        "REVIEW_REQUIRED",
+        "USER_VERIFIED",
+        "ACTIVE",
+        "SUPERSEDED",
+        "OUTDATED",
+        "CONFLICTED",
+        "ARCHIVED"
+      ]
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "verified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "reviewed_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overall_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unknown_critical_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "type": "object"
+    },
+    "supersedes_profile_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

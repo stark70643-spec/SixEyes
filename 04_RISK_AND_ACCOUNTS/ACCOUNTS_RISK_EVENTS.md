@@ -1,0 +1,39 @@
+# Accounts and Risk Domain Events
+
+```text
+FundedAccountCreated
+BrokerAccountCreated
+AccountConfigured
+AccountActivated
+AccountPaused
+AccountBreached
+AccountClosed
+FundedRulesResearchRequested
+FundedRulesResearchCompleted
+FundedRulesConflictDetected
+FundedRuleProfileCreated
+FundedRuleProfileEdited
+FundedRuleProfileVerified
+FundedRuleProfileActivated
+FundedRuleChangeDetected
+UserRiskPolicyCreated
+UserRiskPolicyVersioned
+DailyAccountStateCreated
+DailyAccountStateUpdated
+DailyLossWarningRaised
+DailyLossLimitReached
+DrawdownWarningRaised
+DrawdownLimitReached
+TradeCountLimitReached
+ProfitLockActivated
+AccountRuleEvaluationCompleted
+PositionProposalCreated
+PositionProposalExpired
+RiskDecisionCompleted
+AccountAwareSignalAllowed
+AccountAwareSignalBlocked
+```
+
+Events carry IDs, versions, reason codes, calculated buffers, warnings, and audit references.
+
+Credential plaintext is prohibited.

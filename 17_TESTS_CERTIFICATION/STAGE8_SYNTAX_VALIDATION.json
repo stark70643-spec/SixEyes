@@ -1,0 +1,15 @@
+{
+  "validated_at_utc": "2026-07-11T17:38:22.703264+00:00",
+  "result": "PASS",
+  "validated_files": [
+    "14_DATA_BACKEND/code/backend/app/schemas/account_risk_contracts.py",
+    "14_DATA_BACKEND/code/backend/app/services/account_risk_math.py",
+    "14_DATA_BACKEND/code/backend/app/services/drawdown_engine.py",
+    "14_DATA_BACKEND/code/backend/app/services/account_rule_engine.py",
+    "14_DATA_BACKEND/code/backend/app/services/account_risk_service_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_account_risk_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_account_risk_math.py",
+    "17_TESTS_CERTIFICATION/unit/test_drawdown_engine.py",
+    "17_TESTS_CERTIFICATION/unit/test_account_rule_engine.py"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/signal-lifecycle-snapshot.schema.json",
+  "title": "SixEyes Signal Lifecycle Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "signal_id",
+    "lifecycle_status",
+    "tradability_status",
+    "user_action_status",
+    "version",
+    "updated_at"
+  ],
+  "properties": {
+    "signal_id": {
+      "type": "string"
+    },
+    "lifecycle_status": {
+      "type": "string",
+      "enum": [
+        "FORMING",
+        "VALIDATING",
+        "ACTIVE",
+        "EXPIRED",
+        "INVALIDATED",
+        "BLOCKED",
+        "RESEARCH_ONLY",
+        "ARCHIVED"
+      ]
+    },
+    "tradability_status": {
+      "type": "string",
+      "enum": [
+        "TRADABLE",
+        "NOT_TRADABLE",
+        "CONSUMED"
+      ]
+    },
+    "user_action_status": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "WATCHING",
+        "IGNORED",
+        "TAKE_TRADE_STARTED",
+        "TAKEN"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "activated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "expired_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "expiry_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "invalidated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "invalidation_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "consumed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "trade_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

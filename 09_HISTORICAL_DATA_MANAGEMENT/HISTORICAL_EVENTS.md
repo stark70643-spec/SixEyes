@@ -1,0 +1,37 @@
+# Historical Data Management Domain Events
+
+```text
+HistoricalDatasetRequested
+HistoricalImportStarted
+HistoricalImportCompleted
+RawPartitionOpened
+RawPartitionCheckpointed
+RawPartitionSealed
+RawPartitionQuarantined
+CaptureBackpressureDetected
+CaptureLossRecorded
+DatasetNormalized
+DatasetValidated
+DataQualityReportCreated
+DataGapDetected
+DataRepairRequested
+DataRepairApplied
+CompilationStarted
+CompilationCompleted
+DatasetManifestSealed
+DatasetCatalogued
+DatasetReadinessChanged
+CompactionStarted
+CompactionCompleted
+CompactionFailed
+RetentionDecisionCreated
+DatasetArchived
+DatasetDeletionRequired
+DatasetDeletedByPolicy
+ReplayBundleCreated
+ReplayBundleVerified
+BacktestDatasetCreated
+HistoricalRightsChanged
+```
+
+Events include dataset/partition identity, versions, checksums, rights, correlation ID, time, and audit reference.

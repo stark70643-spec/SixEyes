@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/trade-confirmation-request.schema.json",
+  "title": "SixEyes Trade Confirmation Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "confirmation_id",
+    "signal_id",
+    "account_id",
+    "instrument",
+    "contract_id",
+    "direction",
+    "contracts",
+    "entry_price",
+    "stop_price",
+    "tp1_price",
+    "expected_signal_version",
+    "expected_account_state_version",
+    "client_request_id",
+    "idempotency_key",
+    "created_at"
+  ],
+  "properties": {
+    "confirmation_id": {
+      "type": "string"
+    },
+    "signal_id": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "LONG",
+        "SHORT"
+      ]
+    },
+    "contracts": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "entry_price": {
+      "type": "number"
+    },
+    "stop_price": {
+      "type": "number"
+    },
+    "tp1_price": {
+      "type": "number"
+    },
+    "tp2_price": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "target_allocation": {
+      "type": "object"
+    },
+    "expected_commissions": {
+      "type": "number",
+      "minimum": 0
+    },
+    "expected_exchange_fees": {
+      "type": "number",
+      "minimum": 0
+    },
+    "expected_slippage": {
+      "type": "number",
+      "minimum": 0
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expected_signal_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "expected_account_state_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "client_request_id": {
+      "type": "string"
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/canonical-market-event.schema.json",
+  "title": "SixEyes Canonical Market Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "market_event_id",
+    "event_type",
+    "instrument",
+    "contract_id",
+    "ingestion_timestamp",
+    "processing_timestamp",
+    "provider_id",
+    "schema_version",
+    "adapter_version",
+    "quality_state",
+    "session_id",
+    "trading_date",
+    "payload"
+  ],
+  "properties": {
+    "market_event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "TRADE",
+        "QUOTE",
+        "BOOK_SNAPSHOT",
+        "BOOK_DELTA",
+        "BAR",
+        "OPEN_INTEREST",
+        "SETTLEMENT",
+        "CONTRACT_STATUS",
+        "SESSION_STATUS",
+        "OPTIONS_CHAIN",
+        "OPTIONS_ANALYTIC",
+        "NEWS_REFERENCE",
+        "ECONOMIC_EVENT_REFERENCE"
+      ]
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "exchange_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "provider_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "ingestion_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "processing_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provider_id": {
+      "type": "string"
+    },
+    "plugin_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider_sequence": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "canonical_sequence": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "adapter_version": {
+      "type": "string"
+    },
+    "quality_state": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "VALID_WITH_WARNINGS",
+        "INVALID",
+        "QUARANTINED"
+      ]
+    },
+    "quality_warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "trading_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "correlation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

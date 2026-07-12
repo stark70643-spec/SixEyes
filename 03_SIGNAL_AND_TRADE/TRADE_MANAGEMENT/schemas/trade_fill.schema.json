@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/trade-fill.schema.json",
+  "title": "SixEyes Trade Fill",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fill_id",
+    "trade_id",
+    "fill_type",
+    "quantity",
+    "price",
+    "fill_time",
+    "source",
+    "commission",
+    "exchange_fees",
+    "clearing_fees",
+    "platform_fees",
+    "other_fees",
+    "idempotency_key",
+    "created_at"
+  ],
+  "properties": {
+    "fill_id": {
+      "type": "string"
+    },
+    "trade_id": {
+      "type": "string"
+    },
+    "fill_type": {
+      "type": "string",
+      "enum": [
+        "ENTRY",
+        "EXIT"
+      ]
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "fill_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "MANUAL",
+        "BROKER_READ_ONLY",
+        "IMPORT",
+        "CORRECTION"
+      ]
+    },
+    "external_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requested_or_reference_price": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "slippage_cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "commission": {
+      "type": "number",
+      "minimum": 0
+    },
+    "exchange_fees": {
+      "type": "number",
+      "minimum": 0
+    },
+    "clearing_fees": {
+      "type": "number",
+      "minimum": 0
+    },
+    "platform_fees": {
+      "type": "number",
+      "minimum": 0
+    },
+    "other_fees": {
+      "type": "number",
+      "minimum": 0
+    },
+    "exit_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target_label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

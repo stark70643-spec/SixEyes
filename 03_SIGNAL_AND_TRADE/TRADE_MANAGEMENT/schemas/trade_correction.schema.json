@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/trade-correction.schema.json",
+  "title": "SixEyes Trade Correction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "correction_id",
+    "target_type",
+    "target_id",
+    "correction_type",
+    "reason",
+    "requested_by",
+    "prior_value_reference",
+    "new_value_reference",
+    "created_at"
+  ],
+  "properties": {
+    "correction_id": {
+      "type": "string"
+    },
+    "target_type": {
+      "type": "string"
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "correction_type": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "requested_by": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prior_value_reference": {
+      "type": "string"
+    },
+    "new_value_reference": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "applied_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "audit_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

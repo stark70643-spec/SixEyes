@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/campaign.schema.json",
+  "title": "SixEyes Research Campaign",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "campaign_id",
+    "name",
+    "hypothesis",
+    "strategy_ids",
+    "dataset_manifest_ids",
+    "search_method",
+    "search_space",
+    "population_policy",
+    "generation_policy",
+    "selection_policy",
+    "validation_policy",
+    "promotion_policy",
+    "stop_conditions",
+    "compute_budget",
+    "failure_memory_policy",
+    "status",
+    "owner",
+    "created_at"
+  ],
+  "properties": {
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^#CAMP-[0-9]{2,}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "hypothesis": {
+      "type": "string"
+    },
+    "strategy_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dataset_manifest_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "search_method": {
+      "type": "string"
+    },
+    "search_space": {
+      "type": "object"
+    },
+    "population_policy": {
+      "type": "object"
+    },
+    "generation_policy": {
+      "type": "object"
+    },
+    "selection_policy": {
+      "type": "object"
+    },
+    "validation_policy": {
+      "type": "object"
+    },
+    "promotion_policy": {
+      "type": "object"
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "compute_budget": {
+      "type": "object"
+    },
+    "failure_memory_policy": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/god-decision.schema.json",
+  "title": "SixEyes God Engine Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "god_decision_id",
+    "signal_candidate_id",
+    "policy_id",
+    "policy_version",
+    "evidence_trust_assessment_ids",
+    "conflict_ids",
+    "health_snapshot_ids",
+    "runtime_directive_ids",
+    "hard_block_records",
+    "god_score",
+    "score_components",
+    "confidence_ceiling",
+    "decision",
+    "reason_codes",
+    "warnings",
+    "strongest_support",
+    "strongest_opposition",
+    "unavailable_required_evidence",
+    "created_at",
+    "expires_at",
+    "decision_trace_id"
+  ],
+  "properties": {
+    "god_decision_id": {
+      "type": "string"
+    },
+    "signal_candidate_id": {
+      "type": "string"
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_version": {
+      "type": "string"
+    },
+    "evidence_trust_assessment_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflict_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "health_snapshot_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "runtime_directive_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hard_block_records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "god_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "score_components": {
+      "type": "object"
+    },
+    "confidence_ceiling": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "APPROVE",
+        "APPROVE_WITH_CAUTION",
+        "REJECT",
+        "REVIEW_REQUIRED",
+        "RESEARCH_ONLY",
+        "HALT_SCOPE"
+      ]
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "strongest_support": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "strongest_opposition": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unavailable_required_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decision_trace_id": {
+      "type": "string"
+    }
+  }
+}

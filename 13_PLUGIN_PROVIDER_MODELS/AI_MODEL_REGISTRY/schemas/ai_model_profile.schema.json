@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/ai-model-profile.schema.json",
+  "title": "SixEyes AI Model Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "model_profile_id",
+    "provider",
+    "model_family",
+    "model_name",
+    "model_version",
+    "deployment_type",
+    "capabilities",
+    "status",
+    "credential_schema_id",
+    "structured_output_support",
+    "tool_support",
+    "context_limit",
+    "output_limit",
+    "rate_limits",
+    "privacy_policy",
+    "retention_policy",
+    "training_use_policy",
+    "latency_class",
+    "cost_metadata",
+    "free_tier_metadata",
+    "pros",
+    "cons",
+    "limitations",
+    "health_checks",
+    "verification_status",
+    "source_references"
+  ],
+  "properties": {
+    "model_profile_id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "model_family": {
+      "type": "string"
+    },
+    "model_name": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "deployment_type": {
+      "type": "string"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string"
+    },
+    "credential_schema_id": {
+      "type": "string"
+    },
+    "credential_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "endpoint_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "structured_output_support": {
+      "type": "boolean"
+    },
+    "tool_support": {
+      "type": "boolean"
+    },
+    "context_limit": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "output_limit": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "rate_limits": {
+      "type": "object"
+    },
+    "privacy_policy": {
+      "type": "object"
+    },
+    "retention_policy": {
+      "type": "object"
+    },
+    "training_use_policy": {
+      "type": "object"
+    },
+    "region": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "latency_class": {
+      "type": "string"
+    },
+    "cost_metadata": {
+      "type": "object"
+    },
+    "free_tier_metadata": {
+      "type": "object"
+    },
+    "pros": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "cons": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "health_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verification_status": {
+      "type": "string"
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

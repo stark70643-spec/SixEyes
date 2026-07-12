@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/data-quality-report-v2.schema.json",
+  "title": "SixEyes Historical Data Quality Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "quality_report_id",
+    "dataset_id",
+    "methodology_version",
+    "quality_score",
+    "quality_state",
+    "critical_failure",
+    "checks",
+    "gap_records",
+    "duplicate_records",
+    "warnings",
+    "created_at"
+  ],
+  "properties": {
+    "quality_report_id": {
+      "type": "string"
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "methodology_version": {
+      "type": "string"
+    },
+    "quality_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "quality_state": {
+      "type": "string"
+    },
+    "critical_failure": {
+      "type": "boolean"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "gap_records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "duplicate_records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

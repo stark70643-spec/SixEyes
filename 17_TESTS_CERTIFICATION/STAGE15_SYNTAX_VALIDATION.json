@@ -1,0 +1,19 @@
+{
+  "validated_at_utc": "2026-07-11T19:07:57.547298+00:00",
+  "result": "PASS",
+  "validated_files": [
+    "14_DATA_BACKEND/code/backend/app/schemas/research_strategy_genome_contracts.py",
+    "14_DATA_BACKEND/code/backend/app/services/genome_identity.py",
+    "14_DATA_BACKEND/code/backend/app/services/validation_scoring.py",
+    "14_DATA_BACKEND/code/backend/app/services/genome_selection.py",
+    "14_DATA_BACKEND/code/backend/app/services/alpha_decay.py",
+    "14_DATA_BACKEND/code/backend/app/services/genome_deck_layout.py",
+    "14_DATA_BACKEND/code/backend/app/services/research_strategy_genome_service_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_research_strategy_genome_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_genome_identity.py",
+    "17_TESTS_CERTIFICATION/unit/test_validation_scoring.py",
+    "17_TESTS_CERTIFICATION/unit/test_genome_selection.py",
+    "17_TESTS_CERTIFICATION/unit/test_alpha_decay.py",
+    "17_TESTS_CERTIFICATION/unit/test_genome_deck_layout.py"
+  ]
+}

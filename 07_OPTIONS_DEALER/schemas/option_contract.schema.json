@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/option-contract.schema.json",
+  "title": "SixEyes Option Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "option_contract_id",
+    "root_symbol",
+    "underlying_instrument",
+    "underlying_contract_id",
+    "option_type",
+    "strike",
+    "expiration_timestamp",
+    "exercise_style",
+    "settlement_style",
+    "contract_multiplier",
+    "minimum_price_increment",
+    "currency",
+    "calendar_id",
+    "series_type",
+    "is_zero_dte",
+    "specification_version",
+    "verification_status",
+    "source_references"
+  ],
+  "properties": {
+    "option_contract_id": {
+      "type": "string"
+    },
+    "root_symbol": {
+      "type": "string"
+    },
+    "underlying_instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "underlying_contract_id": {
+      "type": "string"
+    },
+    "provider_symbol": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "exchange_symbol": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "option_type": {
+      "type": "string",
+      "enum": [
+        "CALL",
+        "PUT"
+      ]
+    },
+    "strike": {
+      "type": "number"
+    },
+    "expiration_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_trade_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "exercise_style": {
+      "type": "string"
+    },
+    "settlement_style": {
+      "type": "string"
+    },
+    "contract_multiplier": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "minimum_price_increment": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "const": "USD"
+    },
+    "calendar_id": {
+      "type": "string"
+    },
+    "series_type": {
+      "type": "string",
+      "enum": [
+        "STANDARD",
+        "WEEKLY",
+        "DAILY",
+        "QUARTERLY",
+        "END_OF_MONTH",
+        "OTHER",
+        "UNKNOWN"
+      ]
+    },
+    "is_zero_dte": {
+      "type": "boolean"
+    },
+    "specification_version": {
+      "type": "string"
+    },
+    "verification_status": {
+      "type": "string"
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

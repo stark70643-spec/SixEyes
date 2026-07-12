@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/promotion-decision.schema.json",
+  "title": "SixEyes Strategy Promotion Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "promotion_decision_id",
+    "strategy_id",
+    "genome_id",
+    "from_stage",
+    "to_stage",
+    "validation_result_id",
+    "reproducibility_package_id",
+    "failure_memory_search_id",
+    "diversification_analysis_id",
+    "restrictions",
+    "rollback_plan",
+    "monitoring_plan",
+    "approval_ids",
+    "decision",
+    "reason_codes",
+    "created_at"
+  ],
+  "properties": {
+    "promotion_decision_id": {
+      "type": "string"
+    },
+    "strategy_id": {
+      "type": "string"
+    },
+    "genome_id": {
+      "type": "string"
+    },
+    "from_stage": {
+      "type": "string"
+    },
+    "to_stage": {
+      "type": "string"
+    },
+    "validation_result_id": {
+      "type": "string"
+    },
+    "reproducibility_package_id": {
+      "type": "string"
+    },
+    "failure_memory_search_id": {
+      "type": "string"
+    },
+    "diversification_analysis_id": {
+      "type": "string"
+    },
+    "restrictions": {
+      "type": "object"
+    },
+    "rollback_plan": {
+      "type": "object"
+    },
+    "monitoring_plan": {
+      "type": "object"
+    },
+    "approval_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision": {
+      "type": "string"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

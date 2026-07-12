@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/retention-decision.schema.json",
+  "title": "SixEyes Historical Retention Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "retention_decision_id",
+    "artifact_ids",
+    "action",
+    "policy_id",
+    "policy_version",
+    "rights_profile_ids",
+    "reason_codes",
+    "effective_at",
+    "created_at"
+  ],
+  "properties": {
+    "retention_decision_id": {
+      "type": "string"
+    },
+    "artifact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "action": {
+      "type": "string"
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_version": {
+      "type": "string"
+    },
+    "rights_profile_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "legal_hold": {
+      "type": "boolean"
+    },
+    "effective_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "audit_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

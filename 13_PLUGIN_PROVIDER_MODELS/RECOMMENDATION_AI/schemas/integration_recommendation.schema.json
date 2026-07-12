@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/integration-recommendation.schema.json",
+  "title": "SixEyes Integration Recommendation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recommendation_id",
+    "recommendation_type",
+    "target_capability_or_role",
+    "current_state",
+    "recommended_option_ids",
+    "ranking",
+    "deterministic_reasons",
+    "benefits",
+    "drawbacks",
+    "cost_impact",
+    "license_impact",
+    "security_impact",
+    "migration_impact",
+    "unknowns",
+    "confidence",
+    "status",
+    "created_at",
+    "expires_at"
+  ],
+  "properties": {
+    "recommendation_id": {
+      "type": "string"
+    },
+    "recommendation_type": {
+      "type": "string"
+    },
+    "target_capability_or_role": {
+      "type": "string"
+    },
+    "current_state": {
+      "type": "object"
+    },
+    "recommended_option_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ranking": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "deterministic_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ai_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "benefits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "drawbacks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cost_impact": {
+      "type": "object"
+    },
+    "license_impact": {
+      "type": "object"
+    },
+    "security_impact": {
+      "type": "object"
+    },
+    "migration_impact": {
+      "type": "object"
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "model_route_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

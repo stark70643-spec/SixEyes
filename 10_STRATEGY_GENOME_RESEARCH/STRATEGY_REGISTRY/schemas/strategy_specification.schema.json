@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/strategy-specification.schema.json",
+  "title": "SixEyes Strategy Specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "strategy_id",
+    "name",
+    "description",
+    "market",
+    "instruments",
+    "strategy_family",
+    "setup_family",
+    "thesis",
+    "expected_edge",
+    "time_horizon",
+    "sessions",
+    "regime_requirements",
+    "required_capabilities",
+    "optional_capabilities",
+    "entry_logic",
+    "stop_logic",
+    "target_logic",
+    "expiry_logic",
+    "invalidation_logic",
+    "position_sizing_interface",
+    "news_policy",
+    "options_policy",
+    "account_compatibility",
+    "feature_dependencies",
+    "parameter_schema",
+    "hard_constraints",
+    "known_failure_modes",
+    "research_status",
+    "production_status",
+    "owner",
+    "version",
+    "created_at"
+  ],
+  "properties": {
+    "strategy_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "market": {
+      "type": "string"
+    },
+    "instruments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "strategy_family": {
+      "type": "string"
+    },
+    "setup_family": {
+      "type": "string"
+    },
+    "thesis": {
+      "type": "string"
+    },
+    "expected_edge": {
+      "type": "string"
+    },
+    "time_horizon": {
+      "type": "string"
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "regime_requirements": {
+      "type": "object"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "optional_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "entry_logic": {
+      "type": "object"
+    },
+    "stop_logic": {
+      "type": "object"
+    },
+    "target_logic": {
+      "type": "object"
+    },
+    "expiry_logic": {
+      "type": "object"
+    },
+    "invalidation_logic": {
+      "type": "object"
+    },
+    "position_sizing_interface": {
+      "type": "object"
+    },
+    "news_policy": {
+      "type": "object"
+    },
+    "options_policy": {
+      "type": "object"
+    },
+    "account_compatibility": {
+      "type": "object"
+    },
+    "feature_dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "parameter_schema": {
+      "type": "object"
+    },
+    "hard_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "known_failure_modes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "research_status": {
+      "type": "string"
+    },
+    "production_status": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

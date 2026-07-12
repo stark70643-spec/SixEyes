@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/legacy/final-freeze/strategy-stage7/CAMPAIGNS/schemas/campaign.schema.json",
+  "title": "SixEyes Research Campaign",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "campaign_id",
+    "name",
+    "research_question",
+    "hypothesis",
+    "instrument_scope",
+    "strategy_families",
+    "dataset_ids",
+    "population_size",
+    "generation_limit",
+    "compute_budget",
+    "random_seed",
+    "mutation_policy",
+    "crossover_policy",
+    "selection_policy",
+    "fitness_specification",
+    "validation_plan",
+    "stop_conditions",
+    "owner",
+    "state",
+    "created_at"
+  ],
+  "properties": {
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^#CAMP-[0-9]{2,}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "research_question": {
+      "type": "string"
+    },
+    "hypothesis": {
+      "type": "string"
+    },
+    "instrument_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "NQ",
+          "GC"
+        ]
+      }
+    },
+    "strategy_families": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dataset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "replay_bundle_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "date_ranges": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "session_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "regime_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "news_policy": {
+      "type": "object"
+    },
+    "options_policy": {
+      "type": "object"
+    },
+    "population_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "generation_limit": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "compute_budget": {
+      "type": "object"
+    },
+    "random_seed": {
+      "type": "integer"
+    },
+    "mutation_policy": {
+      "type": "object"
+    },
+    "crossover_policy": {
+      "type": "object"
+    },
+    "selection_policy": {
+      "type": "object"
+    },
+    "fitness_specification": {
+      "type": "object"
+    },
+    "validation_plan": {
+      "type": "object"
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "owner": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "CONFIGURED",
+        "QUEUED",
+        "RUNNING",
+        "PAUSED",
+        "COMPLETED",
+        "COMPLETED_WITH_WARNINGS",
+        "FAILED",
+        "CANCELLED",
+        "QUARANTINED",
+        "ARCHIVED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "started_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}

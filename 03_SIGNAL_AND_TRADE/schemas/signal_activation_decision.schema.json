@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/signal-activation-decision.schema.json",
+  "title": "SixEyes Signal Activation Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "activation_decision_id",
+    "signal_candidate_id",
+    "signal_qa_result_id",
+    "news_risk_id",
+    "account_rule_decision_id",
+    "position_proposal_id",
+    "risk_decision_id",
+    "god_decision_id",
+    "gate_results",
+    "final_decision",
+    "reason_codes",
+    "warnings",
+    "created_at",
+    "expires_at"
+  ],
+  "properties": {
+    "activation_decision_id": {
+      "type": "string"
+    },
+    "signal_candidate_id": {
+      "type": "string"
+    },
+    "signal_qa_result_id": {
+      "type": "string"
+    },
+    "news_risk_id": {
+      "type": "string"
+    },
+    "account_rule_decision_id": {
+      "type": "string"
+    },
+    "position_proposal_id": {
+      "type": "string"
+    },
+    "risk_decision_id": {
+      "type": "string"
+    },
+    "god_decision_id": {
+      "type": "string"
+    },
+    "gate_results": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "final_decision": {
+      "type": "string",
+      "enum": [
+        "ACTIVATE",
+        "ACTIVATE_WITH_CAUTION",
+        "BLOCK",
+        "RESEARCH_ONLY",
+        "REVIEW_REQUIRED"
+      ]
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

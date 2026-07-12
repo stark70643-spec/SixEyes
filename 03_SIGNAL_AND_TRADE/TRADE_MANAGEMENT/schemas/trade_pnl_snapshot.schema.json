@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/trade-pnl-snapshot.schema.json",
+  "title": "SixEyes Trade PnL Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pnl_snapshot_id",
+    "trade_id",
+    "trade_version",
+    "fill_set_checksum",
+    "instrument_registry_version",
+    "pnl_methodology_version",
+    "entered_quantity",
+    "exited_quantity",
+    "open_quantity",
+    "realized_gross_pnl",
+    "unrealized_gross_pnl",
+    "recorded_costs",
+    "estimated_future_exit_costs",
+    "realized_net_pnl",
+    "estimated_net_liquidation_pnl",
+    "currency",
+    "created_at"
+  ],
+  "properties": {
+    "pnl_snapshot_id": {
+      "type": "string"
+    },
+    "trade_id": {
+      "type": "string"
+    },
+    "trade_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fill_set_checksum": {
+      "type": "string"
+    },
+    "instrument_registry_version": {
+      "type": "string"
+    },
+    "pnl_methodology_version": {
+      "type": "string"
+    },
+    "entered_quantity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exited_quantity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "open_quantity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "average_entry_price": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "average_exit_price": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "mark_price": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "mark_price_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mark_price_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "realized_gross_pnl": {
+      "type": "number"
+    },
+    "unrealized_gross_pnl": {
+      "type": "number"
+    },
+    "recorded_costs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "estimated_future_exit_costs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "realized_net_pnl": {
+      "type": "number"
+    },
+    "estimated_net_liquidation_pnl": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string",
+      "const": "USD"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

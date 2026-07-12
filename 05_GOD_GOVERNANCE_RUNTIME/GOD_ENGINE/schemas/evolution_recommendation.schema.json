@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/evolution-recommendation.schema.json",
+  "title": "SixEyes Evolution Recommendation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recommendation_id",
+    "recommendation_type",
+    "target_scope",
+    "hypothesis",
+    "evidence_ids",
+    "failure_memory_ids",
+    "drift_alert_ids",
+    "expected_benefit",
+    "known_risks",
+    "required_dataset_ids",
+    "required_campaign",
+    "validation_plan",
+    "priority",
+    "confidence",
+    "status",
+    "created_at",
+    "expires_at"
+  ],
+  "properties": {
+    "recommendation_id": {
+      "type": "string"
+    },
+    "recommendation_type": {
+      "type": "string"
+    },
+    "target_scope": {
+      "type": "object"
+    },
+    "hypothesis": {
+      "type": "string"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failure_memory_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "drift_alert_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_benefit": {
+      "type": "string"
+    },
+    "known_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_dataset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_campaign": {
+      "type": "boolean"
+    },
+    "validation_plan": {
+      "type": "object"
+    },
+    "priority": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/dataset-manifest.schema.json",
+  "title": "SixEyes Dataset Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_id",
+    "dataset_id",
+    "dataset_version",
+    "dataset_family",
+    "layer",
+    "source_class",
+    "instrument",
+    "contracts",
+    "data_type",
+    "start_time",
+    "end_time",
+    "partition_ids",
+    "partition_checksums",
+    "dataset_checksum",
+    "schema_version",
+    "adapter_versions",
+    "compiler_versions",
+    "formula_versions",
+    "quality_report_id",
+    "rights_profile_id",
+    "retention_policy_id",
+    "readiness_state",
+    "lineage_manifest_id",
+    "created_at"
+  ],
+  "properties": {
+    "manifest_id": {
+      "type": "string"
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "dataset_version": {
+      "type": "string"
+    },
+    "dataset_family": {
+      "type": "string"
+    },
+    "layer": {
+      "type": "string"
+    },
+    "source_class": {
+      "type": "string"
+    },
+    "provider_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "continuous_symbol": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data_type": {
+      "type": "string"
+    },
+    "timeframe": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "partition_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "partition_checksums": {
+      "type": "object"
+    },
+    "dataset_checksum": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "adapter_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "compiler_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "formula_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "roll_policy_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "calendar_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quality_report_id": {
+      "type": "string"
+    },
+    "rights_profile_id": {
+      "type": "string"
+    },
+    "retention_policy_id": {
+      "type": "string"
+    },
+    "readiness_state": {
+      "type": "string"
+    },
+    "lineage_manifest_id": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

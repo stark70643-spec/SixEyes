@@ -1,0 +1,289 @@
+{
+  "generated_at": "2026-07-11T19:31:18.546740+00:00",
+  "repository_root": "SixEyes_v3",
+  "inventory": {
+    "total_files_before_stage17": 842,
+    "extensions": {
+      ".csv": 2,
+      ".example": 1,
+      ".json": 127,
+      ".md": 411,
+      ".py": 147,
+      ".pyc": 149,
+      ".tag": 1,
+      ".zip": 1,
+      "<none>": 3
+    },
+    "markdown_files": 411,
+    "json_files_parsed": 127,
+    "python_files_before_stage17": 147,
+    "stage_records": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "missing_stage_records": []
+  },
+  "json_failures": [],
+  "duplicate_json_ids": [
+    {
+      "id_type": "$id",
+      "id_value": "https://sixeyes.local/schemas/campaign.schema.json",
+      "paths": [
+        "10_STRATEGY_GENOME_RESEARCH/CAMPAIGN_ORCHESTRATION/schemas/campaign.schema.json",
+        "10_STRATEGY_GENOME_RESEARCH/CAMPAIGNS/schemas/campaign.schema.json"
+      ]
+    },
+    {
+      "id_type": "$id",
+      "id_value": "https://sixeyes.local/schemas/genome-deck-node.schema.json",
+      "paths": [
+        "10_STRATEGY_GENOME_RESEARCH/GENOME_DECK/schemas/genome_deck_node.schema.json",
+        "10_STRATEGY_GENOME_RESEARCH/GENOME_DECK/schemas/genome_deck_node.schema.json"
+      ]
+    },
+    {
+      "id_type": "$id",
+      "id_value": "https://sixeyes.local/schemas/genome.schema.json",
+      "paths": [
+        "10_STRATEGY_GENOME_RESEARCH/GENOME_SYSTEM/schemas/genome.schema.json",
+        "10_STRATEGY_GENOME_RESEARCH/GENOME_ENGINE/schemas/genome.schema.json"
+      ]
+    },
+    {
+      "id_type": "$id",
+      "id_value": "https://sixeyes.local/schemas/strategy-specification.schema.json",
+      "paths": [
+        "10_STRATEGY_GENOME_RESEARCH/STRATEGY_REGISTRY/schemas/strategy_specification.schema.json",
+        "10_STRATEGY_GENOME_RESEARCH/STRATEGY_ENGINE/schemas/strategy_specification.schema.json"
+      ]
+    }
+  ],
+  "duplicate_markdown_document_ids": [
+    {
+      "document_id": "SIXEYES-CAMPAIGN-001",
+      "paths": [
+        "10_STRATEGY_GENOME_RESEARCH/CAMPAIGN_ORCHESTRATION/ARCHITECTURE.md",
+        "10_STRATEGY_GENOME_RESEARCH/CAMPAIGNS/CAMPAIGN_LIFECYCLE.md"
+      ]
+    },
+    {
+      "document_id": "SIXEYES-GENOME-DECK-001",
+      "paths": [
+        "10_STRATEGY_GENOME_RESEARCH/GENOME_DECK/ARCHITECTURE.md",
+        "10_STRATEGY_GENOME_RESEARCH/GENOME_DECK/ARCHITECTURE.md"
+      ]
+    }
+  ],
+  "broken_local_links": [],
+  "risk_hits": {
+    "order_routing_enabled_claim": [
+      {
+        "path": "00_MASTER/BUILD_HANDOFF_INDEX.md",
+        "line": 36,
+        "text": "Add governed active Signals and explicit manual Trade recording without order routing.",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "00_MASTER/FINAL_CANONICAL_ACCEPTANCE.md",
+        "line": 29,
+        "text": "- No order routing exists in SixEyes v3.",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "10_STRATEGY_GENOME_RESEARCH/PROMOTION_DECAY_RETIREMENT/PROMOTION_GOVERNANCE.md",
+        "line": 79,
+        "text": "- enable order routing,",
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "13_PLUGIN_PROVIDER_MODELS/CAPABILITY_REGISTRY/ARCHITECTURE.md",
+        "line": 71,
+        "text": "Order routing remains constitutionally disabled.",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "13_PLUGIN_PROVIDER_MODELS/PROVIDER_PROFILES/BROKER_PROFILE_TEMPLATE.md",
+        "line": 14,
+        "text": "Order routing remains disabled by Constitution.",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "17_TESTS_CERTIFICATION/chaos/INTEGRATION_SETTINGS_CHAOS_TEST_REQUIREMENTS.md",
+        "line": 25,
+        "text": "- order routing remains disabled.",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "17_TESTS_CERTIFICATION/integration/INTEGRATION_SETTINGS_PIPELINE_TEST_REQUIREMENTS.md",
+        "line": 20,
+        "text": "- no integration/model settings action can enable order routing.",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_08.md",
+        "line": 54,
+        "text": "- No order routing",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_09.md",
+        "line": 55,
+        "text": "- No order routing or automatic execution",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_10.md",
+        "line": 54,
+        "text": "- No order routing",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_12.md",
+        "line": 68,
+        "text": "- No order routing or Trade modification",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_13.md",
+        "line": 69,
+        "text": "- No order routing",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_15.md",
+        "line": 63,
+        "text": "- No order routing",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_16.md",
+        "line": 53,
+        "text": "- No order routing",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "19_PROMPTS/BUILD_HANDOFF/CLAUDE_IMPLEMENTATION_RULES.md",
+        "line": 9,
+        "text": "7. Do not implement order routing.",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "19_PROMPTS/BUILD_HANDOFF/CLAUDE_PROJECT_BRIEF.md",
+        "line": 11,
+        "text": "- no order routing or automated execution,",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "19_PROMPTS/BUILD_HANDOFF/CLAUDE_PROJECT_BRIEF.md",
+        "line": 11,
+        "text": "- no order routing or automated execution,",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "99_LEGACY_ARCHIVE/audit_summaries/SixEyes_Legacy_Audit_Stage2_Summary.md",
+        "line": 24,
+        "text": "- Human-first, no automated execution.",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      }
+    ],
+    "exactly_once_claim": [
+      {
+        "path": "02_ARCHITECTURE/EVENT_TOPOLOGY.md",
+        "line": 61,
+        "text": "Exactly-once business effects require idempotent state transitions and storage constraints.",
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "09_HISTORICAL_DATA_MANAGEMENT/HISTORICAL_DATA_CREATOR/ARCHITECTURE.md",
+        "line": 76,
+        "text": "Exactly-once capture is not claimed without end-to-end proof.",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "14_DATA_BACKEND/EVENT_BUS/TRANSACTIONAL_OUTBOX_AND_IDEMPOTENCY.md",
+        "line": 44,
+        "text": "Exactly-once claims are prohibited unless proven end to end.",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      },
+      {
+        "path": "18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_16.md",
+        "line": 37,
+        "text": "Event delivery ≠ exactly-once business effect",
+        "classification": "REVIEW_REQUIRED"
+      }
+    ],
+    "guaranteed_profit_claim": [
+      {
+        "path": "10_STRATEGY_GENOME_RESEARCH/GENOME_DECK/ARCHITECTURE.md",
+        "line": 51,
+        "text": "Node size never means guaranteed profit.",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      }
+    ],
+    "single_ai_god_engine_claim": [
+      {
+        "path": "05_GOD_GOVERNANCE_RUNTIME/ARCHITECTURE.md",
+        "line": 74,
+        "text": "No single AI model is the God Engine.",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      }
+    ],
+    "silent_auto_promotion_claim": [
+      {
+        "path": "18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_15.md",
+        "line": 59,
+        "text": "- No automatic promotion",
+        "classification": "SAFE_NEGATION_OR_BOUNDARY"
+      }
+    ]
+  },
+  "unresolved_risk_hits": [
+    {
+      "category": "order_routing_enabled_claim",
+      "path": "10_STRATEGY_GENOME_RESEARCH/PROMOTION_DECAY_RETIREMENT/PROMOTION_GOVERNANCE.md",
+      "line": 79,
+      "text": "- enable order routing,",
+      "classification": "REVIEW_REQUIRED"
+    },
+    {
+      "category": "exactly_once_claim",
+      "path": "02_ARCHITECTURE/EVENT_TOPOLOGY.md",
+      "line": 61,
+      "text": "Exactly-once business effects require idempotent state transitions and storage constraints.",
+      "classification": "REVIEW_REQUIRED"
+    },
+    {
+      "category": "exactly_once_claim",
+      "path": "18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_16.md",
+      "line": 37,
+      "text": "Event delivery ≠ exactly-once business effect",
+      "classification": "REVIEW_REQUIRED"
+    }
+  ],
+  "syntax_failures": [],
+  "test_return_code": 0,
+  "test_stdout": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 32%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 64%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 96%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                                [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m225 passed\u001b[0m\u001b[32m in 0.68s\u001b[0m\u001b[0m\n",
+  "test_stderr": "Spreadsheet runtime warmup failed during python startup\nTraceback (most recent call last):\n  File \"/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py\", line 26, in warm_spreadsheet_runtime_on_startup\n  File \"/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/spreadsheet_warmup.py\", line 785, in warm_spreadsheet_runtime\n  File \"/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/spreadsheet_warmup.py\", line 720, in _warm_feature_flows\n  File \"/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/spreadsheet_warmup.py\", line 704, in _warm_collaboration_flows\n  File \"/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/generated/interface/models.py\", line 30820, in hydrate_crdt_from_proto\n  File \"/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/rpc/remote.py\", line 749, in __call__\n  File \"/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/rpc/client.py\", line 150, in call\nartifact_tool.rpc.client.RemoteError: hydrateCrdtFromProto requires an empty collaborative document.\n",
+  "freeze_registry": {
+    "candidate_markers": 188,
+    "frozen_markers": 0,
+    "sections": 19
+  },
+  "release_status": "RELEASE_CANDIDATE_WITH_WARNINGS",
+  "historical_pre_freeze": true,
+  "superseded_by": "17_TESTS_CERTIFICATION/FINAL_FREEZE_AUDIT_RESULTS.json"
+}

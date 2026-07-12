@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/strategy-vault-entry.schema.json",
+  "title": "SixEyes Strategy Vault Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "vault_entry_id",
+    "strategy_id",
+    "strategy_version",
+    "genome_id",
+    "campaign_id",
+    "generation_id",
+    "instrument_scope",
+    "validation_report_ids",
+    "survivability_report_id",
+    "fitness_report_id",
+    "replay_report_id",
+    "formula_versions",
+    "feature_versions",
+    "dataset_ids",
+    "code_version",
+    "status",
+    "production_eligibility",
+    "activation_state",
+    "monitoring_policy",
+    "rollback_reference",
+    "created_at"
+  ],
+  "properties": {
+    "vault_entry_id": {
+      "type": "string"
+    },
+    "strategy_id": {
+      "type": "string"
+    },
+    "strategy_version": {
+      "type": "string"
+    },
+    "genome_id": {
+      "type": "string",
+      "pattern": "^#[A-Z0-9]{3,}$"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^#CAMP-[0-9]{2,}$"
+    },
+    "generation_id": {
+      "type": "string",
+      "pattern": "^GEN-[0-9]{2,}$"
+    },
+    "instrument_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "NQ",
+          "GC"
+        ]
+      }
+    },
+    "validation_report_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "survivability_report_id": {
+      "type": "string"
+    },
+    "fitness_report_id": {
+      "type": "string"
+    },
+    "replay_report_id": {
+      "type": "string"
+    },
+    "formula_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "feature_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dataset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "code_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "production_eligibility": {
+      "type": "boolean"
+    },
+    "activation_state": {
+      "type": "string"
+    },
+    "monitoring_policy": {
+      "type": "object"
+    },
+    "rollback_reference": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approved_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "approved_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

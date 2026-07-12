@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/failure-memory.schema.json",
+  "title": "SixEyes Failure Memory Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "failure_id",
+    "failure_type",
+    "instrument",
+    "event_time",
+    "detected_at",
+    "conditions",
+    "expected_outcome",
+    "actual_outcome",
+    "root_cause",
+    "contributing_factors",
+    "negative_evidence_that_existed",
+    "severity",
+    "confidence",
+    "quality_state",
+    "source_artifact_ids",
+    "created_at"
+  ],
+  "properties": {
+    "failure_id": {
+      "type": "string"
+    },
+    "failure_type": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_signal_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_trade_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_strategy_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_genome_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_provider_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_model_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "detected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "conditions": {
+      "type": "object"
+    },
+    "expected_outcome": {
+      "type": "object"
+    },
+    "actual_outcome": {
+      "type": "object"
+    },
+    "root_cause": {
+      "type": "string"
+    },
+    "contributing_factors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "negative_evidence_that_existed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missed_warning": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "severity": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "quality_state": {
+      "type": "string"
+    },
+    "remediation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retest_required": {
+      "type": "boolean"
+    },
+    "source_artifact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/signal-user-action.schema.json",
+  "title": "SixEyes Signal User Action",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action_id",
+    "signal_id",
+    "user_id",
+    "action",
+    "prior_action_state",
+    "new_action_state",
+    "occurred_at",
+    "client_request_id"
+  ],
+  "properties": {
+    "action_id": {
+      "type": "string"
+    },
+    "signal_id": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "WATCH",
+        "UNWATCH",
+        "IGNORE",
+        "TAKE_TRADE_STARTED",
+        "TRADE_CONFIRMED",
+        "TAKE_TRADE_CANCELLED"
+      ]
+    },
+    "prior_action_state": {
+      "type": "string"
+    },
+    "new_action_state": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "client_request_id": {
+      "type": "string"
+    },
+    "correlation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

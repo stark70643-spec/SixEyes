@@ -1,0 +1,36 @@
+# Integration, Model, and Settings Domain Events
+
+```text
+CapabilityRegistered
+PluginDefinitionRegistered
+PluginInstanceConfigured
+PluginAuthenticationTested
+PluginCapabilityTested
+PluginActivated
+PluginPaused
+PluginDisabled
+PluginHealthChanged
+PluginEntitlementChanged
+PluginLicenseChanged
+CredentialStored
+CredentialValidated
+CredentialRotationRequired
+CredentialRotated
+CredentialRevoked
+AIModelProfileRegistered
+AIModelConfigured
+AIModelActivated
+AIModelRateLimited
+AIModelHealthChanged
+CapabilityRouteSelected
+CapabilityRouteChanged
+ModelRouteSelected
+ModelRouteChanged
+IntegrationRecommendationCreated
+IntegrationRecommendationAccepted
+IntegrationRecommendationRejected
+SettingsCostUpdated
+SettingsLicenseVerificationRequired
+```
+
+Events contain references, never secret plaintext.

@@ -1,0 +1,17 @@
+{
+  "validated_at_utc": "2026-07-11T18:19:06.573626+00:00",
+  "result": "PASS",
+  "validated_files": [
+    "14_DATA_BACKEND/code/backend/app/schemas/news_intelligence_contracts.py",
+    "14_DATA_BACKEND/code/backend/app/services/news_deduplication.py",
+    "14_DATA_BACKEND/code/backend/app/services/news_confidence.py",
+    "14_DATA_BACKEND/code/backend/app/services/news_relevance.py",
+    "14_DATA_BACKEND/code/backend/app/services/news_risk_engine.py",
+    "14_DATA_BACKEND/code/backend/app/services/news_service_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_news_intelligence_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_news_deduplication.py",
+    "17_TESTS_CERTIFICATION/unit/test_news_confidence.py",
+    "17_TESTS_CERTIFICATION/unit/test_news_relevance.py",
+    "17_TESTS_CERTIFICATION/unit/test_news_risk_engine.py"
+  ]
+}

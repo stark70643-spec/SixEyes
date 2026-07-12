@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/historical-dataset.schema.json",
+  "title": "SixEyes Historical Dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset_id",
+    "name",
+    "source_class",
+    "instrument",
+    "data_type",
+    "start_time",
+    "end_time",
+    "schema_version",
+    "quality_score",
+    "quality_state",
+    "checksum",
+    "storage_uri",
+    "license_classification",
+    "readiness_state"
+  ],
+  "properties": {
+    "dataset_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "source_class": {
+      "type": "string",
+      "enum": [
+        "PROVIDER_HISTORICAL",
+        "SIXEYES_LIVE_CAPTURED",
+        "SIXEYES_DERIVED"
+      ]
+    },
+    "provider_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data_type": {
+      "type": "string"
+    },
+    "timeframe": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "partition_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "adapter_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "compiler_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "formula_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "roll_policy_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quality_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "quality_state": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "PASS_WITH_WARNINGS",
+        "FAIL",
+        "UNKNOWN"
+      ]
+    },
+    "gap_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "duplicate_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "checksum": {
+      "type": "string"
+    },
+    "storage_uri": {
+      "type": "string"
+    },
+    "license_classification": {
+      "type": "string"
+    },
+    "retention_policy": {
+      "type": "string"
+    },
+    "readiness_state": {
+      "type": "string",
+      "enum": [
+        "READY",
+        "READY_WITH_WARNINGS",
+        "RESTRICTED",
+        "NOT_READY",
+        "FAILED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedes_dataset_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

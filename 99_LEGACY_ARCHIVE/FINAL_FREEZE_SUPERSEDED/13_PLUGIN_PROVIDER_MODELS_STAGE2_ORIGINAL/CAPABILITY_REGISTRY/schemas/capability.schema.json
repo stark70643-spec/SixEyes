@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SixEyes Capability Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability_id",
+    "owner_id",
+    "capability_type",
+    "availability",
+    "verification_status"
+  ],
+  "properties": {
+    "capability_id": {
+      "type": "string"
+    },
+    "owner_id": {
+      "type": "string"
+    },
+    "capability_type": {
+      "type": "string"
+    },
+    "markets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "instruments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "AVAILABLE",
+        "NOT_AVAILABLE",
+        "PLAN_DEPENDENT",
+        "ENTITLEMENT_REQUIRED",
+        "API_REQUIRED",
+        "UNVERIFIED",
+        "DEGRADED",
+        "DISABLED"
+      ]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "PROVIDER_DOCUMENTED",
+        "INVOICE_BASED",
+        "USER_CONFIRMED",
+        "ESTIMATED",
+        "QUOTE_REQUIRED",
+        "UNKNOWN",
+        "OUTDATED"
+      ]
+    },
+    "storage_rights": {
+      "type": "string"
+    },
+    "export_rights": {
+      "type": "string"
+    },
+    "research_rights": {
+      "type": "string"
+    },
+    "retention_rights": {
+      "type": "string"
+    },
+    "verified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}

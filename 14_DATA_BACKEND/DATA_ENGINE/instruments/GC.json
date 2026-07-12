@@ -1,0 +1,29 @@
+{
+  "instrument_id": "INST-GC",
+  "root_symbol": "GC",
+  "display_name": "COMEX Gold Futures",
+  "exchange": "COMEX",
+  "product_group": "PRECIOUS_METALS",
+  "currency": "USD",
+  "quote_unit": "USD_PER_TROY_OUNCE",
+  "contract_unit": 100.0,
+  "contract_multiplier": 100.0,
+  "minimum_price_increment": 0.1,
+  "tick_value": 10.0,
+  "point_value": 100.0,
+  "price_decimal_places": 2,
+  "quantity_unit": "CONTRACT",
+  "settlement_type": "DELIVERABLE",
+  "calendar_id": "CAL-COMEX-GC",
+  "roll_policy_id": "ROLL-GC-V1-CANDIDATE",
+  "active": true,
+  "effective_from": "2026-07-11",
+  "effective_to": null,
+  "specification_version": "1.0.0-candidate.1",
+  "verification_status": "VERIFIED",
+  "verified_at": "2026-07-11T00:00:00Z",
+  "source_references": [
+    "CME Group: Gold Futures Contract Specifications",
+    "COMEX Rulebook Chapter 113: Gold Futures"
+  ]
+}

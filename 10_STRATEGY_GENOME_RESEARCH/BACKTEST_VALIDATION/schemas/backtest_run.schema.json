@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/backtest-run.schema.json",
+  "title": "SixEyes Backtest Run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "backtest_run_id",
+    "campaign_id",
+    "generation_id",
+    "genome_id",
+    "strategy_id",
+    "strategy_version",
+    "dataset_manifest_ids",
+    "backtest_dataset_id",
+    "instrument",
+    "contracts",
+    "start_time",
+    "end_time",
+    "warmup_window",
+    "capital_model",
+    "account_rule_profile",
+    "risk_policy",
+    "cost_model",
+    "slippage_model",
+    "fill_model",
+    "latency_model",
+    "news_model",
+    "options_model",
+    "seed",
+    "engine_version",
+    "code_version",
+    "configuration_checksum",
+    "status",
+    "created_at"
+  ],
+  "properties": {
+    "backtest_run_id": {
+      "type": "string"
+    },
+    "campaign_id": {
+      "type": "string"
+    },
+    "generation_id": {
+      "type": "string"
+    },
+    "genome_id": {
+      "type": "string"
+    },
+    "strategy_id": {
+      "type": "string"
+    },
+    "strategy_version": {
+      "type": "string"
+    },
+    "dataset_manifest_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "backtest_dataset_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "warmup_window": {
+      "type": "object"
+    },
+    "capital_model": {
+      "type": "object"
+    },
+    "account_rule_profile": {
+      "type": "object"
+    },
+    "risk_policy": {
+      "type": "object"
+    },
+    "cost_model": {
+      "type": "object"
+    },
+    "slippage_model": {
+      "type": "object"
+    },
+    "fill_model": {
+      "type": "object"
+    },
+    "latency_model": {
+      "type": "object"
+    },
+    "news_model": {
+      "type": "object"
+    },
+    "options_model": {
+      "type": "object"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "engine_version": {
+      "type": "string"
+    },
+    "code_version": {
+      "type": "string"
+    },
+    "configuration_checksum": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/legacy/final-freeze/strategy-stage7/GENOME_ENGINE/schemas/genome.schema.json",
+  "title": "SixEyes Strategy Genome",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "genome_id",
+    "campaign_id",
+    "generation_id",
+    "strategy_id",
+    "strategy_version",
+    "instrument_scope",
+    "genotype_schema_version",
+    "genotype",
+    "parent_genome_ids",
+    "origin_type",
+    "mutation_operations",
+    "creation_seed",
+    "created_at",
+    "status"
+  ],
+  "properties": {
+    "genome_id": {
+      "type": "string",
+      "pattern": "^#[A-Z0-9]{3,}$"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^#CAMP-[0-9]{2,}$"
+    },
+    "generation_id": {
+      "type": "string",
+      "pattern": "^GEN-[0-9]{2,}$"
+    },
+    "strategy_id": {
+      "type": "string"
+    },
+    "strategy_version": {
+      "type": "string"
+    },
+    "instrument_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "NQ",
+          "GC"
+        ]
+      }
+    },
+    "genotype_schema_version": {
+      "type": "string"
+    },
+    "genotype": {
+      "type": "object"
+    },
+    "parent_genome_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^#[A-Z0-9]{3,}$"
+      }
+    },
+    "origin_type": {
+      "type": "string",
+      "enum": [
+        "FOUNDING",
+        "MUTATION",
+        "CROSSOVER",
+        "ELITE_COPY",
+        "RESURRECTED",
+        "HUMAN_DESIGNED",
+        "AI_PROPOSED",
+        "IMPORTED"
+      ]
+    },
+    "mutation_operations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "crossover_operation": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "creation_seed": {
+      "type": "integer"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "CREATED",
+        "QUEUED",
+        "EVALUATING",
+        "EVALUATED",
+        "INVALID",
+        "SURVIVOR",
+        "ELITE",
+        "VAULT_CANDIDATE",
+        "REJECTED",
+        "RETIRED",
+        "QUARANTINED",
+        "ARCHIVED"
+      ]
+    }
+  }
+}

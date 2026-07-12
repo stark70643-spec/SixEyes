@@ -1,0 +1,47 @@
+# Stage 11 Changelog
+
+Added or replaced:
+
+- `08_NEWS_INTELLIGENCE/ARCHITECTURE.md`
+- `08_NEWS_INTELLIGENCE/README.md`
+- `08_NEWS_INTELLIGENCE/NEWS_RISK.md`
+- `08_NEWS_INTELLIGENCE/WORLD_MONITOR_PLUGIN.md`
+- `08_NEWS_INTELLIGENCE/SOURCES/SOURCE_REGISTRY.md`
+- `08_NEWS_INTELLIGENCE/SOURCES/OFFICIAL_SOURCE_CONNECTORS.md`
+- `08_NEWS_INTELLIGENCE/INGESTION/INGESTION_PIPELINE.md`
+- `08_NEWS_INTELLIGENCE/NORMALIZATION/EVENT_NORMALIZATION.md`
+- `08_NEWS_INTELLIGENCE/NORMALIZATION/DEDUPLICATION_AND_CLUSTERING.md`
+- `08_NEWS_INTELLIGENCE/RISK/MARKET_RELEVANCE.md`
+- `08_NEWS_INTELLIGENCE/RISK/NEWS_RISK_ENGINE.md`
+- `08_NEWS_INTELLIGENCE/RISK/SCHEDULED_EVENT_WINDOWS.md`
+- `08_NEWS_INTELLIGENCE/RISK/BREAKING_NEWS_ENGINE.md`
+- `08_NEWS_INTELLIGENCE/SOURCE_CONFIDENCE_AND_CONFLICT.md`
+- `08_NEWS_INTELLIGENCE/SIGNAL_NEWS_PAYLOAD.md`
+- `08_NEWS_INTELLIGENCE/REPLAY/HISTORICAL_AND_REPLAY.md`
+- `08_NEWS_INTELLIGENCE/NEWS_EVENTS.md`
+- `08_NEWS_INTELLIGENCE/schemas/news_source.schema.json`
+- `08_NEWS_INTELLIGENCE/schemas/world_monitor_adapter.schema.json`
+- `08_NEWS_INTELLIGENCE/schemas/raw_news_item.schema.json`
+- `08_NEWS_INTELLIGENCE/schemas/normalized_news_event.schema.json`
+- `08_NEWS_INTELLIGENCE/schemas/news_cluster.schema.json`
+- `08_NEWS_INTELLIGENCE/schemas/market_relevance.schema.json`
+- `08_NEWS_INTELLIGENCE/schemas/news_risk_assessment.schema.json`
+- `08_NEWS_INTELLIGENCE/schemas/signal_news_payload.schema.json`
+- `15_FRONTEND_TERMINAL/NEWS_INTELLIGENCE/FRONTEND_BEHAVIOR.md`
+- `14_DATA_BACKEND/code/backend/app/schemas/news_intelligence_contracts.py`
+- `14_DATA_BACKEND/code/backend/app/services/news_deduplication.py`
+- `14_DATA_BACKEND/code/backend/app/services/news_confidence.py`
+- `14_DATA_BACKEND/code/backend/app/services/news_relevance.py`
+- `14_DATA_BACKEND/code/backend/app/services/news_risk_engine.py`
+- `14_DATA_BACKEND/code/backend/app/services/news_service_contracts.py`
+- `17_TESTS_CERTIFICATION/STAGE11_ACCEPTANCE_MATRIX.md`
+- `17_TESTS_CERTIFICATION/unit/test_news_intelligence_contracts.py`
+- `17_TESTS_CERTIFICATION/unit/test_news_deduplication.py`
+- `17_TESTS_CERTIFICATION/unit/test_news_confidence.py`
+- `17_TESTS_CERTIFICATION/unit/test_news_relevance.py`
+- `17_TESTS_CERTIFICATION/unit/test_news_risk_engine.py`
+- `17_TESTS_CERTIFICATION/integration/NEWS_PIPELINE_TEST_REQUIREMENTS.md`
+- `17_TESTS_CERTIFICATION/replay/NEWS_REPLAY_CERTIFICATION.md`
+- `17_TESTS_CERTIFICATION/security/NEWS_CONTENT_SECURITY_TEST_REQUIREMENTS.md`
+- `17_TESTS_CERTIFICATION/performance/NEWS_LATENCY_PERFORMANCE_REQUIREMENTS.md`
+- `18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_11.md`

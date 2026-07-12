@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/trade-lifecycle-snapshot.schema.json",
+  "title": "SixEyes Trade Lifecycle Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "trade_id",
+    "state",
+    "version",
+    "entered_quantity",
+    "exited_quantity",
+    "open_quantity",
+    "updated_at"
+  ],
+  "properties": {
+    "trade_id": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "CONFIRMING",
+        "CONFIRMED_AWAITING_ENTRY",
+        "OPEN",
+        "PARTIALLY_CLOSED",
+        "CLOSED",
+        "CANCELLED",
+        "REJECTED",
+        "VOIDED_BY_CORRECTION",
+        "ARCHIVED"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "entered_quantity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exited_quantity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "open_quantity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "opened_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "closed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "close_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

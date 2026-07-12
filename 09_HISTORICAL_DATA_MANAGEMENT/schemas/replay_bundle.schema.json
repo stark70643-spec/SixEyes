@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/replay-bundle.schema.json",
+  "title": "SixEyes Historical Replay Bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "replay_bundle_id",
+    "instrument",
+    "contracts",
+    "start_time",
+    "end_time",
+    "clock_mode",
+    "dataset_manifest_ids",
+    "reference_dataset_ids",
+    "policy_versions",
+    "schema_versions",
+    "adapter_versions",
+    "compiler_versions",
+    "formula_versions",
+    "ordering_policy",
+    "quality_report_ids",
+    "rights_profile_ids",
+    "bundle_checksum",
+    "created_at"
+  ],
+  "properties": {
+    "replay_bundle_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "clock_mode": {
+      "type": "string"
+    },
+    "dataset_manifest_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reference_dataset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "policy_versions": {
+      "type": "object"
+    },
+    "schema_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "adapter_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "compiler_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "formula_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "roll_policy_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "calendar_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_response_fixture_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_health_dataset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quality_report_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ordering_policy": {
+      "type": "string"
+    },
+    "rights_profile_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bundle_checksum": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

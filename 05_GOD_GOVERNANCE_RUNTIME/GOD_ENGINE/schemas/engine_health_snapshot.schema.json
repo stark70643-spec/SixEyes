@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/engine-health-snapshot.schema.json",
+  "title": "SixEyes Engine Health Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "health_snapshot_id",
+    "scope_type",
+    "scope_id",
+    "capability",
+    "dimensions",
+    "weights",
+    "health_score",
+    "observed_state",
+    "effective_state",
+    "blocking_reasons",
+    "warnings",
+    "methodology_version",
+    "observed_at",
+    "expires_at"
+  ],
+  "properties": {
+    "health_snapshot_id": {
+      "type": "string"
+    },
+    "scope_type": {
+      "type": "string"
+    },
+    "scope_id": {
+      "type": "string"
+    },
+    "capability": {
+      "type": "string"
+    },
+    "dimensions": {
+      "type": "object"
+    },
+    "weights": {
+      "type": "object"
+    },
+    "health_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "observed_state": {
+      "type": "string"
+    },
+    "effective_state": {
+      "type": "string"
+    },
+    "blocking_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "active_directive_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "methodology_version": {
+      "type": "string"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/signal-qa-result.schema.json",
+  "title": "SixEyes Signal QA Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "signal_qa_result_id",
+    "signal_candidate_id",
+    "qa_version",
+    "result",
+    "score",
+    "checks",
+    "blocking_reasons",
+    "warnings",
+    "created_at",
+    "expires_at"
+  ],
+  "properties": {
+    "signal_qa_result_id": {
+      "type": "string"
+    },
+    "signal_candidate_id": {
+      "type": "string"
+    },
+    "qa_version": {
+      "type": "string"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "PASS_WITH_WARNINGS",
+        "FAIL",
+        "REVIEW_REQUIRED"
+      ]
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "blocking_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

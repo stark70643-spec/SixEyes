@@ -1,0 +1,10 @@
+{
+  "name": "sixeyes-terminal",
+  "private": true,
+  "version": "0.0.0-scaffold",
+  "description": "SixEyes v3 frontend scaffold; dependencies intentionally not installed yet.",
+  "scripts": {
+    "build": "echo \"Frontend implementation not started\" && exit 1",
+    "test": "echo \"Frontend tests not started\" && exit 1"
+  }
+}

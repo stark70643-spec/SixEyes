@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/raw-news-item.schema.json",
+  "title": "SixEyes Raw News Item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "raw_item_id",
+    "source_id",
+    "source_native_id",
+    "source_class",
+    "title",
+    "source_publication_time",
+    "provider_first_seen_time",
+    "sixeyes_received_time",
+    "canonical_reference",
+    "content_hash",
+    "storage_policy",
+    "lifecycle_state",
+    "adapter_version"
+  ],
+  "properties": {
+    "raw_item_id": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "source_native_id": {
+      "type": "string"
+    },
+    "source_class": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "body_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_publication_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_update_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "provider_first_seen_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sixeyes_received_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "canonical_reference": {
+      "type": "string"
+    },
+    "original_source_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "content_hash": {
+      "type": "string"
+    },
+    "storage_policy": {
+      "type": "string"
+    },
+    "lifecycle_state": {
+      "type": "string"
+    },
+    "adapter_version": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

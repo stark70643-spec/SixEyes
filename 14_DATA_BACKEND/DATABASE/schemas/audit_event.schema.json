@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/audit-event.schema.json",
+  "title": "SixEyes Audit Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "audit_id",
+    "audit_type",
+    "actor_type",
+    "actor_id",
+    "action",
+    "target_type",
+    "target_id",
+    "occurred_at",
+    "source_component",
+    "result",
+    "reason_code"
+  ],
+  "properties": {
+    "audit_id": {
+      "type": "string"
+    },
+    "audit_type": {
+      "type": "string"
+    },
+    "actor_type": {
+      "type": "string",
+      "enum": [
+        "USER",
+        "SERVICE",
+        "ENGINE",
+        "SYSTEM",
+        "AI_MODEL"
+      ]
+    },
+    "actor_id": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string"
+    },
+    "target_type": {
+      "type": "string"
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "causation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_component": {
+      "type": "string"
+    },
+    "decision_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approval_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "previous_state_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "new_state_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason_code": {
+      "type": "string"
+    },
+    "human_readable_reason": {
+      "type": "string"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "SUCCESS",
+        "FAILURE",
+        "DENIED",
+        "PARTIAL"
+      ]
+    },
+    "risk_classification": {
+      "type": "string"
+    },
+    "security_classification": {
+      "type": "string"
+    },
+    "metadata_without_secrets": {
+      "type": "object"
+    },
+    "previous_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "record_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

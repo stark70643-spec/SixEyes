@@ -1,0 +1,34 @@
+# Stage 6 Changelog
+
+Added:
+
+- `07_OPTIONS_DEALER/ARCHITECTURE.md`
+- `07_OPTIONS_DEALER/SOURCE_AND_METHODOLOGY_CLASSIFICATION.md`
+- `07_OPTIONS_DEALER/schemas/options_methodology.schema.json`
+- `07_OPTIONS_DEALER/OPTION_CONTRACT_REGISTRY.md`
+- `07_OPTIONS_DEALER/schemas/option_contract.schema.json`
+- `07_OPTIONS_DEALER/CHAIN_NORMALIZATION.md`
+- `07_OPTIONS_DEALER/schemas/option_chain_snapshot.schema.json`
+- `07_OPTIONS_DEALER/GREEKS_AND_IV.md`
+- `07_OPTIONS_DEALER/GEX_DEX_VANNA_CHARM.md`
+- `07_OPTIONS_DEALER/schemas/option_analytics_snapshot.schema.json`
+- `07_OPTIONS_DEALER/DEALER_POSITION_ASSUMPTIONS.md`
+- `07_OPTIONS_DEALER/DEALER_LEVELS.md`
+- `07_OPTIONS_DEALER/schemas/dealer_assessment.schema.json`
+- `07_OPTIONS_DEALER/OPTIONS_REGIME_ENGINE.md`
+- `07_OPTIONS_DEALER/ZERO_DTE_AND_EXPIRY_RISK.md`
+- `07_OPTIONS_DEALER/OPTIONS_FLOW.md`
+- `07_OPTIONS_DEALER/FRESHNESS_QUALITY_DEGRADED.md`
+- `07_OPTIONS_DEALER/REPLAY_AND_HISTORICAL.md`
+- `07_OPTIONS_DEALER/OPTIONS_EVENTS.md`
+- `14_DATA_BACKEND/code/backend/app/schemas/options_contracts.py`
+- `14_DATA_BACKEND/code/backend/app/services/black76.py`
+- `14_DATA_BACKEND/code/backend/app/services/options_exposure.py`
+- `14_DATA_BACKEND/code/backend/app/services/options_service_contracts.py`
+- `17_TESTS_CERTIFICATION/STAGE6_ACCEPTANCE_MATRIX.md`
+- `17_TESTS_CERTIFICATION/unit/test_black76.py`
+- `17_TESTS_CERTIFICATION/unit/test_options_exposure.py`
+- `17_TESTS_CERTIFICATION/unit/test_options_contracts.py`
+- `17_TESTS_CERTIFICATION/integration/OPTIONS_PIPELINE_TEST_REQUIREMENTS.md`
+- `17_TESTS_CERTIFICATION/replay/OPTIONS_REPLAY_CERTIFICATION.md`
+- `18_IMPLEMENTATION/stages/CANONICAL_DOCUMENT_STAGE_06.md`

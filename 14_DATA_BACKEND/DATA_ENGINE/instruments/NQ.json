@@ -1,0 +1,28 @@
+{
+  "instrument_id": "INST-NQ",
+  "root_symbol": "NQ",
+  "display_name": "E-mini Nasdaq-100 Futures",
+  "exchange": "CME",
+  "product_group": "EQUITY_INDEX",
+  "currency": "USD",
+  "quote_unit": "INDEX_POINT",
+  "contract_unit": 1,
+  "contract_multiplier": 20.0,
+  "minimum_price_increment": 0.25,
+  "tick_value": 5.0,
+  "point_value": 20.0,
+  "price_decimal_places": 2,
+  "quantity_unit": "CONTRACT",
+  "settlement_type": "CASH",
+  "calendar_id": "CAL-CME-NQ",
+  "roll_policy_id": "ROLL-NQ-V1-CANDIDATE",
+  "active": true,
+  "effective_from": "2026-07-11",
+  "effective_to": null,
+  "specification_version": "1.0.0-candidate.1",
+  "verification_status": "VERIFIED",
+  "verified_at": "2026-07-11T00:00:00Z",
+  "source_references": [
+    "CME Group: E-mini Nasdaq-100 Futures Contract Specifications"
+  ]
+}

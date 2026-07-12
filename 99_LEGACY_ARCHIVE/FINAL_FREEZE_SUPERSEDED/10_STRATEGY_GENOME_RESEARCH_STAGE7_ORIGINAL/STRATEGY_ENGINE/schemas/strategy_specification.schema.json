@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/legacy/final-freeze/strategy-stage7/STRATEGY_ENGINE/schemas/strategy_specification.schema.json",
+  "title": "SixEyes Strategy Specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "strategy_id",
+    "name",
+    "strategy_family",
+    "strategy_version",
+    "description",
+    "instrument_scope",
+    "timeframe_scope",
+    "session_scope",
+    "required_capabilities",
+    "required_features",
+    "options_policy",
+    "news_policy",
+    "entry_logic",
+    "stop_logic",
+    "target_logic",
+    "expiry_logic",
+    "invalidation_logic",
+    "degraded_mode_policy",
+    "parameter_schema",
+    "default_parameters",
+    "parameter_bounds",
+    "known_failure_modes",
+    "formula_versions",
+    "minimum_data_quality",
+    "owner",
+    "status",
+    "created_at"
+  ],
+  "properties": {
+    "strategy_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "strategy_family": {
+      "type": "string"
+    },
+    "strategy_version": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "instrument_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "NQ",
+          "GC"
+        ]
+      }
+    },
+    "contract_scope": {
+      "type": "string"
+    },
+    "timeframe_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "session_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_feature_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_mip_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "options_policy": {
+      "type": "object"
+    },
+    "news_policy": {
+      "type": "object"
+    },
+    "account_compatibility": {
+      "type": "object"
+    },
+    "entry_logic": {
+      "type": "object"
+    },
+    "stop_logic": {
+      "type": "object"
+    },
+    "target_logic": {
+      "type": "object"
+    },
+    "expiry_logic": {
+      "type": "object"
+    },
+    "invalidation_logic": {
+      "type": "object"
+    },
+    "degraded_mode_policy": {
+      "type": "object"
+    },
+    "parameter_schema": {
+      "type": "object"
+    },
+    "default_parameters": {
+      "type": "object"
+    },
+    "parameter_bounds": {
+      "type": "object"
+    },
+    "known_failure_modes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "formula_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "calendar_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "minimum_data_quality": {
+      "type": "string"
+    },
+    "minimum_sample_requirements": {
+      "type": "object"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "RESEARCH",
+        "VALIDATING",
+        "VAULTED",
+        "PRODUCTION_ELIGIBLE",
+        "ACTIVE",
+        "DEGRADED",
+        "PAUSED",
+        "RETIRED",
+        "QUARANTINED",
+        "ARCHIVED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effective_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "supersedes_strategy_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

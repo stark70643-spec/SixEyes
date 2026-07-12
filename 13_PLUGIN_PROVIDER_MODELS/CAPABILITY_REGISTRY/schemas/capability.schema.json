@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/capability.schema.json",
+  "title": "SixEyes Capability",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability_id",
+    "name",
+    "family",
+    "description",
+    "criticality",
+    "required_for_domains",
+    "input_contract",
+    "output_contract",
+    "freshness_policy",
+    "latency_class",
+    "storage_requirements",
+    "licensing_requirements",
+    "privacy_class",
+    "degraded_mode_policy",
+    "fallback_allowed",
+    "verification_tests",
+    "schema_version"
+  ],
+  "properties": {
+    "capability_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "family": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "criticality": {
+      "type": "string"
+    },
+    "required_for_domains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "input_contract": {
+      "type": "string"
+    },
+    "output_contract": {
+      "type": "string"
+    },
+    "freshness_policy": {
+      "type": "object"
+    },
+    "latency_class": {
+      "type": "string"
+    },
+    "storage_requirements": {
+      "type": "object"
+    },
+    "licensing_requirements": {
+      "type": "object"
+    },
+    "privacy_class": {
+      "type": "string"
+    },
+    "degraded_mode_policy": {
+      "type": "object"
+    },
+    "fallback_allowed": {
+      "type": "boolean"
+    },
+    "verification_tests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "schema_version": {
+      "type": "string"
+    }
+  }
+}

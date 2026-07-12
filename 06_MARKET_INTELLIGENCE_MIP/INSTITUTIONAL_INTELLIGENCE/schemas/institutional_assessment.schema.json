@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/institutional-assessment.schema.json",
+  "title": "SixEyes Institutional Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "institutional_assessment_id",
+    "instrument",
+    "contract_id",
+    "event_time",
+    "assessment_version",
+    "certification_state",
+    "overall_confidence",
+    "directional_bias",
+    "bias_strength",
+    "structural_assessment",
+    "liquidity_assessment",
+    "order_flow_assessment",
+    "volatility_assessment",
+    "options_assessment",
+    "news_assessment",
+    "historical_assessment",
+    "failure_risk_assessment",
+    "data_trust_assessment",
+    "supporting_evidence",
+    "negative_evidence",
+    "conflicts",
+    "unresolved_conflicts",
+    "missing_capabilities",
+    "warnings",
+    "fresh_until",
+    "source_artifact_ids"
+  ],
+  "properties": {
+    "institutional_assessment_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assessment_version": {
+      "type": "string"
+    },
+    "certification_state": {
+      "type": "string"
+    },
+    "overall_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "directional_bias": {
+      "type": "string",
+      "enum": [
+        "BULLISH",
+        "BEARISH",
+        "NEUTRAL",
+        "MIXED",
+        "UNKNOWN"
+      ]
+    },
+    "bias_strength": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "structural_assessment": {
+      "type": "object"
+    },
+    "liquidity_assessment": {
+      "type": "object"
+    },
+    "order_flow_assessment": {
+      "type": "object"
+    },
+    "volatility_assessment": {
+      "type": "object"
+    },
+    "options_assessment": {
+      "type": "object"
+    },
+    "news_assessment": {
+      "type": "object"
+    },
+    "historical_assessment": {
+      "type": "object"
+    },
+    "failure_risk_assessment": {
+      "type": "object"
+    },
+    "data_trust_assessment": {
+      "type": "object"
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "negative_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fresh_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_artifact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

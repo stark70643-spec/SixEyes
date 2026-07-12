@@ -1,0 +1,33 @@
+# News Intelligence Domain Events
+
+```text
+NewsSourceRegistered
+NewsSourceHealthChanged
+RawNewsItemReceived
+RawNewsItemQuarantined
+RawNewsItemAccepted
+RawNewsItemRetracted
+NewsEventNormalized
+NewsEventCorrected
+NewsEventClusterCreated
+NewsEventClusterUpdated
+NewsSourceConflictDetected
+MarketRelevanceCalculated
+ScheduledNewsWindowOpened
+ScheduledNewsWindowClosed
+BreakingNewsCandidateDetected
+BreakingNewsCorroborated
+BreakingNewsRetracted
+NewsRiskCalculated
+NewsRiskChanged
+SignalBlockedByNews
+SignalExpiredByNewsWindow
+TradeNewsWarningCreated
+WorldMonitorCapabilityDegraded
+WorldMonitorCapabilityRecovered
+NewsReplayBundleCreated
+```
+
+Every event includes source lineage, timestamps, methodology versions, correlation ID, and audit reference.
+
+Large raw content is referenced rather than embedded.

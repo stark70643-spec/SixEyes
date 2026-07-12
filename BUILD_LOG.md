@@ -1038,3 +1038,83 @@ pure-stdlib, so their tests were executed in the sandbox under a minimal harness
 **83 guard tests and 45 policy tests pass, all nine SQL bypasses and all AST/type
 bypasses rejected, zero false positives.** Gate and live-DB evidence: user action, per
 `PHASE_0_3_VERIFICATION.md` §B and `verify_migrations.sh`.
+
+---
+
+## 2026-07-12 — REPOSITORY PACKAGING CORRECTION: Frozen RC1 authority set restored
+
+**Not an ACR.** No architecture was changed, proposed, or reinterpreted. This entry records a
+packaging defect in the working repository and its correction.
+
+### Defect
+
+`CLAUDE.md` names the Frozen RC1 architecture as the highest authority, but the working repo
+contained only **31 of the 945** files listed in
+`00_MASTER/FINAL_RELEASE/FROZEN_RC1_FILE_MANIFEST.csv`. Every subsystem specification directory
+was absent — including `14_DATA_BACKEND/DATABASE/DATABASE_ARCHITECTURE.md`
+(`SIXEYES-DATA-DB-001`), whose §4/§5/§6/§7/§8/§11/§12 are cited by name in the header of every
+Phase 0.3 migration module.
+
+Phase 0.3 Rev4 findings 1–4 turn on specifics that only that document fixes: which tables are
+protected, whether in-place `UPDATE` is forbidden on them, the required fixed-precision money
+type, and what timezone-aware UTC demands. Designing the corrections without it would have meant
+inventing architecture, which `CLAUDE_DO_NOT_INVENT.md` forbids. Planning was therefore **stopped**
+until the authority set was restored, rather than proceeding against
+`docs/MIGRATION_POLICY.md` — a downstream restatement produced by the same process that
+introduced the defects now under audit, and so incapable of grading itself.
+
+### Correction
+
+Restored from `SixEyes_v3_Frozen_Architecture_RC1.zip` at canonical paths, additive only.
+
+**Archive integrity**
+
+- 945 / 945 manifest entries present in the archive, **all SHA-256 verified, 0 mismatches**.
+- 3 archive entries carry no manifest hash: `FROZEN_RC1_FILE_MANIFEST.csv` / `.json` and
+  `SCAFFOLD_MANIFEST.json` — the manifests themselves. Expected; a manifest cannot hash itself.
+
+**Working tree** (the full authoritative frozen set, excluding generated cache artifacts)
+
+| Outcome | Count |
+|---|---:|
+| Restored at canonical path | 700 |
+| Already present and byte-identical | 27 |
+| Non-authority conflicts preserved (not overwritten) | 4 |
+| Generated cache / `.pyc` artifacts excluded | 214 |
+| **Verified on disk, SHA-256 match** | **727** |
+| **Checksum mismatches** | **0** |
+
+**Preserved conflicts.** `README.md`, `.gitignore`, `.env.example`, `CONTRIBUTING.md` differ from
+their frozen counterparts. These are root scaffolding that legitimately evolved across Phases
+0.1–0.3, not authority or specification files. Per the restoration rule *do not overwrite newer
+implementation files*, the on-disk versions were **kept** and are recorded here as known,
+intentional divergences rather than silently reverted.
+
+**Implementation untouched.** The archive contains no `backend/`, `docs/`, `tools/`, `schemas/`,
+`Makefile`, or `docker-compose.yml` path; the restore script additionally refused, by guard, to
+write into any of them. `backend/uv.lock` is unchanged. No `.env` value was read. No Docker
+volume was touched.
+
+### CONSTRAINT — `14_DATA_BACKEND/code/backend/**` is FROZEN REFERENCE-ONLY
+
+The restored set includes 177 files under `14_DATA_BACKEND/code/backend/`. This is **frozen
+reference material**. It is **not**:
+
+- an import target,
+- a build input,
+- a test target,
+- an editable implementation source.
+
+**The active implementation is `backend/**`, and only `backend/**`.** The reference tree sits at a
+distinct path and does not shadow it. This constraint is binding on all future phases.
+
+### Rollback
+
+Rollback uses this restoration commit (`git revert`) or the exact enumerated restored paths.
+`git reset --hard` and bare `git clean -fd` are **not** to be used: both are unbounded and could
+destroy untracked implementation work outside the restore set.
+
+### Status
+
+Authority restored and verified. Phase 0.3 Rev4 correction planning resumes against the frozen
+text. **Phase 0.4 not started.**

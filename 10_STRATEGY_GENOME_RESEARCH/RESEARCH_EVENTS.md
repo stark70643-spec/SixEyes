@@ -1,0 +1,34 @@
+# Research, Strategy, and Genome Domain Events
+
+```text
+StrategySpecified
+StrategyVersionCreated
+GenomeCreated
+GenomeInvalidated
+GenomeMutationCreated
+GenomeCrossoverCreated
+CampaignCreated
+CampaignStarted
+CampaignPaused
+CampaignCompleted
+GenerationStarted
+GenerationCompleted
+BacktestRunStarted
+BacktestRunCompleted
+ValidationCompleted
+PromotionCandidateCreated
+GenomePromotedToShadow
+GenomePromotedToLimited
+GenomePromotedToActive
+GenomeHealthChanged
+AlphaDecayDetected
+GenomeQuarantined
+GenomeRevalidationRequested
+GenomeRetired
+FailureMemoryCreated
+FailureMemoryUpdated
+GenomeDeckSnapshotCreated
+GenomeDeckLayoutUpdated
+```
+
+Every event stores exact Strategy, Genome, Campaign, Generation, dataset, code, policy, and audit references.

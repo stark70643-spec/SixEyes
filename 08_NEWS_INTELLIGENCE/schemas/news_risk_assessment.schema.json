@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/news-risk-assessment.schema.json",
+  "title": "SixEyes News Risk Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "news_risk_id",
+    "news_cluster_id",
+    "instrument",
+    "risk_level",
+    "risk_score",
+    "scheduled",
+    "breaking",
+    "risk_window_start",
+    "risk_window_end",
+    "event_category",
+    "relevance_score",
+    "source_confidence",
+    "event_confidence",
+    "verification_state",
+    "expected_volatility",
+    "recommended_action",
+    "reason_codes",
+    "conflicts",
+    "warnings",
+    "created_at",
+    "expires_at",
+    "methodology_version"
+  ],
+  "properties": {
+    "news_risk_id": {
+      "type": "string"
+    },
+    "news_cluster_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "signal_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "LOW",
+        "MODERATE",
+        "HIGH",
+        "CRITICAL",
+        "UNKNOWN"
+      ]
+    },
+    "risk_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "scheduled": {
+      "type": "boolean"
+    },
+    "breaking": {
+      "type": "boolean"
+    },
+    "risk_window_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "risk_window_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "primary_event_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "event_category": {
+      "type": "string"
+    },
+    "relevance_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "source_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "event_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "verification_state": {
+      "type": "string"
+    },
+    "expected_volatility": {
+      "type": "string"
+    },
+    "recommended_action": {
+      "type": "string"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "methodology_version": {
+      "type": "string"
+    }
+  }
+}

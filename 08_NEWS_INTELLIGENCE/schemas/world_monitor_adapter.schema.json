@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/world-monitor-adapter.schema.json",
+  "title": "SixEyes World Monitor Adapter Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adapter_id",
+    "adapter_version",
+    "mode",
+    "source_registry_id",
+    "capabilities",
+    "health_state",
+    "license_verification_state",
+    "storage_rights_state",
+    "enabled"
+  ],
+  "properties": {
+    "adapter_id": {
+      "type": "string"
+    },
+    "adapter_version": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "SELF_HOSTED_ADAPTER",
+        "APPROVED_API_ADAPTER",
+        "APPROVED_FEED_ADAPTER",
+        "EXPORT_IMPORT_ADAPTER",
+        "DISABLED"
+      ]
+    },
+    "source_registry_id": {
+      "type": "string"
+    },
+    "credential_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "endpoint_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "health_state": {
+      "type": "string"
+    },
+    "license_verification_state": {
+      "type": "string"
+    },
+    "storage_rights_state": {
+      "type": "string"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

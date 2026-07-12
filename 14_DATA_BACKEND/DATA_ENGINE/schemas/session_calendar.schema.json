@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/session-calendar.schema.json",
+  "title": "SixEyes Session Calendar",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "calendar_id",
+    "exchange",
+    "product",
+    "timezone",
+    "calendar_version",
+    "effective_from",
+    "regular_sessions",
+    "source_reference",
+    "verified_at"
+  ],
+  "properties": {
+    "calendar_id": {
+      "type": "string"
+    },
+    "exchange": {
+      "type": "string"
+    },
+    "product": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "calendar_version": {
+      "type": "string"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "regular_sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "session_id",
+          "start_local_time",
+          "end_local_time"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "start_local_time": {
+            "type": "string"
+          },
+          "end_local_time": {
+            "type": "string"
+          },
+          "crosses_midnight": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "holiday_overrides": {
+      "type": "array"
+    },
+    "early_close_overrides": {
+      "type": "array"
+    },
+    "maintenance_windows": {
+      "type": "array"
+    },
+    "settlement_windows": {
+      "type": "array"
+    },
+    "source_reference": {
+      "type": "string"
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

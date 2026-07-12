@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/feature-definition.schema.json",
+  "title": "SixEyes Feature Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "feature_id",
+    "name",
+    "feature_family",
+    "feature_type",
+    "formula_id",
+    "formula_version",
+    "instrument_scope",
+    "output_type",
+    "output_unit",
+    "missing_data_policy",
+    "stale_data_policy",
+    "status"
+  ],
+  "properties": {
+    "feature_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "feature_family": {
+      "type": "string"
+    },
+    "feature_type": {
+      "type": "string",
+      "enum": [
+        "MEASURED",
+        "DERIVED",
+        "HEURISTIC",
+        "MODEL_OUTPUT",
+        "PROVIDER_DERIVED",
+        "COMPOSITE"
+      ]
+    },
+    "formula_id": {
+      "type": "string"
+    },
+    "formula_version": {
+      "type": "string"
+    },
+    "input_event_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "input_features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "instrument_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "NQ",
+          "GC"
+        ]
+      }
+    },
+    "timeframe": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "session_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "lookback": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "warmup": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "output_type": {
+      "type": "string"
+    },
+    "output_unit": {
+      "type": "string"
+    },
+    "expected_range": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "missing_data_policy": {
+      "type": "string",
+      "enum": [
+        "FAIL",
+        "RETURN_NULL",
+        "RETURN_UNKNOWN_STATE",
+        "FORWARD_FILL_WITH_LIMIT",
+        "SKIP_WINDOW"
+      ]
+    },
+    "stale_data_policy": {
+      "type": "string"
+    },
+    "quality_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "calibration_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "owner": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "VALIDATING",
+        "ACTIVE",
+        "DEPRECATED",
+        "DISABLED",
+        "EXPERIMENTAL"
+      ]
+    }
+  }
+}

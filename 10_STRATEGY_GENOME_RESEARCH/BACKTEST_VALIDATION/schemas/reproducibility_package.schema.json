@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/reproducibility-package.schema.json",
+  "title": "SixEyes Research Reproducibility Package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reproducibility_package_id",
+    "strategy_specification_id",
+    "genome_id",
+    "campaign_id",
+    "generation_id",
+    "backtest_run_ids",
+    "validation_result_id",
+    "dataset_manifest_ids",
+    "backtest_dataset_id",
+    "code_commit",
+    "environment_digest",
+    "dependency_lockfile_checksum",
+    "configuration_checksum",
+    "seed",
+    "formula_versions",
+    "feature_versions",
+    "calendar_version",
+    "roll_policy_version",
+    "cost_model_version",
+    "slippage_model_version",
+    "output_artifact_checksums",
+    "reproducibility_level",
+    "created_at"
+  ],
+  "properties": {
+    "reproducibility_package_id": {
+      "type": "string"
+    },
+    "strategy_specification_id": {
+      "type": "string"
+    },
+    "genome_id": {
+      "type": "string"
+    },
+    "campaign_id": {
+      "type": "string"
+    },
+    "generation_id": {
+      "type": "string"
+    },
+    "backtest_run_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_result_id": {
+      "type": "string"
+    },
+    "dataset_manifest_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "backtest_dataset_id": {
+      "type": "string"
+    },
+    "code_commit": {
+      "type": "string"
+    },
+    "environment_digest": {
+      "type": "string"
+    },
+    "dependency_lockfile_checksum": {
+      "type": "string"
+    },
+    "configuration_checksum": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "formula_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "feature_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "calendar_version": {
+      "type": "string"
+    },
+    "roll_policy_version": {
+      "type": "string"
+    },
+    "cost_model_version": {
+      "type": "string"
+    },
+    "slippage_model_version": {
+      "type": "string"
+    },
+    "model_fixture_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "output_artifact_checksums": {
+      "type": "object"
+    },
+    "reproducibility_level": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

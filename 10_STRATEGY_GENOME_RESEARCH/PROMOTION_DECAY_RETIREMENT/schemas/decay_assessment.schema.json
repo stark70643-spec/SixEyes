@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/decay-assessment.schema.json",
+  "title": "SixEyes Alpha Decay Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decay_assessment_id",
+    "genome_id",
+    "baseline_reference",
+    "observation_reference",
+    "dimension_results",
+    "decay_score",
+    "survivability_score",
+    "state",
+    "recommended_action",
+    "reason_codes",
+    "warnings",
+    "methodology_version",
+    "created_at",
+    "expires_at"
+  ],
+  "properties": {
+    "decay_assessment_id": {
+      "type": "string"
+    },
+    "genome_id": {
+      "type": "string"
+    },
+    "baseline_reference": {
+      "type": "string"
+    },
+    "observation_reference": {
+      "type": "string"
+    },
+    "dimension_results": {
+      "type": "object"
+    },
+    "decay_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "survivability_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "state": {
+      "type": "string"
+    },
+    "recommended_action": {
+      "type": "string"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "methodology_version": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

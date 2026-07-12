@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/news-cluster.schema.json",
+  "title": "SixEyes News Event Cluster",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "news_cluster_id",
+    "member_event_ids",
+    "primary_event_id",
+    "independent_source_count",
+    "original_source_count",
+    "authority_distribution",
+    "first_seen_time",
+    "latest_update_time",
+    "conflicts",
+    "corrections",
+    "retractions",
+    "cluster_confidence",
+    "deduplication_version"
+  ],
+  "properties": {
+    "news_cluster_id": {
+      "type": "string"
+    },
+    "member_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "primary_event_id": {
+      "type": "string"
+    },
+    "independent_source_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "original_source_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "authority_distribution": {
+      "type": "object"
+    },
+    "first_seen_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "latest_update_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retractions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cluster_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "deduplication_version": {
+      "type": "string"
+    }
+  }
+}

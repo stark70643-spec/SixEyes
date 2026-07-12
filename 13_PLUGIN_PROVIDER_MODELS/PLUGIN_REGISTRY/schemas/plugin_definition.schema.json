@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/plugin-definition.schema.json",
+  "title": "SixEyes Plugin Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plugin_definition_id",
+    "name",
+    "vendor_or_project",
+    "category",
+    "adapter_version",
+    "integration_modes",
+    "capability_claims",
+    "supported_markets",
+    "credential_schema_id",
+    "configuration_schema_id",
+    "health_checks",
+    "entitlement_checks",
+    "license_metadata",
+    "cost_metadata",
+    "pros",
+    "cons",
+    "limitations",
+    "security_review_status",
+    "verification_status",
+    "source_references"
+  ],
+  "properties": {
+    "plugin_definition_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "vendor_or_project": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "adapter_version": {
+      "type": "string"
+    },
+    "integration_modes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "capability_claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supported_markets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supported_environments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "credential_schema_id": {
+      "type": "string"
+    },
+    "configuration_schema_id": {
+      "type": "string"
+    },
+    "health_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "entitlement_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "license_metadata": {
+      "type": "object"
+    },
+    "cost_metadata": {
+      "type": "object"
+    },
+    "pros": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "cons": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "security_review_status": {
+      "type": "string"
+    },
+    "verification_status": {
+      "type": "string"
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

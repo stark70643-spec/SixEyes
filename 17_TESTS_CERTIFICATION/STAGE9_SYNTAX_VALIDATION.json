@@ -1,0 +1,17 @@
+{
+  "validated_at_utc": "2026-07-11T17:44:38.480759+00:00",
+  "result": "PASS",
+  "validated_files": [
+    "14_DATA_BACKEND/code/backend/app/schemas/signal_pipeline_contracts.py",
+    "14_DATA_BACKEND/code/backend/app/services/signal_activation.py",
+    "14_DATA_BACKEND/code/backend/app/services/signal_lifecycle.py",
+    "14_DATA_BACKEND/code/backend/app/services/signal_qa.py",
+    "14_DATA_BACKEND/code/backend/app/services/theoretical_signal_outcome.py",
+    "14_DATA_BACKEND/code/backend/app/services/signal_service_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_signal_pipeline_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_signal_activation.py",
+    "17_TESTS_CERTIFICATION/unit/test_signal_lifecycle.py",
+    "17_TESTS_CERTIFICATION/unit/test_signal_qa.py",
+    "17_TESTS_CERTIFICATION/unit/test_theoretical_signal_outcome.py"
+  ]
+}

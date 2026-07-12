@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/trade.schema.json",
+  "title": "SixEyes Trade",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "trade_id",
+    "signal_id",
+    "signal_version_at_confirmation",
+    "account_id",
+    "account_type",
+    "instrument",
+    "contract_id",
+    "direction",
+    "trade_state",
+    "trade_version",
+    "confirmation_id",
+    "confirmation_time",
+    "strategy_id",
+    "strategy_version",
+    "rule_profile_id",
+    "rule_profile_version",
+    "risk_policy_id",
+    "risk_policy_version",
+    "position_proposal_id",
+    "intended_entry",
+    "intended_stop",
+    "intended_tp1",
+    "intended_contracts",
+    "entered_quantity",
+    "exited_quantity",
+    "open_quantity",
+    "realized_gross_pnl",
+    "unrealized_gross_pnl",
+    "total_costs",
+    "realized_net_pnl",
+    "estimated_net_liquidation_pnl",
+    "currency",
+    "pnl_methodology_version",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "trade_id": {
+      "type": "string"
+    },
+    "signal_id": {
+      "type": "string"
+    },
+    "signal_version_at_confirmation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "account_type": {
+      "type": "string",
+      "enum": [
+        "FUNDED",
+        "BROKER"
+      ]
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "LONG",
+        "SHORT"
+      ]
+    },
+    "trade_state": {
+      "type": "string"
+    },
+    "trade_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "confirmation_id": {
+      "type": "string"
+    },
+    "confirmation_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "strategy_id": {
+      "type": "string"
+    },
+    "strategy_version": {
+      "type": "string"
+    },
+    "genome_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rule_profile_id": {
+      "type": "string"
+    },
+    "rule_profile_version": {
+      "type": "string"
+    },
+    "risk_policy_id": {
+      "type": "string"
+    },
+    "risk_policy_version": {
+      "type": "string"
+    },
+    "position_proposal_id": {
+      "type": "string"
+    },
+    "intended_entry": {
+      "type": "number"
+    },
+    "intended_stop": {
+      "type": "number"
+    },
+    "intended_tp1": {
+      "type": "number"
+    },
+    "intended_tp2": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "intended_contracts": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "entered_quantity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exited_quantity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "open_quantity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "average_entry_price": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "average_exit_price": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "realized_gross_pnl": {
+      "type": "number"
+    },
+    "unrealized_gross_pnl": {
+      "type": "number"
+    },
+    "total_costs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "realized_net_pnl": {
+      "type": "number"
+    },
+    "estimated_net_liquidation_pnl": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string",
+      "const": "USD"
+    },
+    "pnl_methodology_version": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

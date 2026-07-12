@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/trade-journal-entry.schema.json",
+  "title": "SixEyes Trade Journal Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "journal_entry_id",
+    "trade_id",
+    "entry_type",
+    "author_type",
+    "body",
+    "tags",
+    "revision",
+    "created_at"
+  ],
+  "properties": {
+    "journal_entry_id": {
+      "type": "string"
+    },
+    "trade_id": {
+      "type": "string"
+    },
+    "entry_type": {
+      "type": "string"
+    },
+    "author_type": {
+      "type": "string",
+      "enum": [
+        "USER",
+        "SYSTEM",
+        "AI"
+      ]
+    },
+    "body": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "attachment_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "supersedes_entry_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/evidence-envelope.schema.json",
+  "title": "SixEyes MIP Evidence Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "evidence_type",
+    "evidence_class",
+    "source_component",
+    "instrument",
+    "event_time",
+    "created_at",
+    "confidence",
+    "quality_state",
+    "provider_health_state",
+    "freshness_state",
+    "verification_state",
+    "warnings",
+    "conflicts",
+    "negative_evidence",
+    "source_lineage"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string"
+    },
+    "evidence_type": {
+      "type": "string"
+    },
+    "evidence_class": {
+      "type": "string",
+      "enum": [
+        "MEASURED",
+        "DERIVED",
+        "HEURISTIC",
+        "PROVIDER_DERIVED",
+        "MODEL_OUTPUT",
+        "HUMAN_CONFIRMED",
+        "COMPOSITE"
+      ]
+    },
+    "source_component": {
+      "type": "string"
+    },
+    "source_artifact_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effective_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fresh_until": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "value_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "quality_state": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "PASS_WITH_WARNINGS",
+        "FAIL",
+        "UNKNOWN"
+      ]
+    },
+    "provider_health_state": {
+      "type": "string",
+      "enum": [
+        "HEALTHY",
+        "WARNING",
+        "DEGRADED",
+        "STALE",
+        "CRITICAL",
+        "FAILED",
+        "DISABLED",
+        "UNKNOWN"
+      ]
+    },
+    "freshness_state": {
+      "type": "string",
+      "enum": [
+        "LIVE",
+        "FRESH",
+        "AGING",
+        "STALE",
+        "EXPIRED",
+        "UNKNOWN"
+      ]
+    },
+    "verification_state": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "negative_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "formula_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "model_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_lineage": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

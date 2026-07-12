@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/signal-candidate.schema.json",
+  "title": "SixEyes Signal Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "signal_candidate_id",
+    "strategy_evaluation_id",
+    "strategy_id",
+    "strategy_version",
+    "instrument",
+    "contract_id",
+    "direction",
+    "setup_type",
+    "created_at",
+    "event_time",
+    "entry_zone",
+    "suggested_entry",
+    "current_price",
+    "maximum_chase_price",
+    "entry_window",
+    "stop_candidate",
+    "structural_invalidation",
+    "tp1_candidate",
+    "tp2_candidate",
+    "expiry_candidate",
+    "invalidation_conditions",
+    "supporting_evidence",
+    "negative_evidence",
+    "conflicts",
+    "missing_capabilities",
+    "quality_state",
+    "freshness_state",
+    "candidate_confidence",
+    "result",
+    "schema_version"
+  ],
+  "properties": {
+    "signal_candidate_id": {
+      "type": "string"
+    },
+    "proposed_signal_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "strategy_evaluation_id": {
+      "type": "string"
+    },
+    "strategy_id": {
+      "type": "string"
+    },
+    "strategy_version": {
+      "type": "string"
+    },
+    "genome_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "campaign_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "LONG",
+        "SHORT"
+      ]
+    },
+    "setup_type": {
+      "type": "string"
+    },
+    "tier_candidate": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "entry_zone": {
+      "type": "object"
+    },
+    "suggested_entry": {
+      "type": "number"
+    },
+    "current_price": {
+      "type": "number"
+    },
+    "maximum_chase_price": {
+      "type": "number"
+    },
+    "entry_window": {
+      "type": "object"
+    },
+    "stop_candidate": {
+      "type": "number"
+    },
+    "structural_invalidation": {
+      "type": "object"
+    },
+    "tp1_candidate": {
+      "type": "number"
+    },
+    "tp2_candidate": {
+      "type": "number"
+    },
+    "expiry_candidate": {
+      "type": "object"
+    },
+    "invalidation_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "account_requirements": {
+      "type": "object"
+    },
+    "news_requirements": {
+      "type": "object"
+    },
+    "options_requirements": {
+      "type": "object"
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "negative_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quality_state": {
+      "type": "string"
+    },
+    "freshness_state": {
+      "type": "string"
+    },
+    "candidate_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "RESEARCH_CANDIDATE",
+        "PRODUCTION_CANDIDATE",
+        "BLOCKED_CANDIDATE",
+        "REJECTED_CANDIDATE"
+      ]
+    },
+    "schema_version": {
+      "type": "string"
+    }
+  }
+}

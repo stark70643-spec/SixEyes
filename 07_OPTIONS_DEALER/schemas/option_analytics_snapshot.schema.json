@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/option-analytics-snapshot.schema.json",
+  "title": "SixEyes Option Analytics Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "analytics_snapshot_id",
+    "instrument",
+    "underlying_contract_id",
+    "valuation_timestamp",
+    "source_chain_snapshot_id",
+    "methodology_references",
+    "exposures",
+    "volatility_surface_state",
+    "quality_state",
+    "freshness_state",
+    "chain_completeness",
+    "warnings"
+  ],
+  "properties": {
+    "analytics_snapshot_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "underlying_contract_id": {
+      "type": "string"
+    },
+    "valuation_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_chain_snapshot_id": {
+      "type": "string"
+    },
+    "methodology_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exposures": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "volatility_surface_state": {
+      "type": "object"
+    },
+    "skew_state": {
+      "type": "object"
+    },
+    "term_structure_state": {
+      "type": "object"
+    },
+    "dealer_levels": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "quality_state": {
+      "type": "string"
+    },
+    "freshness_state": {
+      "type": "string"
+    },
+    "chain_completeness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

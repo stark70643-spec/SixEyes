@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/signal-trade-comparison.schema.json",
+  "title": "SixEyes Signal Trade Comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "comparison_id",
+    "signal_id",
+    "trade_id",
+    "comparison_version",
+    "signal_reference_entry",
+    "actual_average_entry",
+    "suggested_contracts",
+    "actual_entered_contracts",
+    "theoretical_r_result",
+    "actual_r_result",
+    "theoretical_gross_pnl",
+    "actual_realized_gross_pnl",
+    "actual_net_pnl",
+    "classification_labels",
+    "contributions",
+    "reconciliation_residual",
+    "created_at"
+  ],
+  "properties": {
+    "comparison_id": {
+      "type": "string"
+    },
+    "signal_id": {
+      "type": "string"
+    },
+    "trade_id": {
+      "type": "string"
+    },
+    "comparison_version": {
+      "type": "string"
+    },
+    "signal_reference_entry": {
+      "type": "number"
+    },
+    "actual_average_entry": {
+      "type": "number"
+    },
+    "entry_slippage": {
+      "type": "number"
+    },
+    "entry_delay_seconds": {
+      "type": "number"
+    },
+    "suggested_contracts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "actual_entered_contracts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "theoretical_r_result": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "actual_r_result": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "theoretical_gross_pnl": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "actual_realized_gross_pnl": {
+      "type": "number"
+    },
+    "actual_net_pnl": {
+      "type": "number"
+    },
+    "classification_labels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contributions": {
+      "type": "object"
+    },
+    "reconciliation_residual": {
+      "type": "number"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

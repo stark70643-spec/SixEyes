@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/theoretical-signal-outcome.schema.json",
+  "title": "SixEyes Theoretical Signal Outcome",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "outcome_id",
+    "signal_id",
+    "policy_id",
+    "policy_version",
+    "state",
+    "reference_entry_policy",
+    "activation_time",
+    "expiry_time",
+    "entry_achieved",
+    "tp1_reached",
+    "tp2_reached",
+    "stop_reached",
+    "mfe_points",
+    "mae_points",
+    "data_quality_state",
+    "source_dataset_ids",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "outcome_id": {
+      "type": "string"
+    },
+    "signal_id": {
+      "type": "string"
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_version": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "reference_entry_policy": {
+      "type": "string"
+    },
+    "activation_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiry_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "theoretical_entry_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "theoretical_entry_price": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "entry_achieved": {
+      "type": "boolean"
+    },
+    "tp1_reached": {
+      "type": "boolean"
+    },
+    "tp2_reached": {
+      "type": "boolean"
+    },
+    "stop_reached": {
+      "type": "boolean"
+    },
+    "mfe_points": {
+      "type": "number"
+    },
+    "mae_points": {
+      "type": "number"
+    },
+    "theoretical_r_result": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "theoretical_gross_pnl": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "ambiguity_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data_quality_state": {
+      "type": "string"
+    },
+    "source_dataset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

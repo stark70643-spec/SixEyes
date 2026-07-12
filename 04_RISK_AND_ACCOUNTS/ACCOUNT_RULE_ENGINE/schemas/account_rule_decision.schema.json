@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/account-rule-decision.schema.json",
+  "title": "SixEyes Account Rule Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision_id",
+    "account_id",
+    "rule_profile_id",
+    "rule_profile_version",
+    "signal_id",
+    "decision",
+    "evaluated_rules",
+    "blocking_reasons",
+    "warnings",
+    "buffers",
+    "created_at",
+    "expires_at"
+  ],
+  "properties": {
+    "decision_id": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "rule_profile_id": {
+      "type": "string"
+    },
+    "rule_profile_version": {
+      "type": "string"
+    },
+    "risk_policy_id": {
+      "type": "string"
+    },
+    "signal_id": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "ALLOW",
+        "ALLOW_WITH_CAUTION",
+        "REVIEW_REQUIRED",
+        "BLOCK"
+      ]
+    },
+    "evaluated_rules": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "blocking_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "buffers": {
+      "type": "object"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "audit_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

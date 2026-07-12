@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/option-chain-snapshot.schema.json",
+  "title": "SixEyes Option Chain Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "chain_snapshot_id",
+    "instrument",
+    "underlying_contract_id",
+    "underlying_reference_price",
+    "underlying_reference_type",
+    "valuation_timestamp",
+    "provider_id",
+    "chain_schema_version",
+    "adapter_version",
+    "contracts",
+    "completeness",
+    "quality_state",
+    "freshness_state",
+    "warnings"
+  ],
+  "properties": {
+    "chain_snapshot_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "enum": [
+        "NQ",
+        "GC"
+      ]
+    },
+    "underlying_contract_id": {
+      "type": "string"
+    },
+    "underlying_reference_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "underlying_reference_type": {
+      "type": "string",
+      "enum": [
+        "FUTURES_LAST",
+        "FUTURES_MID",
+        "FUTURES_SETTLEMENT",
+        "PROVIDER_REFERENCE",
+        "SIXEYES_REFERENCE"
+      ]
+    },
+    "valuation_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provider_id": {
+      "type": "string"
+    },
+    "plugin_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "chain_schema_version": {
+      "type": "string"
+    },
+    "adapter_version": {
+      "type": "string"
+    },
+    "contract_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "expiration_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "strike_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "completeness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "quality_state": {
+      "type": "string"
+    },
+    "freshness_state": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

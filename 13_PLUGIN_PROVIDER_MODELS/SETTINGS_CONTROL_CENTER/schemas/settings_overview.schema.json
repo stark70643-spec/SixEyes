@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/settings-overview.schema.json",
+  "title": "SixEyes Settings Overview",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "overview_id",
+    "plugin_summary",
+    "model_summary",
+    "capability_summary",
+    "credential_summary",
+    "licensing_summary",
+    "cost_summary",
+    "health_summary",
+    "recommendation_ai_status",
+    "warnings",
+    "generated_at"
+  ],
+  "properties": {
+    "overview_id": {
+      "type": "string"
+    },
+    "plugin_summary": {
+      "type": "object"
+    },
+    "model_summary": {
+      "type": "object"
+    },
+    "capability_summary": {
+      "type": "object"
+    },
+    "credential_summary": {
+      "type": "object"
+    },
+    "licensing_summary": {
+      "type": "object"
+    },
+    "cost_summary": {
+      "type": "object"
+    },
+    "health_summary": {
+      "type": "object"
+    },
+    "recommendation_ai_status": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

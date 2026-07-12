@@ -1,0 +1,19 @@
+{
+  "validated_at_utc": "2026-07-11T18:57:21.310324+00:00",
+  "result": "PASS",
+  "validated_files": [
+    "14_DATA_BACKEND/code/backend/app/schemas/historical_data_management_contracts.py",
+    "14_DATA_BACKEND/code/backend/app/services/historical_manifest.py",
+    "14_DATA_BACKEND/code/backend/app/services/historical_partitioning.py",
+    "14_DATA_BACKEND/code/backend/app/services/historical_quality.py",
+    "14_DATA_BACKEND/code/backend/app/services/historical_compaction.py",
+    "14_DATA_BACKEND/code/backend/app/services/historical_replay.py",
+    "14_DATA_BACKEND/code/backend/app/services/historical_data_management_service_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_historical_data_management_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_historical_manifest.py",
+    "17_TESTS_CERTIFICATION/unit/test_historical_partitioning.py",
+    "17_TESTS_CERTIFICATION/unit/test_historical_quality_v2.py",
+    "17_TESTS_CERTIFICATION/unit/test_historical_compaction.py",
+    "17_TESTS_CERTIFICATION/unit/test_historical_replay_v2.py"
+  ]
+}

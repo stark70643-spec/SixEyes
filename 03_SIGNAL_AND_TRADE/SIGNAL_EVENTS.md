@@ -1,0 +1,33 @@
+# Signal Domain Events
+
+```text
+SignalCandidateCreated
+SignalCandidateBlocked
+SignalCandidateRejected
+SignalQAStarted
+SignalQACompleted
+SignalActivationEvaluationStarted
+SignalActivationApproved
+SignalActivationBlocked
+SignalActivated
+FiredSignalPublished
+SignalWatchStarted
+SignalWatchStopped
+SignalIgnored
+TakeTradeStarted
+TakeTradeCancelled
+SignalConsumed
+SignalExpired
+SignalInvalidated
+SignalArchived
+TheoreticalSignalEntryDetected
+TheoreticalSignalTP1Reached
+TheoreticalSignalTP2Reached
+TheoreticalSignalStopReached
+TheoreticalSignalOutcomeFinalized
+SignalTradeOutcomeComparisonCreated
+```
+
+Every event includes Signal identity, lifecycle version, correlation ID, causation ID, event time, and audit reference.
+
+Large fired-Signal payloads are referenced rather than embedded in every event.

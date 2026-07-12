@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/user-risk-policy.schema.json",
+  "title": "SixEyes User Risk Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "risk_policy_id",
+    "name",
+    "version",
+    "currency",
+    "max_risk_per_trade",
+    "max_daily_loss",
+    "max_daily_trades",
+    "max_open_contracts",
+    "max_total_open_risk",
+    "minimum_reward_to_risk",
+    "allowed_sessions",
+    "news_policy",
+    "overnight_policy",
+    "instrument_limits",
+    "effective_from",
+    "status"
+  ],
+  "properties": {
+    "risk_policy_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string",
+      "const": "USD"
+    },
+    "max_risk_per_trade": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_risk_percent_per_trade": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "max_daily_loss": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_daily_trades": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_open_contracts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_instrument_contracts": {
+      "type": "object"
+    },
+    "max_total_open_risk": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_drawdown": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "daily_profit_lock": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "daily_stop_after_profit": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "allowed_sessions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "news_policy": {
+      "type": "object"
+    },
+    "overnight_policy": {
+      "type": "object"
+    },
+    "weekend_policy": {
+      "type": "object"
+    },
+    "instrument_limits": {
+      "type": "object"
+    },
+    "minimum_reward_to_risk": {
+      "type": "number",
+      "minimum": 1
+    },
+    "position_rounding_policy": {
+      "type": "string"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string"
+    }
+  }
+}

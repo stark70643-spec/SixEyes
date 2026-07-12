@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/page-contract.schema.json",
+  "title": "SixEyes Terminal Page Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "page_id",
+    "title",
+    "route",
+    "required_permissions",
+    "required_capabilities",
+    "primary_data_contracts",
+    "realtime_topics",
+    "states",
+    "actions",
+    "accessibility_requirements",
+    "audit_events"
+  ],
+  "properties": {
+    "page_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "route": {
+      "type": "string"
+    },
+    "required_permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "primary_data_contracts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "realtime_topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "states": {
+      "type": "object"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "accessibility_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "audit_events": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

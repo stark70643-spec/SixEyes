@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sixeyes.local/schemas/funded-rules-ai-result.schema.json",
+  "title": "SixEyes Funded Rules AI Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "research_result_id",
+    "provider",
+    "program",
+    "variant",
+    "stage",
+    "model_reference",
+    "prompt_version",
+    "source_record_ids",
+    "extracted_rules",
+    "conflicts",
+    "unknown_fields",
+    "created_at"
+  ],
+  "properties": {
+    "research_result_id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "program": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "model_reference": {
+      "type": "string"
+    },
+    "prompt_version": {
+      "type": "string"
+    },
+    "source_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "extracted_rules": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unknown_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

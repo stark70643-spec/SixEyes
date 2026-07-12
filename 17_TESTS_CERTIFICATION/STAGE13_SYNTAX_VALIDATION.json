@@ -1,0 +1,17 @@
+{
+  "validated_at_utc": "2026-07-11T18:43:30.361275+00:00",
+  "result": "PASS",
+  "validated_files": [
+    "14_DATA_BACKEND/code/backend/app/schemas/integration_settings_contracts.py",
+    "14_DATA_BACKEND/code/backend/app/services/capability_routing.py",
+    "14_DATA_BACKEND/code/backend/app/services/model_routing.py",
+    "14_DATA_BACKEND/code/backend/app/services/integration_recommendation.py",
+    "14_DATA_BACKEND/code/backend/app/services/credential_policy.py",
+    "14_DATA_BACKEND/code/backend/app/services/integration_settings_service_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_integration_settings_contracts.py",
+    "17_TESTS_CERTIFICATION/unit/test_capability_routing.py",
+    "17_TESTS_CERTIFICATION/unit/test_model_routing.py",
+    "17_TESTS_CERTIFICATION/unit/test_integration_recommendation.py",
+    "17_TESTS_CERTIFICATION/unit/test_credential_policy.py"
+  ]
+}
