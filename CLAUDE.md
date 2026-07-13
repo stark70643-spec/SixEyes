@@ -33,11 +33,13 @@ Architecture complete != production complete
 
 ## Current work
 
-Current baseline: Phase 0.3 Rev3.
+Current baseline: Phase 0.3 Rev4 (accepted; tag phase-0.3-rev4-accepted, commit 03dfe45).
 
-Work only on the unresolved Phase 0.3 audit findings.
+Phase 0.3 files, evidence, and artifacts are accepted and must not be rewritten.
 
-Do not begin Phase 0.4.
+Work only on Phase 0.4 (test harness and architecture guards).
+
+Do not begin Phase 0.5.
 
 ## Repository safety
 
@@ -76,4 +78,4 @@ Before completion:
 - Regenerate TREE.txt.
 - Regenerate FILE_MANIFEST.json.
 - Confirm .env, .git, .venv, caches, and secrets are excluded from artifacts.
-- Stop before Phase 0.4.
+- Stop before Phase 0.5.
