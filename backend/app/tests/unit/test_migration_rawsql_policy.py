@@ -302,3 +302,72 @@ def test_authored_function_and_special_form_policy(expr: str, reject: bool) -> N
 )
 def test_authored_narrow_templates_are_allowed(sql: str) -> None:
     assert_raw_sql_allowed(sql)
+
+
+# ---------------------------------------------------------------------------
+# Rev4 F2 correction (surfaced by the F7 live run): the online connection
+# listener also sees SQLAlchemy/Alembic's OWN reflection SQL, which calls
+# read-only pg_catalog introspection functions. Those must pass, or no online
+# `alembic upgrade` can run. Dangerous catalog functions must STILL be rejected,
+# and the new names must still require pg_catalog qualification.
+# ---------------------------------------------------------------------------
+
+#: The shape of SQLAlchemy 2.0's ``has_table`` query that Alembic runs at the start of every
+#: online migration. Before the fix this was rejected on ``pg_catalog.pg_table_is_visible``.
+REFLECTION_HAS_TABLE_SQL = (
+    "SELECT pg_catalog.pg_class.relname FROM pg_catalog.pg_class "
+    "JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid "
+    "= pg_catalog.pg_class.relnamespace "
+    "WHERE pg_catalog.pg_class.relname = 'alembic_version' "
+    "AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid)"
+)
+
+#: Each reviewed read-only introspection function, qualified as the framework emits it.
+INTROSPECTION_ALLOWED = [
+    "SELECT pg_catalog.format_type(a, b)",
+    "SELECT pg_catalog.pg_get_constraintdef(oid)",
+    "SELECT pg_catalog.pg_get_expr(adbin, adrelid)",
+    "SELECT pg_catalog.pg_get_indexdef(indexrelid)",
+    "SELECT pg_catalog.pg_get_serial_sequence('t', 'c')",
+    "SELECT pg_catalog.pg_get_viewdef(oid)",
+    "SELECT pg_catalog.pg_table_is_visible(relid)",
+    "SELECT pg_catalog.pg_type_is_visible(oid)",
+    "SELECT pg_catalog.version()",
+]
+
+
+@pytest.mark.parametrize("sql", [REFLECTION_HAS_TABLE_SQL, *INTROSPECTION_ALLOWED])
+def test_reflection_introspection_functions_are_allowed(sql: str) -> None:
+    """Framework reflection SQL passes the online listener (else no migration can run)."""
+    assert_statement_allowed(sql)
+
+
+#: Destructive / side-effecting catalog functions that must remain rejected even though they
+#: live in pg_catalog: reading them into the allowlist would defeat the whole guard.
+DANGEROUS_STILL_REJECTED = [
+    "SELECT pg_catalog.pg_read_file('/etc/passwd')",
+    "SELECT pg_catalog.pg_terminate_backend(123)",
+    "SELECT pg_catalog.lo_import('/etc/passwd')",
+    "SELECT pg_catalog.setval('s', 1)",
+]
+
+
+@pytest.mark.parametrize("sql", DANGEROUS_STILL_REJECTED)
+def test_dangerous_pg_catalog_functions_are_still_rejected(sql: str) -> None:
+    with pytest.raises(RawSqlForbidden):
+        assert_statement_allowed(sql)
+
+
+#: The introspection names are allowed ONLY as ``pg_catalog.<fn>``; the search_path-shadowing
+#: defense must still reject them unqualified, wrongly-schemaed, or quoted.
+INTROSPECTION_STILL_NEEDS_QUALIFICATION = [
+    "SELECT pg_table_is_visible(oid)",  # unqualified: could resolve to public.pg_table_is_visible
+    "SELECT public.pg_table_is_visible(oid)",  # wrong schema
+    'SELECT pg_catalog."pg_table_is_visible"(oid)',  # quoted name
+]
+
+
+@pytest.mark.parametrize("sql", INTROSPECTION_STILL_NEEDS_QUALIFICATION)
+def test_introspection_names_still_require_pg_catalog_qualification(sql: str) -> None:
+    with pytest.raises(RawSqlForbidden):
+        assert_statement_allowed(sql)

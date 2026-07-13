@@ -1189,3 +1189,41 @@ nonzero exit — the gate does not mask failures. Probe removed; working tree cl
 F6 complete: every non-live quality gate runs green from the repository root and fails loudly on a
 planted violation. **F7 (live isolated-PostgreSQL round-trip) not started — blocked on the operator
 supplying `SIXEYES_TEST_POSTGRES_ADMIN_URL`. Phase 0.4 not started. Manual approvals remain enabled.**
+
+---
+
+## 2026-07-13 — Phase 0.3 Rev4, F2 correction (surfaced by the F7 live run)
+
+**Finding.** The first-ever live online `alembic upgrade` against real PostgreSQL revealed that the
+connection guard (`guard_before_cursor_execute` → `assert_statement_allowed`) rejected SQLAlchemy's
+own reflection query — `pg_catalog.pg_table_is_visible`, emitted by Alembic's `has_table` check at
+the start of **every** migration — with `DisallowedFunctionSql`. The online-listener path had never
+executed against real PostgreSQL before (the integration harness always aborted earlier on the F5
+config/namespace defects), so the over-block was latent. **This was not test-only:** `env.py` installs
+the identical listener in production, so a real `make migrate` would have failed the same way — the
+guard, as written, blocked all online migrations.
+
+**Root cause.** `FUNCTION_ALLOWLIST` (F2) covered only functions a migration may call in its own SQL.
+The online listener also sees SQLAlchemy/Alembic framework reflection SELECTs, which call read-only
+`pg_catalog` introspection functions absent from the allowlist.
+
+**Fix (reviewed, fail-closed preserved).** Added a separate `INTROSPECTION_FUNCTION_ALLOWLIST` of the
+9 read-only catalog functions SQLAlchemy 2.0.51 emits (`format_type`, `pg_get_constraintdef`,
+`pg_get_expr`, `pg_get_indexdef`, `pg_get_serial_sequence`, `pg_get_viewdef`, `pg_table_is_visible`,
+`pg_type_is_visible`, `version`). The function-call gate now consults the union
+`_ALLOWED_PG_CATALOG_FUNCTIONS`. The union is checked **only after** the existing pg_catalog-qualified /
+unquoted / single-part checks, so a shadowed `public.<fn>` or a quoted name can still never match.
+Destructive/side-effecting catalog functions (`dblink*`, `lo_*`, `pg_read_file`, `pg_*_backend`,
+`setval`, …) remain rejected. No protected-table, append-only (F1), raw-SQL-template, or cast/money/UTC
+(F2/F4) rule changed.
+
+**Regression tests (two directions, `test_migration_rawsql_policy.py`).** Allowed: each of the 9
+functions as `pg_catalog.<fn>(…)` and a representative `has_table` reflection query pass
+`assert_statement_allowed`. Still rejected: `pg_catalog.pg_read_file/pg_terminate_backend/lo_import/
+setval`, and the new names when unqualified / wrongly-schemaed / quoted.
+
+**Evidence.** Full offline gate green from repo root, all exit 0: `uv lock --check`, `uv sync
+--locked`, `ruff check`, `ruff format --check`, `mypy app migrations`, `lint-imports` (5/5),
+`pytest --cov` (**734 passed, 11 skipped, 91.87%**), `make migration-check`, offline `alembic history`,
+`make lint`/`type`/`test`. `backend/uv.lock` unchanged. The live 23/23 PostgreSQL proof remains
+**pending the F7 rerun** — F7 is not complete and is not claimed here. Phase 0.4 not started.

@@ -452,6 +452,37 @@ FUNCTION_ALLOWLIST: Final[frozenset[str]] = frozenset(
     }
 )
 
+#: Read-only catalog-introspection functions emitted by SQLAlchemy/Alembic *reflection*
+#: (e.g. ``has_table``'s ``pg_catalog.pg_table_is_visible`` at the start of every
+#: ``alembic upgrade``). The online connection listener necessarily sees this framework SQL,
+#: not just migration-authored SQL, so these must be permitted or NO online migration can
+#: run. Every entry is a metadata accessor that returns type/definition/visibility text and
+#: has no capacity to mutate data or execute arbitrary code. Destructive or side-effecting
+#: catalog functions (``dblink*``, ``lo_*``, ``pg_read_file``, ``pg_*_backend``, ``setval``,
+#: ...) are deliberately ABSENT and remain rejected. Verified against SQLAlchemy 2.0.51's
+#: psycopg reflection; extend only under review (Decision 1).
+INTROSPECTION_FUNCTION_ALLOWLIST: Final[frozenset[str]] = frozenset(
+    {
+        "format_type",
+        "pg_get_constraintdef",
+        "pg_get_expr",
+        "pg_get_indexdef",
+        "pg_get_serial_sequence",
+        "pg_get_viewdef",
+        "pg_table_is_visible",
+        "pg_type_is_visible",
+        "version",
+    }
+)
+
+#: The set actually consulted by the function-call gate: functions a migration may call,
+#: plus the read-only reflection functions the framework emits. Both require ``pg_catalog``
+#: qualification (enforced BEFORE this set is consulted), so a shadowed ``public.<fn>`` can
+#: never match an entry here.
+_ALLOWED_PG_CATALOG_FUNCTIONS: Final[frozenset[str]] = (
+    FUNCTION_ALLOWLIST | INTROSPECTION_FUNCTION_ALLOWLIST
+)
+
 #: Reviewed built-in scalar cast targets, aligned with §7 (money: no binary floating point)
 #: and §6 (timestamps are timezone-aware UTC). Binary floats (real/double precision/float4/
 #: float8) are ABSENT. Bare ``timestamp``/``time`` are NOT here: they are handled specially
@@ -852,7 +883,7 @@ def _reject_function_call(tokens: list[Token], idx: int, fname: Token) -> None:
         raise DisallowedFunctionSql(
             f"function {schema.value}.{fname.value} is not pg_catalog-qualified; fail closed."
         )
-    if fname.value.lower() not in FUNCTION_ALLOWLIST:
+    if fname.value.lower() not in _ALLOWED_PG_CATALOG_FUNCTIONS:
         raise DisallowedFunctionSql(
             f"pg_catalog.{fname.value} is not on the reviewed function allowlist; fail closed."
         )
