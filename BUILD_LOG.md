@@ -1227,3 +1227,51 @@ setval`, and the new names when unqualified / wrongly-schemaed / quoted.
 `pytest --cov` (**734 passed, 11 skipped, 91.87%**), `make migration-check`, offline `alembic history`,
 `make lint`/`type`/`test`. `backend/uv.lock` unchanged. The live 23/23 PostgreSQL proof remains
 **pending the F7 rerun** — F7 is not complete and is not claimed here. Phase 0.4 not started.
+
+---
+
+## 2026-07-13 — Phase 0.3 Rev4, F7: live isolated-PostgreSQL verification (COMPLETE)
+
+**What F7 delivered.** The integration suite ran end-to-end against the verified Phase 0.2 PostgreSQL
+in disposable `sixeyes_migtest_*` databases. The first live run (before the F2 correction) surfaced two
+F5 harness defects and one production guard defect; all three were fixed
+(harness namespace/masking/preflight-ordering in this commit; guard over-block in `26b4653`), and the
+rerun is fully green.
+
+**Harness fixes in this commit (test/build tooling only; no enforcement change):**
+- **Env-namespace collision (BUG A).** The operator admin URL and the throwaway-DB reference were
+  `SIXEYES_`-prefixed, so the strict `RuntimeProfile` parser rejected them as unknown fields and every
+  online/offline test failed closed for the wrong reason. Fixed by moving both out of the `SIXEYES_`
+  namespace: operator var renamed `SIXEYES_TEST_POSTGRES_ADMIN_URL` → **`MIGTEST_POSTGRES_ADMIN_URL`**;
+  DB reference is now `SIXEYES_DATABASE__URL_REFERENCE=env:MIGTEST_DB_URL`. The autouse fixture scrubs
+  any inherited `SIXEYES_TEST_*` before the profile loads.
+- **Preflight-disable ordering (BUG B).** The two online-listener tests seeded baseline while the
+  malicious/procedural revision was already in the tree. Reworked so the malicious test keeps the
+  preflight **enabled** (baseline+seed, then late-plant, reject before execution) and the procedural
+  test disables the preflight **before** the baseline upgrade to isolate the connection listener — two
+  distinct enforcement layers proven separately.
+- **Credential redaction.** Every DSN is wrapped in a masked-`repr` `_SecretUrl`, so pytest fixture
+  values and tracebacks show `postgresql+psycopg://sixeyes:***@…` — no password ever reaches output.
+
+**Live evidence (`make migration-test` → `uv run --extra infra pytest -m integration`):**
+- **23 passed, exit 0** (16 benign Alembic `path_separator` deprecation warnings). Full transcript:
+  `docs/verification/evidence/f7-live-run-redacted.txt`.
+- Proven against real PostgreSQL: `upgrade head` (no domain tables), `downgrade base` round-trip,
+  second `upgrade head` repeatability, fail-closed with no configuration, static + offline(`--sql`
+  before-emit) + **online connection-listener** rejection of the malicious *and* procedural revisions,
+  the seeded `AUD-KEEPME` row surviving, the malicious revisions never stamped in `alembic_version`,
+  and throwaway-DB create/drop.
+- **Isolation confirmed by the operator:**
+  `SELECT datname FROM pg_database WHERE datname LIKE 'sixeyes_migtest_%'` → **0 rows** (every
+  throwaway dropped); the Phase 0.2 application-DB persistence marker
+  (`SELECT value FROM phase02_persistence_test WHERE id = 1`) still reads **`persisted`** — the
+  application database, its data, and the Phase 0.2 volumes were never modified.
+- No `.env` value was read, printed, logged, or committed; `MIGTEST_POSTGRES_ADMIN_URL` came only from
+  the operator shell and was unset afterward. `backend/uv.lock` unchanged.
+
+### Status
+
+F7 complete: the migration guard is proven end-to-end against real PostgreSQL, in isolation, with
+protected data surviving and the application database untouched. **All seven Phase 0.3 Rev4 audit
+findings (F1–F7) plus the drift fixes (F0) and the F2 reflection correction are now resolved. Phase 0.4
+not started. Manual approvals remain enabled.**

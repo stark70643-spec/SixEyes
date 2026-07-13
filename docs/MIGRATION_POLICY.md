@@ -307,10 +307,11 @@ to end.
 | `make migration-check` | Static policy gate (protected tables, raw SQL, money, UTC). Runs without a database. |
 | `make migration-test` | Integration round-trip against the verified Phase 0.2 PostgreSQL. |
 
-`make migration-test` requires `SIXEYES_TEST_POSTGRES_ADMIN_URL`. It is **not**
-defaulted to a credential-bearing DSN, and the tests run against an **isolated
-throwaway database** that is dropped afterwards — the Phase 0.2 persistence volumes and
-the application database are never modified.
+`make migration-test` requires `MIGTEST_POSTGRES_ADMIN_URL` (a maintenance-DB admin URL,
+deliberately **outside** the `SIXEYES_` namespace so it never enters the runtime profile).
+It is **not** defaulted to a credential-bearing DSN, and the tests run against an
+**isolated throwaway database** (`sixeyes_migtest_*`) that is dropped afterwards — the
+Phase 0.2 persistence volumes and the application database are never modified.
 
 ---
 

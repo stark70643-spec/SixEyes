@@ -65,12 +65,13 @@ migration-check: ## Static migration policy gate: protected tables, raw SQL, mon
 	cd $(BACKEND) && uv run python ../tools/migration_check.py
 
 migration-test: ## Integration tests: upgrade/downgrade round-trip vs real PostgreSQL
-	@if [ -z "$$SIXEYES_TEST_POSTGRES_ADMIN_URL" ]; then \
-		echo "ERROR: SIXEYES_TEST_POSTGRES_ADMIN_URL is not set."; \
+	@if [ -z "$$MIGTEST_POSTGRES_ADMIN_URL" ]; then \
+		echo "ERROR: MIGTEST_POSTGRES_ADMIN_URL is not set."; \
 		echo "  Start the verified Phase 0.2 stack:  make up"; \
-		echo "  Then export an admin URL for the test database, e.g.:"; \
-		echo "    export SIXEYES_TEST_POSTGRES_ADMIN_URL=postgresql+psycopg://\$$POSTGRES_USER:\$$POSTGRES_PASSWORD@localhost:5432/\$$POSTGRES_DB"; \
-		echo "  (no default DSN or password is provided by design)"; \
+		echo "  Then export an admin URL pointing at the *maintenance* database, e.g.:"; \
+		echo "    export MIGTEST_POSTGRES_ADMIN_URL=postgresql+psycopg://\$$POSTGRES_USER:\$$POSTGRES_PASSWORD@localhost:5432/postgres"; \
+		echo "  (deliberately NON-SIXEYES_ so it never enters the runtime profile;"; \
+		echo "   no default DSN or password is provided by design)"; \
 		exit 1; \
 	fi
 	cd $(BACKEND) && uv run --extra infra pytest -m integration

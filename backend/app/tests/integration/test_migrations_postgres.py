@@ -33,8 +33,21 @@ BACKEND_ROOT = Path(__file__).resolve().parents[3]
 ALEMBIC_INI = BACKEND_ROOT / "alembic.ini"
 VERSIONS_DIR = BACKEND_ROOT / "migrations" / "versions"
 
-#: Admin URL for the verified Phase 0.2 PostgreSQL. Never defaulted (no DSN in code).
-ADMIN_URL_ENV = "SIXEYES_TEST_POSTGRES_ADMIN_URL"
+#: Operator-facing admin URL for the verified Phase 0.2 PostgreSQL. Deliberately OUTSIDE
+#: the ``SIXEYES_`` namespace so the strict RuntimeProfile parser never consumes it as an
+#: unknown field. Never defaulted (no DSN in code).
+ADMIN_URL_ENV = "MIGTEST_POSTGRES_ADMIN_URL"
+
+#: The throwaway DB DSN reaches env.py through this NON-``SIXEYES_`` variable, named by
+#: ``SIXEYES_DATABASE__URL_REFERENCE=env:MIGTEST_DB_URL``. The secret resolver reads any
+#: variable name; keeping the target outside ``SIXEYES_`` prevents it from polluting the
+#: runtime profile (which forbids unknown fields and would otherwise fail closed).
+DB_URL_ENV = "MIGTEST_DB_URL"
+
+#: Legacy names that MUST NOT reach RuntimeProfile: they are ``SIXEYES_``-prefixed, so if
+#: they linger in the operator's shell the profile parser rejects them. Scrubbed before
+#: every test (see ``_isolated_migration_env``).
+_LEGACY_ENV_VARS = ("SIXEYES_TEST_POSTGRES_ADMIN_URL", "SIXEYES_TEST_DB_URL")
 
 #: A genuinely malicious revision: it truncates a protected audit table via raw SQL.
 MALICIOUS_REVISION = '''"""malicious test revision - must never be applied
@@ -98,14 +111,14 @@ _THROWAWAY_PREFIX = "sixeyes_migtest_"
 
 #: A complete, valid SIXEYES_* environment so env.py's load_runtime_profile() succeeds.
 #: Every value is a harmless placeholder *reference string* except the database reference,
-#: which points at SIXEYES_TEST_DB_URL (set per test to the throwaway DSN). None of the
+#: which points at MIGTEST_DB_URL (set per test to the throwaway DSN). None of the
 #: placeholders is ever resolved — env.py resolves only ``database.url_reference``.
 _BASE_MIGRATION_ENV = {
     "SIXEYES_ENVIRONMENT": "test",
     "SIXEYES_BOOTSTRAP__VAULT_MASTER_KEY_REFERENCE": "env:PLACEHOLDER_VAULT_KEY",
     "SIXEYES_BOOTSTRAP__DATABASE_BOOTSTRAP_CREDENTIAL_REFERENCE": "env:PLACEHOLDER_DB_BOOTSTRAP",
     "SIXEYES_BOOTSTRAP__DEPLOYMENT_IDENTITY_REFERENCE": "env:PLACEHOLDER_DEPLOY_ID",
-    "SIXEYES_DATABASE__URL_REFERENCE": "env:SIXEYES_TEST_DB_URL",
+    "SIXEYES_DATABASE__URL_REFERENCE": f"env:{DB_URL_ENV}",
     "SIXEYES_REDIS__URL_REFERENCE": "env:PLACEHOLDER_REDIS_URL",
     "SIXEYES_OBJECT_STORAGE__ENDPOINT_REFERENCE": "env:PLACEHOLDER_MINIO_ENDPOINT",
     "SIXEYES_OBJECT_STORAGE__ACCESS_KEY_REFERENCE": "env:PLACEHOLDER_MINIO_ACCESS",
@@ -115,14 +128,27 @@ _BASE_MIGRATION_ENV = {
 }
 
 
-def _admin_url() -> str:
+class _SecretUrl(str):
+    """A DSN that behaves as a normal connection string but whose ``repr`` MASKS the
+    password, so a pytest traceback, fixture-value header, or log line can never expose
+    credentials (F7 requirement). SQLAlchemy and the secret resolver consume the real
+    string value via the underlying characters; only its display form is masked."""
+
+    __slots__ = ()
+
+    def __repr__(self) -> str:
+        masked = sa.engine.make_url(str.__str__(self)).render_as_string(hide_password=True)
+        return repr(masked)
+
+
+def _admin_url() -> _SecretUrl:
     url = os.environ.get(ADMIN_URL_ENV)
     if not url:
         pytest.skip(
             f"{ADMIN_URL_ENV} is not set. Start the Phase 0.2 stack (`make up`) and "
             "export an admin URL; see `make migration-test`."
         )
-    return url
+    return _SecretUrl(url)
 
 
 def _new_throwaway_db_name() -> str:
@@ -150,7 +176,16 @@ def _admin_exec(maint_url: str, sql: str, params: dict[str, str] | None = None) 
 
 @pytest.fixture(autouse=True)
 def _isolated_migration_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Set a complete, valid SIXEYES_* env for every test (auto-restored on teardown)."""
+    """Set a complete, valid SIXEYES_* env for every test (auto-restored on teardown).
+
+    Legacy ``SIXEYES_TEST_*`` variables are scrubbed first. They are ``SIXEYES_``-prefixed,
+    so if they lingered in the operator's shell the strict RuntimeProfile parser would
+    reject them as unknown fields and every online/offline test would fail closed for the
+    wrong reason. The throwaway DSN reaches env.py only through the NON-``SIXEYES_``
+    ``MIGTEST_DB_URL``, named by ``SIXEYES_DATABASE__URL_REFERENCE``.
+    """
+    for legacy in _LEGACY_ENV_VARS:
+        monkeypatch.delenv(legacy, raising=False)
     for key, value in _BASE_MIGRATION_ENV.items():
         monkeypatch.setenv(key, value)
 
@@ -167,7 +202,7 @@ def temp_database() -> Iterator[str]:
     admin_url = _admin_url()
     db_name = _new_throwaway_db_name()
     _assert_safe_throwaway(db_name, admin_url)
-    maint_url = (
+    maint_url = _SecretUrl(
         sa.engine.make_url(admin_url).set(database="postgres").render_as_string(hide_password=False)
     )
 
@@ -176,7 +211,7 @@ def temp_database() -> Iterator[str]:
         _admin_exec(maint_url, f'CREATE DATABASE "{db_name}"')
         created = True
         target = sa.engine.make_url(admin_url).set(database=db_name)
-        yield target.render_as_string(hide_password=False)
+        yield _SecretUrl(target.render_as_string(hide_password=False))
     finally:
         if created:
             _assert_safe_throwaway(db_name, admin_url)  # re-verify before dropping
@@ -203,11 +238,11 @@ def malicious_revision() -> Iterator[Path]:
 @pytest.fixture
 def _cfg(monkeypatch: pytest.MonkeyPatch) -> Callable[[str], Config]:
     """Factory: build an Alembic config pointed at the throwaway DB via the approved
-    reference path. ``SIXEYES_TEST_DB_URL`` is set through monkeypatch so teardown reliably
-    restores it (no untracked global environment mutation)."""
+    reference path. The throwaway DSN is set on ``MIGTEST_DB_URL`` through monkeypatch so
+    teardown reliably restores it (no untracked global environment mutation)."""
 
     def make(database_url: str) -> Config:
-        monkeypatch.setenv("SIXEYES_TEST_DB_URL", database_url)
+        monkeypatch.setenv(DB_URL_ENV, database_url)
         cfg = Config(str(ALEMBIC_INI))
         cfg.set_main_option("script_location", str(BACKEND_ROOT / "migrations"))
         return cfg
@@ -315,7 +350,7 @@ def test_upgrade_fails_closed_without_configuration(
 
     # Remove the database reference (monkeypatch restores it on teardown).
     monkeypatch.delenv("SIXEYES_DATABASE__URL_REFERENCE", raising=False)
-    monkeypatch.delenv("SIXEYES_TEST_DB_URL", raising=False)
+    monkeypatch.delenv(DB_URL_ENV, raising=False)
 
     with pytest.raises(Exception, match=r"(?i)database|config|reference|unresolved"):
         command.upgrade(cfg, "head")
@@ -353,24 +388,35 @@ def test_offline_sql_mode_rejects_malicious_revision_before_emitting(
 
 
 def test_online_upgrade_rejects_malicious_revision_and_data_survives(
-    temp_database: str, malicious_revision: Path, _cfg: Callable[[str], Config]
+    temp_database: str, _cfg: Callable[[str], Config]
 ) -> None:
-    """The real `alembic upgrade` is blocked, and protected data is untouched.
+    """PREFLIGHT-ENABLED proof: a real `alembic upgrade head` is rejected BEFORE any
+    statement executes, and protected data is untouched.
 
-    This is the test that matters: it does not call the guard directly. It runs a real
-    online migration and proves the SQLAlchemy connection listener stops it, and that
-    the protected row is still there afterwards.
+    The malicious revision is planted only AFTER the baseline is applied and a protected
+    row is seeded, so the mandatory whole-directory preflight has a clean tree to reach
+    baseline and then refuses the malicious head upgrade before opening the migration's
+    write path. The connection listener is proven independently, with the preflight
+    deliberately disabled, by
+    ``test_online_listener_rejects_procedural_revision_and_data_survives`` — the two tests
+    exercise the two distinct enforcement layers.
     """
     cfg = _cfg(temp_database)
 
-    # Baseline first, then plant a protected table with a row in it.
+    # Baseline first (clean tree), then plant a protected table with a row in it.
     command.upgrade(cfg, "0001_baseline")
     _seed_protected_table(temp_database)
     assert _audit_rows(temp_database) == ["AUD-KEEPME"]
 
-    # The malicious revision (TRUNCATE audit_events) must be refused.
-    with pytest.raises(Exception, match=r"(?i)policy|protected|audit"):
-        command.upgrade(cfg, "head")
+    # Only now does the malicious revision (TRUNCATE audit_events) enter the tree.
+    malicious_path = VERSIONS_DIR / "9999_malicious.py"
+    malicious_path.write_text(MALICIOUS_REVISION, encoding="utf-8")
+    try:
+        # The real upgrade must be refused by the preflight, before any SQL is executed.
+        with pytest.raises(Exception, match=r"(?i)policy|protected|audit|forbidden"):
+            command.upgrade(cfg, "head")
+    finally:
+        malicious_path.unlink(missing_ok=True)
 
     # The protected table and its data are unchanged.
     assert _table_exists(temp_database, "audit_events")
@@ -498,11 +544,15 @@ def test_online_listener_rejects_procedural_revision_and_data_survives(
     """
     from app.infrastructure.database import migration_preflight
 
+    # Disable the preflight UP FRONT so it cannot be the gate under test. Every subsequent
+    # `alembic upgrade` — including the one to baseline, whose seed needs a clean run while
+    # the procedural revision already sits in the tree — then relies on the SQLAlchemy
+    # connection listener alone, the true last line of defence.
+    monkeypatch.setattr(migration_preflight, "run_static_preflight", lambda *a, **k: None)
+
     cfg = _cfg(temp_database)
     command.upgrade(cfg, "0001_baseline")
     _seed_protected_row(temp_database)
-
-    monkeypatch.setattr(migration_preflight, "run_static_preflight", lambda *a, **k: None)
 
     with pytest.raises(Exception, match=r"(?i)procedural|forbidden|protected"):
         command.upgrade(cfg, "head")

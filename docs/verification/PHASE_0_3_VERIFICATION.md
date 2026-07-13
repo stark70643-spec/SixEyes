@@ -152,12 +152,16 @@ uv run pytest --cov -m "contract or unit or architecture"
 
 ```bash
 make up
-export SIXEYES_TEST_POSTGRES_ADMIN_URL=postgresql+psycopg://$POSTGRES_USER:$POSTGRES_PASSWORD@localhost:5432/$POSTGRES_DB
+# Admin URL points at the *maintenance* database and is deliberately NON-SIXEYES_ so it
+# never enters the strict runtime profile. The throwaway sixeyes_migtest_* databases are
+# created/dropped from here; the application database is never written.
+export MIGTEST_POSTGRES_ADMIN_URL=postgresql+psycopg://$POSTGRES_USER:$POSTGRES_PASSWORD@localhost:5432/postgres
 make migration-check
 make migration-test
+# When finished:  unset MIGTEST_POSTGRES_ADMIN_URL
 ```
 
-`make migration-test` (13 tests) proves against a real database:
+`make migration-test` (23 integration tests) proves against a real database:
 
 1. `upgrade head` — succeeds; creates **no domain tables**.
 2. `downgrade base` — round-trips.
@@ -179,4 +183,22 @@ touched**.
 
 ### C3. Record the result
 
-Paste the real output of C0–C2 here and Phase 0.3 Rev3 verification is complete.
+**Rev4 F7 live run — 2026-07-13 (PASS).** `make migration-test` → `uv run --extra infra pytest -m
+integration` = **23 passed, exit 0** (16 benign Alembic `path_separator` deprecation warnings). Full
+transcript: [`evidence/f7-live-run-redacted.txt`](evidence/f7-live-run-redacted.txt).
+
+Isolation confirmed against the running Phase 0.2 stack:
+
+```
+SELECT datname FROM pg_database WHERE datname LIKE 'sixeyes_migtest_%';   -- (0 rows)
+SELECT value FROM phase02_persistence_test WHERE id = 1;                  -- persisted
+```
+
+Every throwaway `sixeyes_migtest_*` database was dropped, and the Phase 0.2 application-database
+persistence marker still reads `persisted` — the application database, its data, and the Phase 0.2
+volumes were never modified. The admin URL was supplied only via the shell as
+`MIGTEST_POSTGRES_ADMIN_URL` (non-`SIXEYES_`; never read from `.env`) and unset afterward. This run
+required the Rev4 F2 reflection correction (`26b4653`): without it the guard blocked SQLAlchemy's own
+`has_table` reflection query and no online migration — including production `make migrate` — could run.
+
+Phase 0.3 Rev4 verification is complete. **Phase 0.4 not started.**

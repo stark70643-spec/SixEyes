@@ -181,24 +181,30 @@ and its guardrails.
 - [x] 0.3.9 In-session verification: all modules compile; `alembic.ini` parses and
       declares no URL/credentials; 31 guard + 13 resolver assertions PASS;
       `migration-check` CLI returns 0 (baseline) and 1 (destructive).
-- [~] 0.3.10 **Quality gates — non-live subset GREEN (Rev4 F6); live subset PENDING (F7).**
-      Green from the repository root, all exit 0 (see BUILD_LOG 2026-07-13): `ruff check`,
+- [x] 0.3.10 **Quality gates — non-live subset GREEN (Rev4 F6); live subset GREEN (Rev4 F7).**
+      Non-live, from the repository root, all exit 0 (see BUILD_LOG 2026-07-13): `ruff check`,
       `ruff format --check`, `mypy app migrations` (strict), `lint-imports` (5/5), `uv lock
-      --check`, `uv sync --locked`, `pytest --cov` (717 passed, 11 skipped, 91.86%),
+      --check`, `uv sync --locked`, `pytest --cov` (734 passed, 11 skipped, 91.87%),
       `make migration-check`, offline `alembic history`, and the aggregate `make lint`/`type`/
       `test`. Nonzero exit propagation proven with a planted `drop_table("audit_events")` probe
-      (`make: *** Error 1`). **Still live-PENDING (F7, your environment):** `make migrate`,
-      `make migrate-down`, `make migration-test` — blocked on `SIXEYES_TEST_POSTGRES_ADMIN_URL`.
-      Template: `docs/verification/PHASE_0_3_VERIFICATION.md`.
-- [~] 0.3.14 **Rev4 (third post-audit correction) — IN PROGRESS.** One commit per audit finding
+      (`make: *** Error 1`). **Live (F7): `make migration-test` = 23 passed, exit 0** against the
+      Phase 0.2 PostgreSQL in isolated `sixeyes_migtest_*` throwaways (0 leftover DBs; app-DB
+      persistence marker still `persisted`). Transcript:
+      `docs/verification/evidence/f7-live-run-redacted.txt`. Admin URL supplied only via the shell
+      as `MIGTEST_POSTGRES_ADMIN_URL` (non-`SIXEYES_`), never read from `.env`.
+- [x] 0.3.14 **Rev4 (third post-audit correction) — COMPLETE.** One commit per audit finding
       on `phase-0.3-rev4-fixes`: F0 two-tier protected-table registry + money-policy drift fixes
       (`cd88b1d`); F1 guard rejects in-place mutation of the append-only tier, §8 (`8661712`);
       F2 fail-closed raw-SQL policy — no arbitrary function/cast/operator/CTE/`SET` (`c5ac312`);
       F3 static AST — import allowlist, bind-escape, dynamic-execution, indirection (`cccc179`);
       F4 `alter_column`/`Column` type enforcement — positive money/UTC allowlists, recursive
-      (`68f7992`); F5 integration harness repaired and ready (`24751eb`); **F6 non-live quality
-      gates runnable and green** (this commit). **F7 (live isolated-PostgreSQL round-trip)
-      NOT started — awaits `SIXEYES_TEST_POSTGRES_ADMIN_URL`.** Manual approvals remain enabled.
+      (`68f7992`); F5 integration harness repaired and ready (`24751eb`); F6 non-live quality
+      gates runnable and green (`35b39dd`); **F2 reflection correction** — online guard permits
+      the 9 reviewed read-only `pg_catalog` introspection functions SQLAlchemy emits, dangerous
+      catalog functions still rejected (`26b4653`, surfaced by the F7 live run, which showed the
+      guard would otherwise block every online `alembic upgrade` including production `make
+      migrate`); **F7 live isolated-PostgreSQL verification — 23 passed, exit 0, app DB untouched**
+      (this commit). Manual approvals remain enabled.
 - [x] 0.3.13 **Rev3 (second post-audit correction).** Procedural/dynamic SQL (`DO`,
       `CALL`, `EXECUTE`, functions/procedures/triggers/rules) refused unconditionally;
       raw SQL reduced to a **narrow allowlist** with all schema DDL refused (raw DDL

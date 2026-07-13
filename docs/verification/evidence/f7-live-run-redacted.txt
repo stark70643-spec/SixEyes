@@ -1,0 +1,19 @@
+cd backend && uv run --extra infra pytest -m integration
+============================= test session starts ==============================
+platform darwin -- Python 3.13.14, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/admin/Projects/SixEyes/backend
+configfile: pyproject.toml
+testpaths: app/tests
+plugins: cov-7.1.0, anyio-4.14.1, hypothesis-6.156.6
+collected 745 items / 722 deselected / 23 selected
+
+app/tests/integration/test_migrations_postgres.py ...................... [ 95%]
+.                                                                        [100%]
+
+=============================== warnings summary ===============================
+app/tests/integration/test_migrations_postgres.py: 16 warnings
+  /Users/admin/Projects/SixEyes/backend/.venv/lib/python3.13/site-packages/alembic/config.py:612: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============== 23 passed, 722 deselected, 16 warnings in 2.68s ================
