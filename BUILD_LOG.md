@@ -1275,3 +1275,35 @@ F7 complete: the migration guard is proven end-to-end against real PostgreSQL, i
 protected data surviving and the application database untouched. **All seven Phase 0.3 Rev4 audit
 findings (F1–F7) plus the drift fixes (F0) and the F2 reflection correction are now resolved. Phase 0.4
 not started. Manual approvals remain enabled.**
+
+---
+
+## 2026-07-13 — Phase 0.3 Rev4 artifact close-out
+
+Regenerated `TREE.txt` and `FILE_MANIFEST.json` from the exact deliverable tree and produced the
+cumulative Phase 0.3 Rev4 COMPLETED ZIP. Deliverable boundary matches Rev3 (top-level config/docs +
+`backend/`, `docs/`, `frontend/`, `schemas/`, `tools/`); the frozen authority trees
+(`00_MASTER/`, `22_CLAUDE_HANDOFF/`, `14_DATA_BACKEND/`, `CLAUDE.md`, …) are inputs, not deliverables,
+and are not packaged.
+
+**Manifest:** 80 entries (SHA-256), 81 files including `FILE_MANIFEST.json` (which excludes only
+itself). Every entry verified: exists, size matches, SHA-256 matches; no unlisted deliverable file; no
+excluded artifact present (`.env*`, `.git/`, `backend/.venv/`, `__pycache__`, `.pytest_cache`,
+`.mypy_cache`, `.ruff_cache`, coverage caches, `node_modules`, OS/editor junk, Claude job files, and the
+local-only `docs/verification/evidence/f7-live-run-local.txt`). `backend/uv.lock` SHA-256
+`7e9f5a2a…435c27` — unchanged since Phase 0.2.
+
+**Two packaging decisions (operator-approved):**
+- **`.env.example` excluded** from the deliverable to honor the literal `.env`/`.env.*` exclusion rule.
+  It contains only `CHANGE_ME_local_dev_only` placeholders (no secret) and remains tracked in git
+  (`.gitignore` still force-includes it); it is simply not packaged in the Rev4 artifact. This differs
+  from Rev3, which packaged it.
+- **Secret-reference resolver module now tracked.** `backend/app/infrastructure/secrets/__init__.py`
+  and `resolver.py` are real application code (imported by `migrations/env.py`, 95 % test coverage) but
+  were being ignored by the over-broad `secrets/` line in `.gitignore`, so they were untracked. The
+  `.gitignore` was narrowed with a targeted `!backend/app/infrastructure/secrets/` negation (broad
+  `secrets/` / `credentials/` protection preserved elsewhere), and the two files are now tracked and
+  included in the deliverable (Rev3 had packaged them via a filesystem walk).
+
+Phase 0.3 Rev4 artifact close-out complete; awaiting formal Phase 0.3 acceptance. **Phase 0.4 not
+started. Manual approvals remain enabled.**

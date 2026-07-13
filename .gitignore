@@ -7,6 +7,9 @@
 *.p12
 secrets/
 credentials/
+# The secret-reference RESOLVER is application code (imports only; no secret values) and
+# must be tracked. The broad `secrets/` rule above would otherwise ignore it.
+!backend/app/infrastructure/secrets/
 
 # --- Python ---
 __pycache__/

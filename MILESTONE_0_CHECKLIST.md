@@ -241,6 +241,16 @@ and its guardrails.
 - [x] 0.3.11 `BUILD_LOG.md`, checklist, `TREE.txt`, `FILE_MANIFEST.json`,
       `docs/MIGRATION_POLICY.md`, `docs/ARCHITECTURE_LINKS.md`, verification evidence
       updated; cumulative ZIP delivered. **Phase 0.4 NOT started.**
+- [x] 0.3.15 **Rev4 artifact close-out.** `TREE.txt` + `FILE_MANIFEST.json` regenerated from the
+      exact deliverable tree (80 SHA-256 entries; 81 files incl. the manifest). Verified: single
+      `SixEyes/` root, every entry exists with matching size + SHA-256, no unlisted deliverable file,
+      no excluded artifact present (`.env*`, `.git/`, `.venv/`, all caches, `node_modules`, OS junk,
+      Claude job files, local-only `f7-live-run-local.txt`), `backend/uv.lock` unchanged
+      (`7e9f5a2a…435c27`). `.env.example` deliberately excluded from the deliverable per the literal
+      `.env.*` rule (still tracked in git). The secret-reference resolver module
+      (`backend/app/infrastructure/secrets/{__init__,resolver}.py`) — real code that the over-broad
+      `secrets/` gitignore rule had left untracked — is now tracked and packaged. Cumulative Phase 0.3
+      Rev4 COMPLETED ZIP produced. **Phase 0.4 NOT started.**
 
 ## Phase 0.4 — Test harness and architecture guards  *(not started)*
 

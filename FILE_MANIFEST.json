@@ -1,29 +1,36 @@
 {
-  "artifact": "SixEyes Milestone 0 \u2014 Phase 0.3 Rev3 (second post-audit correction) DELIVERED",
+  "artifact": "SixEyes Milestone 0 — Phase 0.3 Rev4 (third post-audit correction) COMPLETED",
   "root": "SixEyes/",
-  "status": "Phases 0.1 and 0.2 COMPLETE and ACCEPTED. Phase 0.3 Rev3 DELIVERED, awaiting verification. Phase 0.4 NOT started.",
-  "generated_note": "FILE_MANIFEST.json enumerates every archived file except itself.",
+  "status": "Phases 0.1 and 0.2 COMPLETE and ACCEPTED. Phase 0.3 Rev4 COMPLETED: all audit findings F0-F7 resolved, including live isolated-PostgreSQL verification. Phase 0.4 NOT started.",
+  "generated_note": "FILE_MANIFEST.json enumerates every deliverable file except itself.",
   "manifest_entry_count": 80,
   "total_files_including_manifest": 81,
   "checksum_algorithm": "SHA-256",
   "excludes_from_entries": [
     "FILE_MANIFEST.json"
   ],
+  "deliverable_exclusions": {
+    "note": "The deliverable tree excludes .env and .env.* (including .env.example, per the Rev4 close-out exclusion rules), .git/, backend/.venv/, all Python/type/lint/test/coverage caches, node_modules, OS/editor junk, the local-only docs/verification/evidence/f7-live-run-local.txt, and Claude job/temporary files.",
+    "env_example_excluded": true
+  },
   "lockfile": {
     "path": "backend/uv.lock",
     "sha256": "7e9f5a2a81791e8c19ed6298bdfa9575bc619649edc8ca221b33c8dddf435c27",
     "unmodified_since_phase_0_2": true,
-    "note": "No dependency added in Rev3. Guard remains pure-stdlib."
+    "note": "No dependency added in Rev4. Migration guard remains pure-stdlib."
   },
-  "phase_0_3_rev3": {
-    "audit_response": "all 8 findings addressed; no ACR required",
-    "procedural_sql": "DO/CALL/EXECUTE/PERFORM/CREATE|ALTER FUNCTION|PROCEDURE|TRIGGER|RULE refused unconditionally, bodies never parsed",
-    "raw_sql": "narrow allowlist (SELECT/WITH/INSERT/UPDATE/DELETE/CREATE|DROP INDEX/COMMENT/ANALYZE/SET); all schema DDL refused",
-    "offline": "private io.StringIO buffer; complete SQL validated BEFORE writing to destination; nothing emitted on failure",
-    "listener_wiring": "guard + preflight moved to importable modules; test spies on guard during a real alembic upgrade to prove env.py registered it",
-    "sandbox_tests": "188 passed, 0 failed (3 require real SQLAlchemy MetaData: reported not-run, not passed)",
-    "known_gap": "ruff format --check NOT executed in sandbox (ruff not installable offline); run `uv run ruff format .` once and commit",
-    "pending_user_env": "ruff, ruff format, mypy, import-linter, pytest --cov, live PostgreSQL (13 integration tests)"
+  "phase_0_3_rev4": {
+    "audit_response": "all findings F0-F7 addressed; no ACR required",
+    "F0": "two-tier protected-table registry (16 destruction-protected / 13 append-only) + money-policy drift removed",
+    "F1": "guard rejects in-place UPDATE/MERGE/ON CONFLICT DO UPDATE/COPY on append-only tables (SIXEYES-DATA-DB-001 §8)",
+    "F2": "fail-closed raw-SQL policy: positive function allowlist, narrow templates, no arbitrary cast/operator/CTE/SET",
+    "F2_reflection_correction": "online listener additionally permits 9 reviewed read-only pg_catalog introspection functions SQLAlchemy emits, so real alembic upgrade works; destructive catalog functions still rejected",
+    "F3": "static AST: import allowlist, bind-escape, dynamic-execution and indirection rejected",
+    "F4": "alter_column/Column type enforcement: positive money (§7) and UTC (§6) allowlists, recursive, fail-closed on unresolved",
+    "F5": "integration harness repaired (dead helper removed, complete env, guaranteed throwaway-DB cleanup)",
+    "F6": "every non-live quality gate runnable and green from the repository root; nonzero exit propagation proven",
+    "F7": "live isolated-PostgreSQL verification: 23 integration tests passed against real PostgreSQL in disposable sixeyes_migtest_* databases; 0 leftover throwaways; application database and persistence marker untouched",
+    "evidence": "docs/verification/evidence/f7-live-run-redacted.txt (redacted; no credentials)"
   },
   "tracked_beyond_milestone_0": [
     "Extend protected_tables.py with the funded-rule version-history table when the Accounts schema defines it (name deliberately NOT invented)."
@@ -36,14 +43,9 @@
       "sha256": "c2399dca25bd93d988b0239198b62a48efa80d7bdec258db84208bd3380f931f"
     },
     {
-      "path": ".env.example",
-      "size_bytes": 2835,
-      "sha256": "ad65874b391145e9a2651c73cd3a2e1e2b9c46ff4b7700d721d65839c212cb88"
-    },
-    {
       "path": ".gitignore",
-      "size_bytes": 562,
-      "sha256": "a1d298678a433b959493ffe87c881a13310cbdf4da1da8641d77dedee61b0dda"
+      "size_bytes": 766,
+      "sha256": "b08a2af74949e2eb95784796494b7e9ed529048d88227e01d9ed6ceb6c204a96"
     },
     {
       "path": ".pre-commit-config.yaml",
@@ -52,8 +54,8 @@
     },
     {
       "path": "BUILD_LOG.md",
-      "size_bytes": 55975,
-      "sha256": "69d2d8f1f68b3f7b91f2a84164b6faaa39eb45e4f03e3e5448f1dc63b2c7cb22"
+      "size_bytes": 72002,
+      "sha256": "1517278246cf1b6180d181d23881c39150397ff42d26dd6ad135d95b5c862fad"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -62,13 +64,13 @@
     },
     {
       "path": "MILESTONE_0_CHECKLIST.md",
-      "size_bytes": 20618,
-      "sha256": "1f68e82f72caa5f470c7c5977f2cf2160ac46719f2ca80d938f14dd77b841d6f"
+      "size_bytes": 23460,
+      "sha256": "c8e13763ce4d5c198fd9a0947dd60a773d80f069641a4c03a7202093fc79b41c"
     },
     {
       "path": "Makefile",
-      "size_bytes": 3242,
-      "sha256": "14344f0a8af8ad228e9b3a7c3436ec5051453fd1a7552516d95f827d17e7c775"
+      "size_bytes": 4440,
+      "sha256": "49af8d5187d10e1f4dc4098bc13eeb68066cf6b62a3235e09fe83d0ea546dde0"
     },
     {
       "path": "README.md",
@@ -77,8 +79,8 @@
     },
     {
       "path": "TREE.txt",
-      "size_bytes": 4321,
-      "sha256": "e089a453a9df5529cb8d8f2f467c1216237a403631b7aa12c75477c1077aaacb"
+      "size_bytes": 4351,
+      "sha256": "f870e05841aeb5bd12c3f1f806c396a1b5624f03835161aa8e7a40bc063645cd"
     },
     {
       "path": "backend/alembic.ini",
@@ -157,18 +159,18 @@
     },
     {
       "path": "backend/app/infrastructure/database/column_policy.py",
-      "size_bytes": 2769,
-      "sha256": "7a226d3feb124212c780397ea0b5367e9d51e7b52e1e70298a9586fba356ee94"
+      "size_bytes": 3014,
+      "sha256": "9f69ae1d8eadab56a776982f0a3fca4756cc9fba38bb99cfb0880c572b78fa90"
     },
     {
       "path": "backend/app/infrastructure/database/migration_guard.py",
-      "size_bytes": 25909,
-      "sha256": "c4a81f6538598ce4809e9a4048919afc70365921db381d570a3875cba72bd506"
+      "size_bytes": 48612,
+      "sha256": "152948a8f3495c41fcd0a0e213672ffbba285cfc55c3eda7d84dff483e8dd49c"
     },
     {
       "path": "backend/app/infrastructure/database/migration_policy.py",
-      "size_bytes": 19918,
-      "sha256": "71e7452af871d7603e5268a6f373d5a41ee2b2d383433aa10158eba8ec433eaa"
+      "size_bytes": 45592,
+      "sha256": "9a7569232678aac9acbaac17873b61aa914a54e115b41aa007679727da2099bb"
     },
     {
       "path": "backend/app/infrastructure/database/migration_preflight.py",
@@ -177,13 +179,13 @@
     },
     {
       "path": "backend/app/infrastructure/database/naming.py",
-      "size_bytes": 1370,
-      "sha256": "5b0ac972af683f564a38f035204a2fdcf01ed3957e060a0f82de7be4f27a64c9"
+      "size_bytes": 1278,
+      "sha256": "d10e9c6791854c62e9fb00138cec05a14a656fb87652186fac9fef7fe92c9507"
     },
     {
       "path": "backend/app/infrastructure/database/protected_tables.py",
-      "size_bytes": 5142,
-      "sha256": "c40aa20f95e0fb9c3f12c994f2366e4b552f37ed1ba702c2a84aab9118c846eb"
+      "size_bytes": 9698,
+      "sha256": "e7958182b5fd02f6379e99dd234a1aeff0b454dd6be9951f7a1a6cd7bd925300"
     },
     {
       "path": "backend/app/infrastructure/secrets/__init__.py",
@@ -247,8 +249,8 @@
     },
     {
       "path": "backend/app/tests/integration/test_migrations_postgres.py",
-      "size_bytes": 17236,
-      "sha256": "48de86864f3d4244c895c45a5af228e6d2f868bc3887b74d01d7c0d953f2f951"
+      "size_bytes": 25951,
+      "sha256": "77faee69cef6efd9a5759f99fb37a9fad8762f5530489eee7eeb7054fd4f77b3"
     },
     {
       "path": "backend/app/tests/unit/__init__.py",
@@ -282,18 +284,18 @@
     },
     {
       "path": "backend/app/tests/unit/test_migration_guard.py",
-      "size_bytes": 10279,
-      "sha256": "46e1b39ab66a5aea6ac7c96615d564e43f1be677f50d567d64100a86cab33c56"
+      "size_bytes": 18763,
+      "sha256": "c04c6af693e8a0e9630868a0bfcfb5f911b913ee8763f9ef779875e2b38151b4"
     },
     {
       "path": "backend/app/tests/unit/test_migration_policy.py",
-      "size_bytes": 14495,
-      "sha256": "afaf58c7e68e40a645e463464094e20182846e3734f359a526b7e188ff7e84ed"
+      "size_bytes": 30650,
+      "sha256": "e9213247e0ca9b5c62d8f08f772ec435942abd34d56a51b1fbc1324821fa1ca7"
     },
     {
       "path": "backend/app/tests/unit/test_migration_rawsql_policy.py",
-      "size_bytes": 6548,
-      "sha256": "c5f82435423b6398ae33306dc0836ea9dc0821f27539f2f2ca80ebfa887830f3"
+      "size_bytes": 14520,
+      "sha256": "8b4a091a8eba0ee88c94dc6891c2e67cd930c12f47913d7ab41a13da5dd3d8b0"
     },
     {
       "path": "backend/app/tests/unit/test_references.py",
@@ -347,8 +349,8 @@
     },
     {
       "path": "docs/MIGRATION_POLICY.md",
-      "size_bytes": 20757,
-      "sha256": "db1d5352191eab2bbf13e171c7cb30a7f109e46e13cf8d2a01e786095f637eae"
+      "size_bytes": 20893,
+      "sha256": "57d478137f3fe2ad4e8a725886576da4f38d8c0f5b78c029c7dde1733db7e6cc"
     },
     {
       "path": "docs/adr/0001-milestone-0-foundation-decisions.md",
@@ -367,8 +369,13 @@
     },
     {
       "path": "docs/verification/PHASE_0_3_VERIFICATION.md",
-      "size_bytes": 9193,
-      "sha256": "ca2a22ee0f6806b6a66e1ac4835715b06611862e1675e35619267fe8a0373ddf"
+      "size_bytes": 10598,
+      "sha256": "f7718948be87e29f9a8f58e9060f18311b25862bc968f62504b599d65539ad96"
+    },
+    {
+      "path": "docs/verification/evidence/f7-live-run-redacted.txt",
+      "size_bytes": 1184,
+      "sha256": "aacfe795efe7bd24ad2517bbe6d8726732288959e2cdb4c51bf90ae513114ec4"
     },
     {
       "path": "docs/verification/evidence/phase02-compose-ps-after-restart.txt",
