@@ -1307,3 +1307,131 @@ local-only `docs/verification/evidence/f7-live-run-local.txt`). `backend/uv.lock
 
 Phase 0.3 Rev4 artifact close-out complete; awaiting formal Phase 0.3 acceptance. **Phase 0.4 not
 started. Manual approvals remain enabled.**
+
+---
+
+### DECISION D-9 — Non-execution guard policy (approved: Phase 0.4, this instruction)
+
+**Context.** `PROJECT_CONSTITUTION §2` (Permanent non-execution boundary) is a
+constitutional prohibition, but the frozen architecture nowhere states *how* to enforce
+it in code. Phase 0.4 task 0.4.3 requires an executable guard, so the enforcement policy
+below is an **engineering decision, not frozen authority**, and is recorded here so it is
+auditable rather than buried in a test file. Implemented by
+`backend/app/tests/architecture/test_non_execution_boundary.py`.
+
+**Scope limit (honest).** Milestone 0 has no Signal type, no Trade type and no broker
+adapter — no execution surface exists. The guard therefore proves **absence of
+capability** and **prevents introduction**; it cannot prove behavioural compliance. The
+behavioural guards (`MASTER_ACCEPTANCE_MATRIX`: "Non-ACTIVE Signals never show TAKE
+TRADE", "Runtime states cannot auto-close Trades") belong to Milestones 7/9.
+Per `CLAUDE_DEFINITION_OF_DONE`, a passing unit test alone is not completion.
+
+#### D-9.1 Identifier policy — automatic versus manual
+
+§2 forbids several actions **only when performed automatically**. It does not forbid
+closing a Trade; it forbids closing a Trade *automatically*. Milestone 9 (Manual Trade
+Management) exists precisely to close trades, move stops, change targets and modify
+positions **under explicit human authorization** (§7).
+
+- **Banned outright** (execution-facing under any authorization — SixEyes may never place
+  or route an order at all): `place_order`, `route_order`, `send_order`, `submit_order`,
+  `submit_exchange_message`.
+- **Banned in `auto_` form only**: `auto_confirm_trade`, `auto_modify_position`,
+  `auto_add_to_position`, `auto_move_stop`, `auto_change_target`, `auto_close_trade`,
+  `auto_close_position`, `auto_close`; plus `auto_promote` (§12, "silently promote
+  research changes to production").
+- **Explicitly left permitted**: `close_trade`, `close_position`, `modify_position`,
+  `add_to_position`, `move_stop`, `change_target`, `confirm_trade`, `create_order`
+  (constructing a record is not placing an order), `record_fill`. A regression test
+  asserts these stay permitted, so a future maintainer cannot "tighten" the guard into
+  prohibiting the architecture the product is built to deliver.
+
+Every banned identifier is keyed to the clause that forbids it, and a test asserts the
+clause still exists verbatim in the frozen text (§2 *and* §12) — so the guard and the
+constitution cannot drift apart together.
+
+#### D-9.2 Reflective lookup and alias handling
+
+Reflection is not an escape hatch. The scan resolves `getattr` / `setattr` / `delattr`
+and the `__getattribute__` / `__getattr__` / `__setattr__` / `__delattr__` dunders,
+reading **only the attribute-name argument position** (index 1 for the builtins, index 0
+for the dunders) — so a forbidden-looking string in a `getattr` *default* is not a false
+positive. Aliases are tracked to a fixed point: `g = getattr`, `from builtins import
+getattr as g`, `import builtins as b; b.getattr`, `g = b.getattr`, `AnnAssign`
+(`g: object = getattr`), and chains.
+
+Module aliases are derived **only from real `Import` nodes**. A local variable named
+`builtins` or `importlib` is not the module.
+
+Subscripts are read as name resolutions **only on a genuine dynamic namespace**
+(`globals()`, `locals()`, `vars()`, `__builtins__`, `<builtins|importlib>.__dict__`). An
+ordinary mapping lookup — `config["eval"]`, `registry["import_module"]` — is data access
+and is deliberately benign. A guard that cries wolf is a guard that gets switched off.
+
+#### D-9.3 Dynamic import and dynamic code are refused, not parsed
+
+`__import__`, `importlib.import_module`, `eval`, `exec` and `compile` are rejected in
+`backend/app/**` production code, including every reflective route to them
+(`getattr(importlib, "import_module")`, `importlib.__dict__["import_module"]`,
+`globals()["__import__"]`, `__builtins__["__import__"]`), aliased and annotated forms, and
+values assigned then called (`h = registry["import_module"]; h(...)`).
+
+**Why refuse rather than inspect:** a static import allowlist is worthless if
+`__import__("ib_insync")` walks past it — the module name is constructed at run time, so
+no static analysis can establish what will load. This is the same conclusion
+`migration_guard.py` reached for procedural SQL: partially parsing a construct that builds
+its target at run time rebuilds the losing shape. Production has no approved
+dynamic-plugin requirement; when one is approved it arrives with its own reviewed,
+bounded loader. A locally-defined `def import_module(...)` is an ordinary function and is
+not affected.
+
+#### D-9.4 Declared-distribution allowlist (not a broker-SDK denylist)
+
+**A denylist of broker SDKs was designed, then rejected as unsound.** No broker SDK is
+execution-only: `ib_insync`, `ibapi`, `ccxt`, `alpaca-py`, `python-binance`, `schwab-py`,
+`tastytrade`, `oandapyV20`, `MetaTrader5`, `robin-stocks` and `tradovate` every one ship
+market data *and* order entry, because that is what a broker API is. Banning them by name
+would prohibit read-only integrations the frozen tree explicitly permits
+(`CLAUDE_BUILD_HANDOFF`: "Broker integrations remain read-only"; Rithmic and dxFeed are
+**approved data providers** — GAP-004 / GAP-005), while still missing any SDK absent from
+the list. Under the capability rule the denylist is provably empty — i.e. vacuous.
+
+**Inverted to an allowlist.** Every distribution declared in `pyproject.toml` (runtime,
+extras and dev) must appear in a reviewed, pinned set. **Any new dependency — broker SDK
+or not — fails the gate until a human reviews it against §2.** This catches every
+order-routing SDK, present and future, with no dual-use classification and no invented
+package taxonomy. A companion test asserts the allowlist never grows *beyond* what is
+declared, so it cannot silently pre-approve an unused package.
+
+This is the control `import-linter` structurally cannot provide: its vendor-SDK contract
+is **vacuous while those packages are uninstalled** (no import-graph edge exists to
+break), and a declared-but-not-yet-imported dependency has no edge at all.
+
+#### D-9.5 Production import-root mapping (separate from D-9.4)
+
+A second, stricter control governs what `backend/app/**` may *import*. Each permitted
+import root is **mapped to the reviewed distribution that provides it**
+(`pydantic_settings` → `pydantic-settings`, etc.), and tests assert every mapped
+distribution is both allowlisted and actually declared. The mapping — rather than a second
+free-standing set — is what stops the two controls drifting apart.
+
+Deriving the import allowlist *from* the distribution allowlist would have been a real
+defect: it would silently permit `import pytest`, `import hypothesis` or `import mypy`
+inside a production module. Dev tooling is an approved **dependency** and a forbidden
+production **import**; a regression test proves this separation.
+
+`botocore` is **not** authorised: it is a distribution separate from `boto3`, is not
+declared, and no production module imports it (verified by scanning `backend/app/**`).
+Authorising it would sanction reliance on an undeclared transitive dependency.
+
+#### D-9.6 Execution ID-prefix rule (narrow)
+
+`ID_PREFIXES` may not issue `ORD`, `ORDER`, `EXEC`, `EXE`, `ROUTE` or `ROUT`.
+Deliberately narrow: **`FILL` is not forbidden** — a Fill is a *recorded* outcome of a
+manually confirmed Trade (§7) — and `RT` (Runtime state) is legitimately issuable. A test
+asserts `TRD` and `FILL` remain permitted.
+
+**Honors:** `SIXEYES-CONSTITUTION-003 §2`, `§7`, `§12`; `SIXEYES-V3-FREEZE-RC1`
+("No order routing", "No automated execution", "No automatic Trade closing", "No automatic
+Strategy promotion"); `CLAUDE_DO_NOT_INVENT`; `CLAUDE_BUILD_HANDOFF` ("Broker integrations
+remain read-only"). **No dependency added; `backend/uv.lock` unchanged.**
