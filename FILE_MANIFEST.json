@@ -1,39 +1,42 @@
 {
-  "artifact": "SixEyes Milestone 0 — Phase 0.3 Rev4 (third post-audit correction) COMPLETED",
+  "artifact": "SixEyes Milestone 0 — Phase 0.4 PARTIAL (test harness and architecture guards)",
   "root": "SixEyes/",
-  "status": "Phases 0.1 and 0.2 COMPLETE and ACCEPTED. Phase 0.3 Rev4 COMPLETED: all audit findings F0-F7 resolved, including live isolated-PostgreSQL verification. Phase 0.4 NOT started.",
+  "status": "Phases 0.1-0.3 COMPLETE and ACCEPTED. Phase 0.4 PARTIAL / BLOCKED — 0.4.4 (contract/JSON-Schema parity) is UNRESOLVED and remains [~]. This artifact is NOT accepted, NOT certified, NOT complete, and NOT release-ready. No Phase 0.4 acceptance tag exists. Phase 0.5 NOT started.",
   "generated_note": "FILE_MANIFEST.json enumerates every deliverable file except itself.",
-  "manifest_entry_count": 80,
-  "total_files_including_manifest": 81,
+  "manifest_entry_count": 88,
+  "total_files_including_manifest": 89,
   "checksum_algorithm": "SHA-256",
   "excludes_from_entries": [
     "FILE_MANIFEST.json"
   ],
   "deliverable_exclusions": {
-    "note": "The deliverable tree excludes .env and .env.* (including .env.example, per the Rev4 close-out exclusion rules), .git/, backend/.venv/, all Python/type/lint/test/coverage caches, node_modules, OS/editor junk, the local-only docs/verification/evidence/f7-live-run-local.txt, and Claude job/temporary files.",
-    "env_example_excluded": true
+    "note": "Excluded: .env and .env.* (including .env.example); CLAUDE.md and the frozen authority trees (00_MASTER/, 22_CLAUDE_HANDOFF/, 14_DATA_BACKEND/, 17_TESTS_CERTIFICATION/, ...) which are INPUTS not deliverables; .git/; backend/.venv/; all Python/type/lint/test caches; coverage artifacts; node_modules; OS/editor junk; probe/temporary files; and the local-only docs/verification/evidence/f7-live-run-local.txt.",
+    "env_example_excluded": true,
+    "f7_local_evidence_excluded": true
   },
   "lockfile": {
     "path": "backend/uv.lock",
     "sha256": "7e9f5a2a81791e8c19ed6298bdfa9575bc619649edc8ca221b33c8dddf435c27",
     "unmodified_since_phase_0_2": true,
-    "note": "No dependency added in Rev4. Migration guard remains pure-stdlib."
+    "note": "No dependency added in Phase 0.4."
   },
-  "phase_0_3_rev4": {
-    "audit_response": "all findings F0-F7 addressed; no ACR required",
-    "F0": "two-tier protected-table registry (16 destruction-protected / 13 append-only) + money-policy drift removed",
-    "F1": "guard rejects in-place UPDATE/MERGE/ON CONFLICT DO UPDATE/COPY on append-only tables (SIXEYES-DATA-DB-001 §8)",
-    "F2": "fail-closed raw-SQL policy: positive function allowlist, narrow templates, no arbitrary cast/operator/CTE/SET",
-    "F2_reflection_correction": "online listener additionally permits 9 reviewed read-only pg_catalog introspection functions SQLAlchemy emits, so real alembic upgrade works; destructive catalog functions still rejected",
-    "F3": "static AST: import allowlist, bind-escape, dynamic-execution and indirection rejected",
-    "F4": "alter_column/Column type enforcement: positive money (§7) and UTC (§6) allowlists, recursive, fail-closed on unresolved",
-    "F5": "integration harness repaired (dead helper removed, complete env, guaranteed throwaway-DB cleanup)",
-    "F6": "every non-live quality gate runnable and green from the repository root; nonzero exit propagation proven",
-    "F7": "live isolated-PostgreSQL verification: 23 integration tests passed against real PostgreSQL in disposable sixeyes_migtest_* databases; 0 leftover throwaways; application database and persistence marker untouched",
-    "evidence": "docs/verification/evidence/f7-live-run-redacted.txt (redacted; no credentials)"
+  "phase_0_4": {
+    "status": "PARTIAL / BLOCKED — 0.4.4 unresolved",
+    "0.4.1": "[x] pytest layout, fixtures, coverage floor 60 -> 90 (DECISION D-8)",
+    "0.4.2": "[x] import-linter: 5 -> 7 contracts kept, 0 broken (layers + api/infrastructure)",
+    "0.4.3": "[x] non-execution guard, MILESTONE-0 SCOPE ONLY (DECISION D-9): absence of capability proven; behavioural guards belong to Milestones 7/9",
+    "0.4.4": "[~] PARTIAL / BLOCKED — property-name, required-field, unknown-field-rejection and type/constraint parity cannot be proven without a typed Python contract for the six research_identity fields. None exists. Deliberately NOT faked.",
+    "0.4.5": "[x] tests for adopted deterministic helpers; coverage 91.87% -> 93.33%",
+    "0.4.6": "[x] make test: 899 passed, 12 skipped, 93.33%, fail_under=90 reached, exit 0",
+    "unblock_condition_0_4_4": "A genuine canonical typed Python contract representing all six research_identity fields (genome_id, campaign_id, generation_id, genome_record_id, campaign_record_id, generation_record_id) supporting ALL FOUR blockers. Adopted in its authorized phase (contract adoption, Milestone 2+ — NOT Phase 0.4).",
+    "acceptance_tag": "NONE — Phase 0.4 is not accepted",
+    "evidence": "docs/verification/PHASE_0_4_VERIFICATION.md"
   },
   "tracked_beyond_milestone_0": [
-    "Extend protected_tables.py with the funded-rule version-history table when the Accounts schema defines it (name deliberately NOT invented)."
+    "Extend protected_tables.py with the funded-rule version-history table when the Accounts schema defines it (name deliberately NOT invented).",
+    "Close 0.4.4's four blocked parity properties when a typed Python contract for research_identity is adopted (Milestone 2+).",
+    "Place app.models / app.schemas / app.repositories / app.workers in the import-linter layer order when the owning milestone defines their contents (empty today; ordering them now would invent architecture).",
+    "Add an import-linter `independence` contract for domain subpackages once a second domain exists (a one-module independence contract proves nothing)."
   ],
   "open_acrs": "none",
   "files": [
@@ -54,8 +57,8 @@
     },
     {
       "path": "BUILD_LOG.md",
-      "size_bytes": 72002,
-      "sha256": "1517278246cf1b6180d181d23881c39150397ff42d26dd6ad135d95b5c862fad"
+      "size_bytes": 92297,
+      "sha256": "de02fe8eb763020a6523c8c0e5e3a6dedb6ce627a569c59d3ef7aba1264a0fed"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -64,13 +67,13 @@
     },
     {
       "path": "MILESTONE_0_CHECKLIST.md",
-      "size_bytes": 23460,
-      "sha256": "c8e13763ce4d5c198fd9a0947dd60a773d80f069641a4c03a7202093fc79b41c"
+      "size_bytes": 34393,
+      "sha256": "0e0dfd89ff55eb9bad4a68efab13d6dc2015c5f7e433c7798ed8a00e8c7a7975"
     },
     {
       "path": "Makefile",
-      "size_bytes": 4440,
-      "sha256": "49af8d5187d10e1f4dc4098bc13eeb68066cf6b62a3235e09fe83d0ea546dde0"
+      "size_bytes": 5775,
+      "sha256": "41c0f8283d5ca3a928d6585dbbed9abc70af5f3702743be3e11f82c460668459"
     },
     {
       "path": "README.md",
@@ -79,8 +82,8 @@
     },
     {
       "path": "TREE.txt",
-      "size_bytes": 4351,
-      "sha256": "f870e05841aeb5bd12c3f1f806c396a1b5624f03835161aa8e7a40bc063645cd"
+      "size_bytes": 4786,
+      "sha256": "7fb84cc2122b313057ad6db4604b8544344cbb9329e484c59585bc52ef2ca79c"
     },
     {
       "path": "backend/alembic.ini",
@@ -228,9 +231,29 @@
       "sha256": "2d8a7a9dd6c061f429bb4ca214cc2a9335e64221211505ea7e6f999b2f1e95cf"
     },
     {
+      "path": "backend/app/tests/architecture/test_layer_boundaries.py",
+      "size_bytes": 15010,
+      "sha256": "5b59d515817ee7ebaed5c05da8f9cc998cbffaced5c28b1709804b7e3c474ce7"
+    },
+    {
+      "path": "backend/app/tests/architecture/test_non_execution_boundary.py",
+      "size_bytes": 39074,
+      "sha256": "985f16f217d7cbbcb9daa8a1bc11818a03671fa19e3d9010057b182b296af84e"
+    },
+    {
       "path": "backend/app/tests/architecture/test_research_id_guards.py",
       "size_bytes": 1705,
       "sha256": "e8c9bc6237cbfad1167f5924587cefb29d70e82f64e4969edc1f51a72b101c36"
+    },
+    {
+      "path": "backend/app/tests/architecture/test_test_taxonomy.py",
+      "size_bytes": 8707,
+      "sha256": "b63625de48407e03d68f4b1c2578fa19bae1f1da2b7e76be910413da006a2785"
+    },
+    {
+      "path": "backend/app/tests/conftest.py",
+      "size_bytes": 1387,
+      "sha256": "3bdd87e975aba3be3f1ebcd4efde0a26ab9988a72ca1d42461878ffaabb85921"
     },
     {
       "path": "backend/app/tests/contract/__init__.py",
@@ -241,6 +264,11 @@
       "path": "backend/app/tests/contract/test_research_identity_schema_parity.py",
       "size_bytes": 3350,
       "sha256": "98c4875ae96fcd538c6cd722cf1247e1a7375e0e33af1c0fefacd41e8855b4fc"
+    },
+    {
+      "path": "backend/app/tests/contract/test_schema_parity.py",
+      "size_bytes": 21687,
+      "sha256": "659e894991e985eac7b73df2c327b4153a2f6ba90b518c8b1262c5a222fbeb3b"
     },
     {
       "path": "backend/app/tests/integration/__init__.py",
@@ -259,13 +287,13 @@
     },
     {
       "path": "backend/app/tests/unit/test_clock.py",
-      "size_bytes": 1489,
-      "sha256": "33a40c9a3eba8e37cf6ef4506f08328e230defe21275f1f4db27e907cba58a64"
+      "size_bytes": 4955,
+      "sha256": "da28a4248337a2cfa9bf3fa8ef7de1010f6eabf9c6f69eac818ddedbe8d99054"
     },
     {
       "path": "backend/app/tests/unit/test_config.py",
-      "size_bytes": 4178,
-      "sha256": "151ae5322fe40d86ffccb98931086fdcf81ac5523d94658790fb5e28e65df679"
+      "size_bytes": 7611,
+      "sha256": "5f79c3bd1c1f8a3a261f4cbb3ff77ff8e4d25610eaf4dbc265d60391cc16872b"
     },
     {
       "path": "backend/app/tests/unit/test_env_keys.py",
@@ -273,9 +301,14 @@
       "sha256": "d588f1dd3e0508c15f9e1d87a3f3883344a5626623ac348ef41a7d4af6a29dea"
     },
     {
+      "path": "backend/app/tests/unit/test_errors.py",
+      "size_bytes": 2836,
+      "sha256": "2193f99000439a3d00a445b5e5937d23e4e5e660065c89cc9f8a88042fad4049"
+    },
+    {
       "path": "backend/app/tests/unit/test_ids.py",
-      "size_bytes": 3375,
-      "sha256": "d68b14b51e1968ed29b8b856a1f488bc6370bc0e8107b23ded25186368595e31"
+      "size_bytes": 8933,
+      "sha256": "b106eaed576ad1b203f5e76e267d4931881b7b675e5e3c0a4abf415df92c3d66"
     },
     {
       "path": "backend/app/tests/unit/test_migration_config.py",
@@ -291,6 +324,11 @@
       "path": "backend/app/tests/unit/test_migration_policy.py",
       "size_bytes": 30650,
       "sha256": "e9213247e0ca9b5c62d8f08f772ec435942abd34d56a51b1fbc1324821fa1ca7"
+    },
+    {
+      "path": "backend/app/tests/unit/test_migration_preflight.py",
+      "size_bytes": 5470,
+      "sha256": "3b01620a9c825b91c612b765bb275c5aec9720ba58714287835f067d8f458af8"
     },
     {
       "path": "backend/app/tests/unit/test_migration_rawsql_policy.py",
@@ -329,8 +367,8 @@
     },
     {
       "path": "backend/pyproject.toml",
-      "size_bytes": 4969,
-      "sha256": "51657eae439cd89d60a3b2d8b702ca48d15395a4f8b76731004fbde7934bc6e5"
+      "size_bytes": 7889,
+      "sha256": "3a15e4309b384486332e10a3dcc645386edf4d3139bab7c986a60f6aaa8c70f9"
     },
     {
       "path": "backend/uv.lock",
@@ -344,8 +382,8 @@
     },
     {
       "path": "docs/ARCHITECTURE_LINKS.md",
-      "size_bytes": 3419,
-      "sha256": "0cc109e70cbb8a542cb747c05ccc5669be3795d33b123ca40ffa7a6da7d5129a"
+      "size_bytes": 5753,
+      "sha256": "1ba926cee8ef3c3c2f09e88db058ed91ada42f4d743360b643ae3e1150c0e6e8"
     },
     {
       "path": "docs/MIGRATION_POLICY.md",
@@ -371,6 +409,11 @@
       "path": "docs/verification/PHASE_0_3_VERIFICATION.md",
       "size_bytes": 10598,
       "sha256": "f7718948be87e29f9a8f58e9060f18311b25862bc968f62504b599d65539ad96"
+    },
+    {
+      "path": "docs/verification/PHASE_0_4_VERIFICATION.md",
+      "size_bytes": 13210,
+      "sha256": "6691977702ccb588e3c960e7513a1733f916a4ffd44cb00139fff0cf79dcd523"
     },
     {
       "path": "docs/verification/evidence/f7-live-run-redacted.txt",

@@ -35,6 +35,43 @@ Top authority is the Frozen RC1 architecture and
 (`SIXEYES-V3-FREEZE-RC1`). This mapping records conformance; it never overrides the
 architecture. Later milestones extend this table as their modules are built.
 
+## Test-taxonomy divergence (A-7)
+
+**This is documentation repair, not a new architecture ruling.** The divergence below was
+already accepted and shipped in Phase 0.4 C4 (`63844cf`); the guard test asserts it is
+recorded here, and it was not. This section makes that accepted statement true. No test,
+marker, directory name, or test behaviour is changed by adding it.
+
+Two test taxonomies exist, and they deliberately differ:
+
+| | Categories |
+|---|---|
+| **Backend implementation** — `backend/app/tests/` | `unit` · `integration` · `contract` · `architecture` |
+| **Frozen RC1** — `17_TESTS_CERTIFICATION/` | `unit` · `integration` · `security` · `performance` · `replay` · `chaos` |
+
+**Why they differ.** The frozen tree is a *certification* taxonomy: it groups tests by the
+qualities a release must be certified against. The backend tree is an *execution* taxonomy:
+its four categories are pytest **markers**, and the markers are what the quality gates select
+on. `contract` and `architecture` are local execution categories with no frozen counterpart —
+the frozen tree stores its contract tests physically inside `unit/` (e.g.
+`17_TESTS_CERTIFICATION/unit/test_core_contracts.py`), which is fine for certification but
+useless for a gate that needs to select them.
+
+**Which source is authoritative for which purpose.**
+
+- `backend/pyproject.toml` `[tool.pytest.ini_options] markers` is authoritative for **what
+  the gates run**. `--strict-markers` is on, so an unregistered marker is a hard error.
+- The frozen `17_TESTS_CERTIFICATION/` taxonomy remains authoritative for **what must
+  eventually be certified**. `CLAUDE_BUILD_HANDOFF`'s deliverable standard still requires
+  security and replay tests from the milestones that own those behaviours; the absence of
+  `security/`, `performance/`, `replay/` and `chaos/` directories in `backend/app/tests/`
+  today reflects that Milestone 0 owns none of them — **not** that they have been dropped.
+
+**Guarded against silent drift.** `backend/app/tests/architecture/test_test_taxonomy.py`
+asserts the registered markers, the directories on disk, and the markers actually applied all
+agree, and fails if a test module in a category directory carries no matching marker. An
+unmarked module would otherwise be selected by no gate and never run — green, and invisible.
+
 ## Phase 0.3 — Migration and persistence tooling
 
 | Module / file | Governing document |

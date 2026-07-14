@@ -1504,3 +1504,144 @@ The `--cov-fail-under` override applies to that single invocation only: it does 
 is stated plainly); the D-1..D-7 precedent of recording engineering decisions explicitly
 rather than burying them in configuration. **No dependency added; `backend/uv.lock`
 unchanged. No production code modified. No test modified.**
+
+---
+
+## 2026-07-15 — Phase 0.4 close-out: PARTIAL / BLOCKED — 0.4.4 unresolved
+
+**Phase 0.4 is NOT complete and NOT accepted. No acceptance tag is created.** Five of six tasks
+are done and verified; **0.4.4 (contract/JSON-Schema parity) remains `[~]` PARTIAL/BLOCKED**.
+
+### Why 0.4.4 is blocked
+
+Four parity properties cannot be proven, and were deliberately **not faked**: property-name
+parity, required-field parity, unknown-field rejection parity, and type/constraint parity for
+all six fields. All four need a typed Python structure enumerating the six `research_identity`
+fields. **None exists** — `app.domain.research.identity` has compiled patterns, validators, a
+`SequenceRegistry` Protocol and `ResearchCodeAllocator`, but no dataclass, Pydantic model, or
+TypedDict listing the fields; `app/schemas/` is an empty package; and the canonical schema
+declares **no `required` array**, so for required-field parity *both sides are absent*.
+
+Inventing a test-only binding would have made the tests green while asserting parity with
+itself — manufacturing confidence in a guarantee production does not provide. That is the same
+failure the migration guard was rebuilt twice to eliminate. The four are instead registered as
+**fail-closed forward guards** that fire the moment a candidate typed binding appears
+unregistered.
+
+**Unblock condition:** a genuine canonical typed Python contract representing all six fields,
+supporting all four blockers. Adopted in its authorized phase (contract adoption, Milestone 2+
+— **not** Phase 0.4).
+
+### Delivered (one concern per commit, each revertible)
+
+| Commit | Scope |
+|---|---|
+| `678f2e8` | C1 — governance: `CLAUDE.md` still said "Phase 0.3 Rev3 / do not begin Phase 0.4" |
+| `8a46619` | C2 (0.4.2) — import-linter: canonical layer order + API/infrastructure boundary |
+| `ac5a71f` | C3 (0.4.3) — non-execution constitutional guard + **DECISION D-9** |
+| `63844cf` | C4 — guard-completeness meta-tests + `backend_root` fixture |
+| `daea1b2` | C5 (0.4.5) — adopted-helper tests; coverage 91.87% → 93.33% |
+| `c5bb1e1` | C6 (0.4.4) — schema-parity harness, **PARTIAL/BLOCKED** |
+| `8cab290` | C7 (0.4.1) — coverage floor 60 → 90 + **DECISION D-8** |
+| `d8a0f52` | C8 — `make test`: 3 pytest runs → 1, complete suite, floor enforced |
+
+### Final gate evidence — every command exited 0
+
+| Gate | Result | exit |
+|---|---|---|
+| `uv lock --check` | lock consistent | 0 |
+| `uv sync --locked --all-extras --dev` | resolved; no lock mutation | 0 |
+| `ruff check .` | All checks passed! | 0 |
+| `ruff format --check .` | all files formatted | 0 |
+| `mypy app migrations` (strict) | Success, no issues | 0 |
+| `lint-imports` | **7 kept, 0 broken** | 0 |
+| `make test-unit` | 724 passed | 0 |
+| `make test-arch` | 103 passed, 1 skipped | 0 |
+| `make test-architecture` | 103 passed, 1 skipped (alias) | 0 |
+| `make test-contract` | 70 passed | 0 |
+| `make migration-check` | PASS — 1 migration complies | 0 |
+| **`make test`** | **899 passed, 12 skipped, coverage 93.33%; `fail_under = 90` reached; nothing deselected** | **0** |
+
+The single architecture skip is the domain-independence **forward guard**, correctly dormant
+while `app.domain.research` is the only domain subpackage. The eleven others are the
+live-PostgreSQL tests skipping for the correct reason. `make migration-test` is the sole
+live-database path and is not part of the offline gate.
+
+Full evidence: `docs/verification/PHASE_0_4_VERIFICATION.md`.
+
+### What Phase 0.4 actually fixed
+
+Three failure modes were **invisible to every gate the repository had**:
+
+1. **A guard that did not exist.** `pyproject.toml` advertised the `architecture` marker as
+   "dependency-direction and non-execution guards" and `Makefile` named the target the same —
+   but `app/tests/architecture/` held only ACR-0001 ID guards. The label existed; the guard did
+   not. `PROJECT_CONSTITUTION §2` had no executable enforcement at all.
+2. **An unguarded layer passes `lint-imports` silently**, because a package named by no contract
+   has nothing to break. And an **unmarked test module passes `pytest` silently**, because
+   selection is by marker — it is collected by nothing and reported by nothing. Both are now
+   caught by meta-tests.
+3. **`make test` ran pytest three times** and enforced the coverage floor on the last of three,
+   while its `-m` filter **deselected the entire integration category** — a "full offline gate"
+   quietly running a strict subset. Now one invocation, complete suite, floor enforced.
+
+### Decisions recorded
+
+- **D-8** — coverage floor 60 → 90. The frozen architecture specifies **no numeric coverage
+  floor**; 90 is an operator-approved engineering decision, not frozen authority, and is not
+  claimed optimal. Enforcement proven **without touching a single test**.
+- **D-9** — non-execution guard policy: the automatic-vs-manual identifier distinction (§2
+  forbids these actions *automatically*, not at all — Milestone 9 must still close trades under
+  human authorization); reflection and alias handling; dynamic-import and `eval`/`exec`/`compile`
+  rejection; declared-distribution allowlisting; the production import-root mapping; the narrow
+  execution ID-prefix rule.
+
+### Documentation repair (A-7)
+
+The C4 test `test_test_taxonomy.py` asserted the test-taxonomy divergence "is recorded in
+`docs/ARCHITECTURE_LINKS.md`". **It was not.** An accepted artifact was making a claim about a
+document that did not contain it. C9 adds the record — the backend's execution taxonomy
+(`unit`/`integration`/`contract`/`architecture`, which are the pytest markers the gates select
+on) versus the frozen `17_TESTS_CERTIFICATION/` certification taxonomy
+(`unit`/`integration`/`security`/`performance`/`replay`/`chaos`, which stores contract tests
+inside `unit/`), why they intentionally differ, which source is authoritative for which purpose,
+and that `test_test_taxonomy.py` guards it against silent drift. **This is documentation repair
+for an already accepted C4 decision, not a new architecture ruling.** No test, marker, directory
+name, or test behaviour was changed.
+
+### Observations recorded honestly
+
+- **Alembic `path_separator` deprecation: NOT observed in Phase 0.4.** Measured **0 occurrences**
+  across the offline gate. It appears only in the **Phase 0.3 F7 live run** and is already
+  recorded there. Phase 0.4 therefore adds **no new finding** and creates **no deferral record**;
+  the Phase 0.3 observation stands unchanged. Manufacturing a Phase 0.4 finding out of a Phase
+  0.3 observation would be fabricating evidence.
+- **Known documentation drift, not repaired here.** The `test_test_taxonomy.py` docstring still
+  opens with *"`make test` selects `-m \"contract or unit or architecture\"`"*. C8 removed that
+  marker filter. The docstring is stale on that point; its logic and assertions are unaffected
+  and all pass. Recorded rather than silently amended, because C9's scope forbids editing the C4
+  test.
+- **`ids.py:102` uncovered by design.** `len(ts_hex) > 12` is unreachable through the public
+  contract (`datetime.max` → exactly 12 hex digits; tripping it needs year 10889). Not covered
+  with a non-conforming duck-type, and no `# pragma: no cover` added — both would bend code or
+  contract to serve a number.
+
+### Artifact
+
+`SixEyes_Phase_0_4_PARTIAL.zip` — **PARTIAL, not COMPLETED.** It is not accepted, certified,
+complete, or release-ready. `TREE.txt` and `FILE_MANIFEST.json` regenerated from the exact
+deliverable tree; every entry verified (exists, size, SHA-256); one `SixEyes/` root; excluded
+`.git/`, `.env*`, `backend/.venv/`, all caches, coverage artifacts, `node_modules`, OS/editor
+junk, probe/temporary files, and the local-only
+`docs/verification/evidence/f7-live-run-local.txt`. Deliverable ZIPs are **not tracked in git**
+(no prior phase ZIP is), so the artifact is produced but not staged. `backend/uv.lock` SHA-256
+`7e9f5a2a…435c27` — unchanged since Phase 0.2; no dependency added in Phase 0.4.
+
+### Status
+
+**Phase 0.4 PARTIAL/BLOCKED — 0.4.4 unresolved.** 0.4.1 `[x]` · 0.4.2 `[x]` · 0.4.3 `[x]`
+(Milestone-0 caveat) · **0.4.4 `[~]`** · 0.4.5 `[x]` · 0.4.6 `[x]`.
+
+No production code, test, `pyproject.toml`, `Makefile`, migration, dependency, import-linter
+rule, or frozen-architecture file was modified in C9. **No Phase 0.4 acceptance tag. Manual
+approvals remain enabled. Phase 0.5 not started.**

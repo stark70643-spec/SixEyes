@@ -252,7 +252,13 @@ and its guardrails.
       `secrets/` gitignore rule had left untracked — is now tracked and packaged. Cumulative Phase 0.3
       Rev4 COMPLETED ZIP produced. **Phase 0.4 NOT started.**
 
-## Phase 0.4 — Test harness and architecture guards  *(not started)*
+## Phase 0.4 — Test harness and architecture guards  *(PARTIAL / BLOCKED — 0.4.4 unresolved)*
+
+**Phase 0.4 is NOT complete and NOT accepted.** Five of six tasks are done and verified; **0.4.4
+remains `[~]` PARTIAL/BLOCKED** because four parity properties cannot be proven without a typed
+Python contract that does not exist, and were deliberately not faked. Artifact:
+`SixEyes_Phase_0_4_PARTIAL.zip` — **no acceptance tag; Phase 0.5 not started.**
+Evidence: `docs/verification/PHASE_0_4_VERIFICATION.md`.
 
 - [x] 0.4.1 Wire `pytest` layout, fixtures, coverage floor.
       **Layout + markers** shipped in Phase 0.1 and are now *enforced* rather than merely
@@ -280,8 +286,45 @@ and its guardrails.
       ("Coverage failure: total of 93 is less than fail-under=94") with **899 passed, 0
       failed**, so the failure is attributable solely to coverage; committed configuration
       rerun → **exit 0**.
-- [ ] 0.4.2 Author `import-linter` contracts enforcing dependency direction.
-- [ ] 0.4.3 Author non-execution guard test per `PROJECT_CONSTITUTION §2`.
+- [x] 0.4.2 Author `import-linter` contracts enforcing dependency direction.
+      5 → **7 contracts kept, 0 broken**. Both additions are authority-backed
+      (`SIXEYES-ARCH-REPO-001 §5`, `§3`): a **`layers`** contract
+      (`api > services > domain > core`) and a **`forbidden`** contract
+      (`app.api ↛ app.infrastructure` — routers must go through services). The five
+      pre-existing contracts are all pairwise `forbidden` and structurally **cannot** detect a
+      cycle or an inverted `services → api` import; a planted probe proved that edge breaks
+      **only** the new layers contract (6 kept, 1 broken) and is invisible to every
+      pre-Phase-0.4 contract.
+      **Deliberately not contracted:** `app.domain → app.repositories` is **allowed** by §5
+      ("Domain Service → Repository Interface") and must not be forbidden. `app.models`,
+      `app.schemas`, `app.repositories`, `app.workers` are **not** placed in the layer order —
+      §4 defines package contents for core/domain/infrastructure/services only, and §5 never
+      says whether `app.repositories` holds interfaces or implementations. All four are empty
+      today, so ordering them would invent architecture (`CLAUDE_DO_NOT_INVENT`). Tracked as a
+      deferral, and `test_layer_boundaries.py` fails if a deferred package **gains production
+      content** — the exemption cannot outlive its justification.
+- [x] 0.4.3 Author non-execution guard test per `PROJECT_CONSTITUTION §2`.
+      **[~] MILESTONE-0 SCOPE ONLY — see caveat.** `test_non_execution_boundary.py`, 82 tests,
+      six fail-closed controls (**DECISION D-9**): direct capability scan; reflective-lookup
+      scan with alias tracking; dynamic import / `eval` / `exec` / `compile` rejection;
+      declared-distribution allowlist; production import-root mapping; execution ID-prefix
+      guard. Anchored verbatim to §2 *and* §12, so guard and constitution cannot drift apart.
+      Two rulings the frozen text forced: **§2 forbids these actions AUTOMATICALLY, not at
+      all** — Milestone 9 exists to close trades and move stops under human authorization (§7),
+      so the guard bans `auto_close_trade`, not `close_trade`, and a regression test asserts the
+      manual names stay permitted. And **a broker-SDK denylist is unsound** — no broker SDK is
+      execution-only (`ib_insync`, `ccxt`, `alpaca-py` all ship market data *and* order entry),
+      so banning them by name would prohibit read-only integrations the frozen tree permits
+      (Rithmic/dxFeed are approved data providers, GAP-004/005) while missing any SDK not
+      listed; under the capability rule that denylist is provably empty. Inverted to an
+      allowlist. Proven by **33 probes** (23 malicious blocked, 9 benign allowed, 1 unreviewed
+      dependency blocked) plus a probe-free state check: 34 assertions, 0 failures.
+      **CAVEAT:** Milestone 0 has no Signal type, no Trade type, no broker adapter. The guard
+      proves **absence of capability** and **prevents introduction**; it cannot prove
+      behavioural compliance. The behavioural guards ("Non-ACTIVE Signals never show TAKE
+      TRADE", "Runtime states cannot auto-close Trades" — `MASTER_ACCEPTANCE_MATRIX`) belong to
+      Milestones 7/9. Per `CLAUDE_DEFINITION_OF_DONE`, a passing unit test alone is not
+      completion.
 - [~] 0.4.4 Author contract/JSON-Schema parity test. **PARTIAL / BLOCKED — not complete.**
       Harness delivered: `app/tests/contract/test_schema_parity.py`. **Provable now, and
       proven:** canonical-schema discovery with a fail-closed registry (an unregistered
@@ -310,8 +353,42 @@ and its guardrails.
       parity, **and type/constraint parity for all six fields**. Adopted in its authorized
       phase (contract adoption, Milestone 2+ — **not** Phase 0.4). Only when every one of the
       four is implemented and covered may 0.4.4 become `[x]`.
-- [ ] 0.4.5 Author unit tests for adopted deterministic scaffold helpers.
-- [ ] 0.4.6 In-session verification: full `pytest` suite green offline.
+- [x] 0.4.5 Author unit tests for adopted deterministic scaffold helpers.
+      Scope: **only** helpers already adopted into `backend/app`. **No frozen scaffold helper was
+      adopted** — `black76`, `trade_math`, `instrument_math`, `core_formulas` all remain
+      unadopted (adopting them would front-run the frozen build order,
+      `SIXEYES-ARCH-REPO-001 §11`).
+      `migration_preflight.py` sat at **0% coverage — and it is a GATE**: it is what
+      `migrations/env.py` calls before *both* the online and offline (`--sql`) run. Nothing
+      proved it worked unless a database happened to be available, because the only tests
+      touching it were integration tests that skip without PostgreSQL. Now **100%**, offline.
+      `errors.py` had no test file; coverage was already 100% (classes execute on import), so
+      the untested thing was the **contract** — `SIXEYES-CONFIG-DI-001` requires startup to fail
+      closed, which is only keepable if a caller can catch every SixEyes failure in one place.
+      `versioned_config_file()` was named in `PRECEDENCE` but had never been exercised directly
+      by unit tests (90% → **100%**). `ids.py` negative-epoch branch covered (91% → **95%**).
+      **10 Hypothesis properties**, 100 examples each, **0 invalid**, no `assume()` filtering:
+      `Clock` normalises **any IANA timezone** to UTC at zero offset; `PrefixedIdGenerator`
+      **time-sortability** — chronological order implies *lexicographic* order of the timestamp
+      prefix, the invariant zero-padding exists to guarantee and one a single hardcoded 5 ms
+      example cannot establish. Coverage **91.87% → 93.33%**.
+      `ids.py:102` remains uncovered **by design**: `len(ts_hex) > 12` is unreachable through
+      the public contract (`datetime.max` → 12 hex digits; tripping it needs year 10889). Not
+      covered with a non-conforming duck-type, and no `# pragma: no cover` added — both would
+      bend code or contract to serve a number.
+- [x] 0.4.6 In-session verification: full `pytest` suite green offline.
+      **`make test` → 899 passed, 12 skipped, coverage 93.33%, committed `fail_under = 90`
+      reached, nothing deselected, exit 0.** All gates exit 0: `uv lock --check`,
+      `uv sync --locked --all-extras --dev`, `ruff check`, `ruff format --check`,
+      `mypy app migrations`, `lint-imports` (**7 kept, 0 broken**), `make test-unit` (724),
+      `make test-arch` (103+1 skipped), `make test-architecture`, `make test-contract` (70),
+      `make migration-check`. The one architecture skip is the domain-independence **forward
+      guard**, correctly dormant while `app.domain.research` is the only domain; the eleven
+      others are the live-PostgreSQL tests skipping for the correct reason
+      (`MIGTEST_POSTGRES_ADMIN_URL is not set`). Evidence:
+      `docs/verification/PHASE_0_4_VERIFICATION.md`.
+      **Phase 0.4 remains PARTIAL/BLOCKED: 0.4.6 green does not make the phase complete while
+      0.4.4 is unresolved.**
 
 ## Phase 0.5 — CI/CD pipeline and docs validation  *(not started)*
 
