@@ -5,7 +5,7 @@ BACKEND := backend
 FRONTEND := frontend
 
 .DEFAULT_GOAL := help
-.PHONY: help setup lock lock-backend lock-frontend lint type test test-unit test-arch up down migrate migrate-down migration-check migration-test docs-validate clean
+.PHONY: help setup lock lock-backend lock-frontend lint type test test-unit test-arch test-architecture test-contract up down migrate migrate-down migration-check migration-test docs-validate clean
 
 # Frontend steps are Phase 0.5. Until frontend/package.json exists they are skipped, so
 # every backend quality gate runs green from the repository root without pnpm installed.
@@ -39,8 +39,24 @@ type: ## Static type checking (mypy strict on app + migrations; tsc when present
 	cd $(BACKEND) && uv run mypy app migrations
 	@if [ -f $(FRONTEND)/package.json ]; then cd $(FRONTEND) && pnpm run typecheck; else echo "frontend/ skeleton not present (Phase 0.5) — skipping frontend typecheck"; fi
 
-test: test-unit test-arch ## Run the full offline test gate (frontend when present)
-	cd $(BACKEND) && uv run pytest --cov -m "contract or unit or architecture"
+# ONE pytest invocation. Two things were wrong before, and both are easy to reintroduce:
+#
+#   1. `test: test-unit test-arch` declared prerequisites AND then re-ran a superset, so unit
+#      and architecture tests executed TWICE and only the third invocation carried --cov. The
+#      committed fail_under=90 floor (DECISION D-8) was enforced on the last of three runs.
+#
+#   2. That third command filtered on `-m "contract or unit or architecture"`, which DESELECTED
+#      the integration category outright — `make test` never even collected it. A "full offline
+#      gate" was quietly running a strict subset of the suite. There is no marker filter now:
+#      the whole suite is collected, and the integration tests skip THEMSELVES, visibly, with
+#      their reason. Skipped-with-a-reason is honest; deselected-and-invisible is not.
+#
+# MIGTEST_POSTGRES_ADMIN_URL is cleared for this recipe only. Without that, `make test` would
+# silently become a live-database run for any operator who happens to have it exported — the
+# meaning of the gate would depend on their shell. `make migration-test` remains the sole
+# explicit live-PostgreSQL path.
+test: ## Run the complete offline suite ONCE, with coverage (frontend when present)
+	cd $(BACKEND) && MIGTEST_POSTGRES_ADMIN_URL= uv run pytest --cov
 	@if [ -f $(FRONTEND)/package.json ]; then cd $(FRONTEND) && pnpm run test; else echo "frontend/ skeleton not present (Phase 0.5) — skipping frontend test"; fi
 
 test-unit: ## Backend unit tests only
@@ -48,6 +64,11 @@ test-unit: ## Backend unit tests only
 
 test-arch: ## Architecture + non-execution guard tests
 	cd $(BACKEND) && uv run pytest -m architecture
+
+test-architecture: test-arch ## Alias for test-arch
+
+test-contract: ## Contract / JSON-Schema parity tests only
+	cd $(BACKEND) && uv run pytest -m contract
 
 up: ## Start local services (Postgres/Redis/MinIO) via docker compose
 	docker compose up -d
