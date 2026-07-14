@@ -257,7 +257,34 @@ and its guardrails.
 - [ ] 0.4.1 Wire `pytest` layout, fixtures, coverage floor.
 - [ ] 0.4.2 Author `import-linter` contracts enforcing dependency direction.
 - [ ] 0.4.3 Author non-execution guard test per `PROJECT_CONSTITUTION §2`.
-- [ ] 0.4.4 Author contract/JSON-Schema parity test.
+- [~] 0.4.4 Author contract/JSON-Schema parity test. **PARTIAL / BLOCKED — not complete.**
+      Harness delivered: `app/tests/contract/test_schema_parity.py`. **Provable now, and
+      proven:** canonical-schema discovery with a fail-closed registry (an unregistered
+      schema breaks the build); Draft 2020-12 / `$id` / `additionalProperties: false`; `$id`
+      uniqueness; the six declared fields pinned; the three Python patterns identical to the
+      schema; **the schema patterns identical to their FROZEN upstream**
+      (`10_STRATEGY_GENOME_RESEARCH/**`) — closing the loop the existing literal-pinning test
+      cannot; the ACR-0001 C-4 genome conflict resolution pinned (`vault_entry.schema.json`
+      carries the superseded uppercase-only grammar); the `*_record_id` fields still opaque;
+      formatter/validator round-trip against the schema.
+      **BLOCKED — cannot be proven, and is NOT faked:** (1) property-name parity,
+      (2) required-field parity, (3) unknown-field rejection parity, and (4) type/constraint
+      parity for all six fields. All four need a typed Python structure enumerating the six
+      `research_identity` fields. None exists: `app.domain.research.identity` has patterns,
+      validators, a `SequenceRegistry` Protocol and `ResearchCodeAllocator`, but no dataclass,
+      Pydantic model, or TypedDict listing the fields; `app/schemas/` is empty; and the schema
+      declares no `required` array, so for required-field parity *both* sides are absent.
+      Inventing a test-only binding would assert parity with itself and manufacture false
+      confidence. The four are registered as **fail-closed forward guards**: they do not fail
+      today merely because no binding exists, and they fail the moment a candidate typed
+      binding appears unregistered.
+      **UNBLOCK CONDITION:** a genuine canonical typed Python contract representing all six
+      `research_identity` fields (`genome_id`, `campaign_id`, `generation_id`,
+      `genome_record_id`, `campaign_record_id`, `generation_record_id`) supporting **all four**
+      recorded blockers — property-name parity, required-field parity, unknown-field rejection
+      parity, **and type/constraint parity for all six fields**. Adopted in its authorized
+      phase (contract adoption, Milestone 2+ — **not** Phase 0.4). Only when every one of the
+      four is implemented and covered may 0.4.4 become `[x]`.
 - [ ] 0.4.5 Author unit tests for adopted deterministic scaffold helpers.
 - [ ] 0.4.6 In-session verification: full `pytest` suite green offline.
 
