@@ -111,8 +111,14 @@ omit = ["app/tests/*", "migrations/*"]
 
 [tool.coverage.report]
 show_missing = true
-# Floor ratchets upward per milestone. Foundation baseline; raised as domain lands.
-fail_under = 60
+# DECISION D-8 (BUILD_LOG.md): operator-approved engineering decision, not a
+# frozen requirement; the RC1 architecture specifies no numeric coverage floor.
+# Raised from 60 to 90 in Phase 0.4. At measured coverage of 93.33%, the old
+# floor tolerated about 33.33 percentage points of regression before failing.
+# A 90% floor leaves 3.33 percentage points of headroom while making meaningful
+# coverage regression fail the gate. Ratchet upward only through a separately
+# reviewed milestone decision.
+fail_under = 90
 
 # --------------------------------------------------------------------------- #
 # import-linter — enforce DEPENDENCY_RULES / REPOSITORY_TOPOLOGY §5 as tests

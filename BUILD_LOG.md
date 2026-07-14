@@ -1435,3 +1435,72 @@ asserts `TRD` and `FILL` remain permitted.
 ("No order routing", "No automated execution", "No automatic Trade closing", "No automatic
 Strategy promotion"); `CLAUDE_DO_NOT_INVENT`; `CLAUDE_BUILD_HANDOFF` ("Broker integrations
 remain read-only"). **No dependency added; `backend/uv.lock` unchanged.**
+
+---
+
+### DECISION D-8 — pytest coverage floor: 60 → 90 (approved: Phase 0.4, this instruction)
+
+**The frozen architecture specifies no numeric coverage floor.** A search of `00_MASTER/`,
+`01_PROJECT/`, `02_ARCHITECTURE/`, `17_TESTS_CERTIFICATION/`, `18_IMPLEMENTATION/`,
+`20_DEPLOYMENT_OPERATIONS/`, `21_AUDIT_MIGRATION/` and `22_CLAUDE_HANDOFF/` for any coverage
+number, tool, threshold or gate returns **no matches** (grep exit status 1). The RC1 tree
+never mentions coverage at all. This floor is therefore an **operator-approved engineering
+decision, not frozen authority**, and is recorded here so it is auditable rather than
+presented as something the architecture demanded. **90 is not claimed to be mathematically
+optimal, and it is not constitutionally mandated.**
+
+#### The problem
+
+`fail_under = 60` (`backend/pyproject.toml`, the only place it is defined — there is no
+`.coveragerc`, `setup.cfg` or `tox.ini` to override it) sat against a measured **93.33%**.
+
+That floor was not incapable of failing — a severe enough regression would have tripped it.
+It was **decorative**: it tolerated roughly **33.33 percentage points** of coverage loss
+before saying anything. A gate with that much slack does not defend the suite; it certifies
+whatever is left.
+
+#### The decision
+
+`fail_under` **60 → 90**.
+
+#### Why 90, and why not higher
+
+Measured coverage is 93.33%, so 90 leaves **3.33 percentage points** of headroom. That gap is
+deliberate. A floor set at or just beneath the current number ratchets on every incidental
+fluctuation, and a floor that fails for reasons nobody caused is a floor people learn to
+lower — which is how a coverage gate dies. 90 is high enough that a meaningful regression
+fails the build, and loose enough to survive ordinary churn. It is a judgement call, not an
+optimum. Ratchet upward only through a separately reviewed milestone decision.
+
+#### What is deliberately NOT covered
+
+`ids.py:102` remains uncovered and is *expected* to. `len(ts_hex) > 12` is unreachable
+through the public contract: `datetime.max` (tz-aware UTC) yields `millis = 253402300800000`
+→ hex `e677d21fdc00`, exactly 12 digits, and tripping it requires `millis >= 16**12`, i.e.
+**year 10889**. It is dead defensive code, not a coverage gap.
+
+It was not covered by feeding the generator a non-conforming duck-type (that tests defensive
+internals, not public behaviour), and no `# pragma: no cover` was added (that is a production
+change). Both would have meant bending the code or the test contract to serve a number —
+precisely the behaviour this floor exists to discourage.
+
+#### Enforcement was proven, non-destructively
+
+**No test file was deleted, renamed, skipped, deselected, or edited to manufacture a
+failure.** Doing so to "prove" a coverage gate would be the exact dishonesty the gate is
+there to prevent. Instead, with the committed suite untouched:
+
+| Step | Command | Expected | Observed |
+|---|---|---|---|
+| Measure C | `coverage json` (written **outside** the repo) | — | **93.33333333333333%** |
+| Committed floor passes | `pytest --cov` (`fail_under = 90`) | exit 0 | exit **0** |
+| Floor genuinely bites | `pytest --cov --cov-fail-under=94` (strictly above C, ≤ 100) | exit 1 | exit **1**, failing *solely* because coverage is below the temporary threshold |
+| Committed config still passes | `pytest --cov` | exit 0 | exit **0** |
+
+The `--cov-fail-under` override applies to that single invocation only: it does not touch
+`pyproject.toml`, writes nothing to the repository, and leaves no residue.
+
+**Honors:** `CLAUDE_DO_NOT_INVENT` (no frozen requirement is fabricated — the absence of one
+is stated plainly); the D-1..D-7 precedent of recording engineering decisions explicitly
+rather than burying them in configuration. **No dependency added; `backend/uv.lock`
+unchanged. No production code modified. No test modified.**

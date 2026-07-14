@@ -254,7 +254,32 @@ and its guardrails.
 
 ## Phase 0.4 — Test harness and architecture guards  *(not started)*
 
-- [ ] 0.4.1 Wire `pytest` layout, fixtures, coverage floor.
+- [x] 0.4.1 Wire `pytest` layout, fixtures, coverage floor.
+      **Layout + markers** shipped in Phase 0.1 and are now *enforced* rather than merely
+      conventional: `app/tests/architecture/test_test_taxonomy.py` fails if a module in a
+      category directory carries no matching marker — such a module is selected by NO gate and
+      silently never runs.
+      **Fixtures:** `app/tests/conftest.py`, the repository's first conftest. Exactly one
+      fixture, `backend_root`, with two real consumers. No autouse fixtures and none that
+      mutate the environment: `test_migrations_postgres.py` owns its own autouse `SIXEYES_*`
+      scrub and is live-verified (Phase 0.3 F7); a root autouse fixture would silently apply to
+      it. `repo_root` was deliberately **not** added — it would have had a single consumer, and
+      an unused fixture is dead code that looks load-bearing.
+      **Coverage floor:** `fail_under` **60 → 90** (`backend/pyproject.toml`
+      `[tool.coverage.report]`, the only place it is defined), recorded as **DECISION D-8** in
+      `BUILD_LOG.md`. The frozen architecture specifies **no numeric coverage floor** (searched
+      across the authority trees; no matches), so 90 is an **operator-approved engineering
+      decision, not frozen authority**, and is not claimed to be mathematically optimal. At the
+      measured **93.33%**, the old floor of 60 tolerated roughly **33.33 percentage points** of
+      regression before failing; 90 leaves **3.33 points** of headroom while making a
+      meaningful regression fail the gate.
+      **Enforcement proven, without touching a single test** (no test deleted, renamed,
+      skipped, deselected, or edited): committed floor 90 → **exit 0**
+      ("Required test coverage of 90.0% reached. Total coverage: 93.33%"); temporary CLI
+      `--cov-fail-under=94`, strictly above the measured coverage → **exit 1**
+      ("Coverage failure: total of 93 is less than fail-under=94") with **899 passed, 0
+      failed**, so the failure is attributable solely to coverage; committed configuration
+      rerun → **exit 0**.
 - [ ] 0.4.2 Author `import-linter` contracts enforcing dependency direction.
 - [ ] 0.4.3 Author non-execution guard test per `PROJECT_CONSTITUTION §2`.
 - [~] 0.4.4 Author contract/JSON-Schema parity test. **PARTIAL / BLOCKED — not complete.**
