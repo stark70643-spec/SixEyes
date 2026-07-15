@@ -97,8 +97,8 @@ migration-test: ## Integration tests: upgrade/downgrade round-trip vs real Postg
 	fi
 	cd $(BACKEND) && uv run --extra infra pytest -m integration
 
-docs-validate: ## Validate architecture document-ID references and schema parity
-	cd $(BACKEND) && uv run python -m tools.docs_validation
+docs-validate: ## Validate that every architecture document ID cited by source exists in frozen authority
+	cd $(BACKEND) && uv run python ../tools/docs_validation.py
 
 clean: ## Remove caches and build artifacts
 	find . -type d -name "__pycache__" -prune -exec rm -rf {} +
