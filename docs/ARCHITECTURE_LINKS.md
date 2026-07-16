@@ -89,3 +89,19 @@ unmarked module would otherwise be selected by no gate and never run — green, 
 | `tools/migration_check.py` | `SIXEYES-DATA-DB-001 §11` — executable pre-merge gate |
 | `docs/MIGRATION_POLICY.md` | `SIXEYES-DATA-DB-001 §5–§8, §11–§12` |
 
+## Phase 0.5 — CI pipeline and validation tooling
+
+The frozen GAP-001 record remains unchanged. Phase 0.5 records implementation evidence
+and current disposition in the live verification layer
+(`docs/verification/PHASE_0_5_VERIFICATION.md`).
+
+Each row names the exact frozen source that governs it. Where the authority is general
+rather than a specific frozen mandate for the component, the row is labeled an
+**implementation mapping** — recorded conformance, not an invented frozen requirement.
+
+| Module / file | Governing authority (exact source) | Nature |
+|---|---|---|
+| `.github/workflows/ci.yml` | `18_IMPLEMENTATION/IMPLEMENTATION_STAGE_INDEX.md` Stage 01 — "Repository, CI, linting, type checking, dependency locks, documentation validation"; platform choice DECISION D-4 (BUILD_LOG); CI/observability wiring row in the Foundation table above cites `SIXEYES-OBSERVABILITY-001` (`20_DEPLOYMENT_OPERATIONS/OBSERVABILITY/OBSERVABILITY_AND_OPERATIONS.md`) | Frozen Stage-01 mandate (CI); observability link inherited from the Foundation table |
+| `tools/docs_validation.py` | `SIXEYES-ARCH-REPO-001 §9` (`02_ARCHITECTURE/REPOSITORY_TOPOLOGY.md`) — source may reference document IDs, must not copy prose; a referenced ID must exist in frozen authority. Also Stage 01 "documentation validation" (same index row) | Frozen mandate |
+| `tools/secret_scan.py` | CLAUDE.md repository-safety rules ("Never commit secrets"; never read `.env` values) and the secret-reference-only configuration policy of `SIXEYES-CONFIG-DI-001` (`14_DATA_BACKEND/SERVICES/CONFIGURATION_AND_DEPENDENCY_INJECTION.md`). No frozen document mandates a scanner specifically | **Implementation mapping** — general authority, honestly labeled; not a frozen mandate |
+

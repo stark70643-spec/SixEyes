@@ -1645,3 +1645,80 @@ junk, probe/temporary files, and the local-only
 No production code, test, `pyproject.toml`, `Makefile`, migration, dependency, import-linter
 rule, or frozen-architecture file was modified in C9. **No Phase 0.4 acceptance tag. Manual
 approvals remain enabled. Phase 0.5 not started.**
+
+## 2026-07-16 — Phase 0.5 close-out: PARTIAL / BLOCKED — 0.5.3 and 0.5.5 unresolved; 0.5.4 carries a live-CI residual
+
+Phase 0.5 (CI/CD pipeline and docs validation) closes PARTIAL/BLOCKED. Full evidence,
+separated by class (committed / local command / workflow structural / live-CI-which-does-
+not-exist), lives in `docs/verification/PHASE_0_5_VERIFICATION.md`.
+
+### Commits
+
+| Commit | Scope |
+|---|---|
+| `2d9eed9` | P1 — governance: CLAUDE.md authorizes Phase 0.5 |
+| `d5d7712` | P2 (0.5.2) — stdlib docs-ID validator + Makefile repair + 14 tests |
+| `8a14277` | P3 (0.5.1) — GitHub Actions workflow: offline gates + real-PostgreSQL migration job |
+| `95f124d` | P4 (0.5.4) — stdlib secret scanner + boundary/type/secret fail-closed probes |
+
+The close-out commit itself is deliberately not listed: a file cannot record the hash of
+the commit that contains it. Its hash lives in the post-commit verification record and
+`git log`.
+
+### Task dispositions
+
+0.5.1 `[x]` (evidence boundary: authored + structurally/locally validated; live green is
+0.5.5's claim) · 0.5.2 `[x]` · 0.5.3 `[~]` no frontend file created; unblock = approved
+Node/pnpm versions, genuine reviewed `pnpm-lock.yaml`, frozen-lockfile install, passing
+frontend gates · 0.5.4 `[~]` command-level fail-closed proof for boundary/type/secret
+exists and the workflow structurally invokes those commands, but a genuine GitHub
+Actions negative run is absent · 0.5.5 `[~]` blocked: network; no run of any kind
+exists · 0.5.6 `[~]` evidence recorded, Stage-1 proof incomplete.
+
+### GAP-001
+
+**The frozen GAP-001 record remains unchanged. Phase 0.5 records implementation evidence
+and current disposition in the live verification layer.** Against the frozen resolution
+text ("executable monorepo, dependency locks, local dev environment, CI"): backend
+monorepo, uv lock, and dev environment are evidence-backed; CI is authored and locally
+validated; the frontend half, its lockfile, and live CI execution remain open. **GAP-001
+is NOT closed. E-6 unchanged. E-1 through E-7 all remain open.**
+
+### Final gates (measured at close-out — measurements, not invariants)
+
+`make lint` ruff clean, 56 files format-clean, import-linter **7 kept / 0 broken** ·
+`make type` mypy strict clean (55 files) · `make test` **935 passed, 12 skipped,
+93.33% coverage, floor 90 reached** · `make migration-check` PASS · `make docs-validate`
+PASS (14 referenced IDs / 211 declarations) · `make secret-scan` PASS (822 tracked text
+files / 13 reviewed hash-only allowlisted matches / zero new hits, measured pre-staging;
+the close-out adds exactly one new tracked text file — the verification document — so
+the post-staging pre-commit scan must report 823/13/0 and the commit may not be created
+otherwise; the staged-state result is recorded in the staging verification output).
+
+### Artifact
+
+`SixEyes_Phase_0_5_PARTIAL.zip` — **PARTIAL, not COMPLETED**, produced at
+`/Users/admin/Projects/` (outside the repository; deliverable ZIPs are not tracked — no
+prior phase ZIP is) from the exact staged deliverable set. `TREE.txt` and
+`FILE_MANIFEST.json` regenerated from that set: 94 manifest entries, 95 files including
+the manifest; every existing manifest key preserved with its meaning, plus exactly one
+narrowly reviewed additive metadata extension (`phase_0_5`). New deliverables packaged:
+`.github/workflows/ci.yml`, `tools/docs_validation.py`, `tools/secret_scan.py`, their
+committed tests, and `docs/verification/PHASE_0_5_VERIFICATION.md`. Excluded as always:
+`.git/`, `.env*` (including `.env.example`), CLAUDE.md and the frozen authority trees
+(inputs, not deliverables), `.claude/`, `backend/.venv/`, all caches, coverage
+artifacts, `node_modules`, OS/editor junk, probe/temporary files, and the local-only
+`docs/verification/evidence/f7-live-run-local.txt`. The reopened ZIP is verified entry
+by entry (single `SixEyes/` root; every path, size, SHA-256 against the manifest;
+excluded paths proven absent) and re-verified byte-identical after the commit. The ZIP's
+own size and SHA-256 are recorded outside the repository only — a file inside the ZIP
+cannot carry the ZIP's hash. `backend/uv.lock` SHA-256 `7e9f5a2a…435c27` — unchanged
+since Phase 0.2; no dependency added in Phase 0.5.
+
+### Status
+
+**Phase 0.5 PARTIAL/BLOCKED — NOT accepted.** 0.5.1 `[x]` · 0.5.2 `[x]` · 0.5.3 `[~]` ·
+0.5.4 `[~]` · 0.5.5 `[~]` · 0.5.6 `[~]`. Phase 0.4 remains PARTIAL/BLOCKED with 0.4.4
+`[~]` (typed-contract unblock belongs to Milestone 2 or later). **Milestone 0 is NOT
+accepted and NOT exited; no Phase 0.4, Phase 0.5, or Milestone 0 acceptance tag exists
+or may be created; Milestone 1 has not begun. Manual approvals remain enabled.**

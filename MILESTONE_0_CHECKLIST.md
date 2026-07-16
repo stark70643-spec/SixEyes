@@ -390,15 +390,53 @@ Evidence: `docs/verification/PHASE_0_4_VERIFICATION.md`.
       **Phase 0.4 remains PARTIAL/BLOCKED: 0.4.6 green does not make the phase complete while
       0.4.4 is unresolved.**
 
-## Phase 0.5 — CI/CD pipeline and docs validation  *(not started)*
+## Phase 0.5 — CI/CD pipeline and docs validation  *(PARTIAL/BLOCKED — close-out recorded; see `docs/verification/PHASE_0_5_VERIFICATION.md`)*
 
-- [ ] 0.5.1 Author `.github/workflows/ci.yml` (full gate + service containers).
-- [ ] 0.5.2 Implement `tools/docs_validation`.
-- [ ] 0.5.3 Author frontend skeleton (`package.json`, `tsconfig.json`,
+- [x] 0.5.1 Author `.github/workflows/ci.yml` (full gate + service containers).
+      Delivered (`8a14277`, hardened `95f124d`): parallel jobs `gates` (locked uv install
+      verified by `uv lock --check`; secret-scan, lint, type, full test with coverage
+      floor, migration-check, docs-validate) and `migration-postgres` (`postgres:16.4`,
+      the exact committed compose image and the ONLY service any gate exercises;
+      `pg_isready` health gate; disposable non-secret job-scoped credentials;
+      `make migration-test` as the sole live-database route). Minimum permissions
+      (`contents: read`), no `pull_request_target`, checkout credentials disabled,
+      GitHub-owned actions only (reviewed mutable major tags, not SHA pins).
+      **Evidence boundary: authored + structurally and locally validated only; a live
+      green run belongs to 0.5.5 and does not exist.**
+- [x] 0.5.2 Implement `tools/docs_validation`.
+      Delivered (`d5d7712`): stdlib-only, CWD-independent, fail-closed validator
+      (unresolved ID / malformed or conflicting declarations / unreadable inputs /
+      vacuous discovery); Makefile `docs-validate` repaired; 14 dedicated unit tests;
+      gate PASS (14 referenced IDs / 211 authority declarations at close-out).
+- [~] 0.5.3 Author frontend skeleton (`package.json`, `tsconfig.json`,
       `vite.config.ts`, `eslint.config.js`, minimal `src/`; no WebGL libs).
-- [ ] 0.5.4 CI fails closed on boundary violation, secret, or type error.
-- [ ] 0.5.5 Live verification: CI green on a PR (blocked: network).
-- [ ] 0.5.6 Update gap register: GAP-001 evidence-backed; Stage-1 items proven.
+      **PARTIAL/BLOCKED — no frontend file was created.** Unblock: approved Node/pnpm
+      versions; a genuine generated-and-reviewed `pnpm-lock.yaml`; frozen-lockfile
+      installation; passing frontend gates. Nothing was faked.
+- [~] 0.5.4 CI fails closed on boundary violation, secret, or type error.
+      **Evidence boundary: command-level proof exists; the live negative CI run is
+      absent.** Proven locally with trap-cleaned, byte-restored probes (`95f124d`
+      evidence): `make lint` exit 2 naming the import-linter contract "Core does not
+      depend on domain/services/api" BROKEN; `make type` exit 2 on a genuine
+      incompatible-return type; `make secret-scan` exit 2 on a planted token via a
+      temporary ALTERNATE git index, diagnostics redacted, real index byte-identical.
+      The committed workflow structurally invokes exactly those commands. A genuine
+      GitHub Actions negative run has never been observed (blocked: network) — same
+      unblock event as 0.5.5.
+- [~] 0.5.5 Live verification: CI green on a PR (blocked: network). No GitHub Actions
+      run of any kind exists; nothing is claimed.
+- [~] 0.5.6 Update gap register: GAP-001 evidence-backed; Stage-1 items proven.
+      **The frozen GAP-001 record remains unchanged. Phase 0.5 records implementation
+      evidence and current disposition in the live verification layer.** Evidence-backed
+      against the frozen resolution text: executable backend monorepo (gates green),
+      committed dependency lock (`backend/uv.lock`), local dev environment, authored and
+      locally validated CI. NOT proven: the frontend half and its lockfile (0.5.3 `[~]`)
+      and live CI execution (0.5.5 `[~]`). **GAP-001 is NOT closed; E-6 unchanged.**
+
+**Phase 0.5 close-out: PARTIAL/BLOCKED — not accepted; no acceptance tag. Milestone 0 is
+not exited (E-1 unmet at minimum while 0.4.4 and the 0.5.3/0.5.4/0.5.5 blockers remain
+`[~]`). Milestone 1 has not begun.** Artifact: `SixEyes_Phase_0_5_PARTIAL.zip` —
+produced outside the repository, untracked, PARTIAL, never COMPLETED.
 
 ---
 
