@@ -67,6 +67,8 @@ jobs:
           cd backend
           uv lock --check
           uv sync --locked --all-extras --dev
+      - name: Secret scan (fail closed on plaintext credentials in tracked files)
+        run: make secret-scan
       - name: Lint (ruff check + format check + import-linter boundary contracts)
         run: make lint
       - name: Type check (mypy strict on app + migrations)

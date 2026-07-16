@@ -5,7 +5,7 @@ BACKEND := backend
 FRONTEND := frontend
 
 .DEFAULT_GOAL := help
-.PHONY: help setup lock lock-backend lock-frontend lint type test test-unit test-arch test-architecture test-contract up down migrate migrate-down migration-check migration-test docs-validate clean
+.PHONY: help setup lock lock-backend lock-frontend lint type test test-unit test-arch test-architecture test-contract up down migrate migrate-down migration-check migration-test docs-validate secret-scan clean
 
 # Frontend steps are Phase 0.5. Until frontend/package.json exists they are skipped, so
 # every backend quality gate runs green from the repository root without pnpm installed.
@@ -99,6 +99,9 @@ migration-test: ## Integration tests: upgrade/downgrade round-trip vs real Postg
 
 docs-validate: ## Validate that every architecture document ID cited by source exists in frozen authority
 	cd $(BACKEND) && uv run python ../tools/docs_validation.py
+
+secret-scan: ## Fail closed on plaintext secrets in tracked files (stdlib scanner; never reads .env*)
+	cd $(BACKEND) && uv run python ../tools/secret_scan.py
 
 clean: ## Remove caches and build artifacts
 	find . -type d -name "__pycache__" -prune -exec rm -rf {} +
