@@ -245,6 +245,75 @@ def test_errors_are_sorted_deterministically(tmp_path: Path) -> None:
     assert list(result.errors) == sorted(result.errors)
 
 
+# --- Frontend text-suffix compatibility (Phase 0.5, task 0.5.3/0.5.4) ---------
+#: The suffixes the scanner now classifies as text for the frontend skeleton.
+_FRONTEND_TEXT_SUFFIXES = (".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".html")
+
+
+def test_frontend_suffixes_classify_as_text() -> None:
+    # (1) every newly accepted suffix is registered and classifies as text.
+    for suffix in _FRONTEND_TEXT_SUFFIXES:
+        assert suffix in _SS._TEXT_SUFFIXES, suffix
+        assert _SS.classify(f"frontend/file{suffix}") == "text", suffix
+
+
+def test_clean_frontend_files_scan_successfully(tmp_path: Path) -> None:
+    # (2) a clean file of each new suffix is scanned (not skipped) and passes.
+    paths: list[str] = []
+    for index, suffix in enumerate(_FRONTEND_TEXT_SUFFIXES):
+        name = f"file{index}{suffix}"
+        (tmp_path / name).write_text("export const ok = 1;\n", encoding="utf-8")
+        paths.append(name)
+    result = _scan(tmp_path, paths)
+    assert result.ok, result.errors
+    assert result.scanned == len(_FRONTEND_TEXT_SUFFIXES)
+
+
+def test_secret_in_tsx_is_detected(tmp_path: Path) -> None:
+    # (3a) a synthetic token assembled at runtime inside a .tsx file is caught.
+    token = _akia_token()
+    (tmp_path / "Widget.tsx").write_text("const k = " + f'"{token}"\n', encoding="utf-8")
+    result = _scan(tmp_path, ["Widget.tsx"])
+    assert not result.ok
+    assert any("R3" in e and "Widget.tsx" in e for e in result.errors)
+
+
+def test_secret_in_js_is_detected(tmp_path: Path) -> None:
+    # (3b) a synthetic credential URL assembled at runtime inside a .js file is caught.
+    token = _cred_url()
+    (tmp_path / "config.js").write_text(f"export const url = '{token}'\n", encoding="utf-8")
+    result = _scan(tmp_path, ["config.js"])
+    assert not result.ok
+    joined = "\n".join(result.errors)
+    assert "R2" in joined and "config.js" in joined
+    assert token not in joined  # value redacted
+    assert "hun" + "ter2pw" not in joined
+
+
+def test_unreadable_frontend_file_fails_closed(tmp_path: Path) -> None:
+    # (4) a missing (unreadable) frontend-suffix file still fails closed.
+    result = _scan(tmp_path, ["ghost.tsx"])
+    assert not result.ok
+    assert any("unreadable" in e and "ghost.tsx" in e for e in result.errors)
+
+
+def test_css_suffix_still_unclassified_fails_closed(tmp_path: Path) -> None:
+    # (5) an unknown suffix (.css, deliberately NOT added) still fails closed.
+    assert ".css" not in _SS._TEXT_SUFFIXES
+    (tmp_path / "styles.css").write_text("body { color: red }\n", encoding="utf-8")
+    result = _scan(tmp_path, ["styles.css"])
+    assert not result.ok
+    assert any("unclassified" in e and "styles.css" in e for e in result.errors)
+
+
+def test_no_frontend_allowlist_entry_introduced() -> None:
+    # (6) the frontend files are scanned on their merits; no frontend allowlist entry exists.
+    frontend_suffixes = (*_FRONTEND_TEXT_SUFFIXES, ".css")
+    for entry in _SS.ALLOWLIST:
+        assert not entry.path.startswith("frontend/"), entry.path
+        assert not entry.path.endswith(frontend_suffixes), entry.path
+
+
 def test_real_script_passes_on_repository(tmp_path: Path) -> None:
     proc = subprocess.run(
         [sys.executable, str(SCRIPT)],

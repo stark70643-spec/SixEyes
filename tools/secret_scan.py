@@ -36,6 +36,15 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 #: Tracked file types the scanner reads as UTF-8 text. `.lock` is deliberately
 #: included: backend/uv.lock is tracked UTF-8 text and can contain URLs.
+#:
+#: The frontend (Phase 0.5) source suffixes below are UTF-8 text and are scanned
+#: by the SAME secret rules as every other text file - never skipped or allowlisted.
+#: `.ts`, `.tsx`, `.js`, `.html` are required by the approved skeleton. The
+#: JS-family variants `.jsx`, `.mjs`, `.cjs` are included on the same principle by
+#: which `.yml` and `.yaml` both appear here: a text language's spelling variants
+#: are treated uniformly, so a future `.mjs`/`.jsx`/`.cjs` source cannot silently
+#: fail closed. `.css` is deliberately NOT added: it is a distinct language (not a
+#: variant of an included family) and is absent from the approved skeleton.
 _TEXT_SUFFIXES = frozenset(
     {
         ".py",
@@ -52,6 +61,14 @@ _TEXT_SUFFIXES = frozenset(
         ".rst",
         ".mako",
         ".lock",
+        # frontend (Phase 0.5) UTF-8 text sources
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".html",
     }
 )
 #: Dotfiles and suffixless names that are text but carry no usable Path suffix.
