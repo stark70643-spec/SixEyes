@@ -67,6 +67,31 @@ jobs:
           cd backend
           uv lock --check
           uv sync --locked --all-extras --dev
+      # Frontend toolchain (Phase 0.5, DECISION D-5). GitHub-owned setup-node only;
+      # Node is exact-version-pinned (not a floating major) and no dependency cache
+      # is enabled in this revision — cross-branch cache restore is a poisoning
+      # surface, consistent with the uv "no cache in v1" posture above. pnpm is
+      # activated at its exact committed version through Corepack (bundled with
+      # Node), not a third-party action. The committed frozen pnpm-lock.yaml is the
+      # sole resolution authority; --ignore-scripts blocks lifecycle-script
+      # execution during install. The existing Make gates below remain the single
+      # CI authority for lint/type/test — no duplicate frontend commands are added.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.18.0"
+      - name: Activate pinned pnpm via Corepack
+        run: corepack enable && corepack prepare pnpm@10.12.1 --activate
+      - name: Assert pinned Node and pnpm toolchain versions
+        run: |
+          node_v="$(node --version)"
+          pnpm_v="$(pnpm --version)"
+          test "$node_v" = "v24.18.0" || { echo "Node $node_v != v24.18.0"; exit 1; }
+          test "$pnpm_v" = "10.12.1" || { echo "pnpm $pnpm_v != 10.12.1"; exit 1; }
+          echo "node=$node_v pnpm=$pnpm_v"
+      - name: Install frontend dependencies (frozen committed lockfile, no scripts)
+        run: |
+          cd frontend
+          pnpm install --frozen-lockfile --ignore-scripts
       - name: Secret scan (fail closed on plaintext credentials in tracked files)
         run: make secret-scan
       - name: Lint (ruff check + format check + import-linter boundary contracts)
