@@ -104,7 +104,16 @@ SixEyes/
 │   ├── ARCHITECTURE_LINKS.md
 │   └── MIGRATION_POLICY.md
 ├── frontend/
-│   └── .gitkeep
+│   ├── src/
+│   │   ├── App.test.tsx
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package.json
+│   ├── pnpm-lock.yaml
+│   ├── tsconfig.json
+│   └── vite.config.ts
 ├── schemas/
 │   ├── .gitkeep
 │   └── research_identity.schema.json

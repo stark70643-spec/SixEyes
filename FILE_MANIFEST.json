@@ -1,10 +1,10 @@
 {
   "artifact": "SixEyes Milestone 0 — Phase 0.5 PARTIAL (CI/CD pipeline and docs validation)",
   "root": "SixEyes/",
-  "status": "Phases 0.1-0.3 COMPLETE and ACCEPTED. Phase 0.4 PARTIAL / BLOCKED — 0.4.4 (contract/JSON-Schema parity) is UNRESOLVED and remains [~]. Phase 0.5 PARTIAL / BLOCKED — 0.5.3 (frontend skeleton) and 0.5.5 (live CI green) are UNRESOLVED and remain [~]; 0.5.4 carries a live-CI evidence residual and remains [~]. This artifact is NOT accepted, NOT certified, NOT complete, and NOT release-ready. No Phase 0.4 or Phase 0.5 acceptance tag exists. Milestone 0 NOT exited. Milestone 1 NOT begun.",
+  "status": "Phases 0.1-0.3 COMPLETE and ACCEPTED. Phase 0.4 PARTIAL / BLOCKED — 0.4.4 (contract/JSON-Schema parity) is UNRESOLVED and remains [~]. Phase 0.5 PARTIAL / BLOCKED — 0.5.5 (live CI green) is UNRESOLVED and remains [~]; 0.5.4 carries a live-CI evidence residual and remains [~]; 0.5.3 (frontend skeleton) is DONE [x] (LOCAL authoring: committed skeleton + genuine pnpm-lock.yaml; frozen-lockfile install recorded; frontend gates pass). This artifact is NOT accepted, NOT certified, NOT complete, and NOT release-ready. No Phase 0.4 or Phase 0.5 acceptance tag exists. Milestone 0 NOT exited. Milestone 1 NOT begun.",
   "generated_note": "FILE_MANIFEST.json enumerates every deliverable file except itself.",
-  "manifest_entry_count": 94,
-  "total_files_including_manifest": 95,
+  "manifest_entry_count": 102,
+  "total_files_including_manifest": 103,
   "checksum_algorithm": "SHA-256",
   "excludes_from_entries": [
     "FILE_MANIFEST.json"
@@ -34,10 +34,10 @@
   },
   "phase_0_5": {
     "schema_extension_note": "phase_0_5 is the single narrowly reviewed ADDITIVE metadata extension over the Phase 0.4 manifest schema. Every pre-existing top-level key and its meaning is preserved (phase_0_4 retained verbatim as historical record). The schema is NOT claimed unchanged.",
-    "status": "PARTIAL / BLOCKED — 0.5.3 and 0.5.5 unresolved; 0.5.4 live-CI residual",
+    "status": "PARTIAL / BLOCKED — 0.5.5 unresolved; 0.5.4 live-CI residual",
     "0.5.1": "[x] .github/workflows/ci.yml authored: gates + migration-postgres (postgres:16.4), minimum permissions, structurally and locally validated. Evidence boundary: live green belongs to 0.5.5 and does not exist.",
     "0.5.2": "[x] tools/docs_validation.py: stdlib, fail-closed, 14 dedicated tests; gate PASS (14 referenced IDs / 211 declarations at close-out).",
-    "0.5.3": "[~] PARTIAL/BLOCKED — no frontend file created. Unblock: approved Node/pnpm versions, genuine reviewed pnpm-lock.yaml, frozen-lockfile install, passing frontend gates.",
+    "0.5.3": "[x] frontend skeleton + genuine pnpm-lock.yaml (ceed9b17); frozen-lockfile install recorded at delivery; frontend gates lint/typecheck/test/build pass. LOCAL authoring done; hosted execution belongs to 0.5.4/0.5.5.",
     "0.5.4": "[~] command-level fail-closed proof exists (boundary/type/secret probes, byte-restored, zero residue) and the workflow structurally invokes those commands; a genuine GitHub Actions negative run is absent (blocked: network).",
     "0.5.5": "[~] blocked: network — no GitHub Actions run of any kind exists; nothing claimed.",
     "0.5.6": "[~] The frozen GAP-001 record remains unchanged. Phase 0.5 records implementation evidence and current disposition in the live verification layer. GAP-001 is NOT closed; E-6 unchanged."
@@ -57,8 +57,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "6ffb7dc696b86cc7802be398cd1fb8204045f3ba2404a6ebc35f0172c11ef893",
-      "size_bytes": 5347
+      "sha256": "019d954bce7cae7d7b032e799cb9ea2c6c267109fc12f28d2426647cee72f732",
+      "size_bytes": 6832
     },
     {
       "path": ".gitignore",
@@ -72,8 +72,8 @@
     },
     {
       "path": "BUILD_LOG.md",
-      "sha256": "4dc1b20fbf688b960b622d1c3e6a7860889a8d6d959c4261af6588c15a341683",
-      "size_bytes": 97018
+      "sha256": "f96eb5dffb03c3c553e4740a88547a87e88b2ad6b0c81555e29a0f45f32653bd",
+      "size_bytes": 101301
     },
     {
       "path": "CONTRIBUTING.md",
@@ -82,8 +82,8 @@
     },
     {
       "path": "MILESTONE_0_CHECKLIST.md",
-      "sha256": "3598bc281e4fb34cafe9bb7b780e3158d80aa093b9d4b5c86733bb8565fc6979",
-      "size_bytes": 37459
+      "sha256": "1299b8ac1ab1429d8e042cab31b5b37a7bcb4c7052b52559d43c07ad9d820405",
+      "size_bytes": 38847
     },
     {
       "path": "Makefile",
@@ -97,8 +97,8 @@
     },
     {
       "path": "TREE.txt",
-      "sha256": "c502f5b8af16aa106c6a75df91ee127f98bc82e8ae02b77eb8aeef2a6b593f3b",
-      "size_bytes": 5085
+      "sha256": "b594254fdf12af53498ffe7861eccb494fe3f2e6e47c108b060c90d0144fa604",
+      "size_bytes": 5358
     },
     {
       "path": "backend/alembic.ini",
@@ -367,8 +367,8 @@
     },
     {
       "path": "backend/app/tests/unit/test_secret_scan.py",
-      "sha256": "9351f55a1fdf27bd7c3ce1dca40252fae0368178082c3a1a1ad440c303c858a4",
-      "size_bytes": 9428
+      "sha256": "2a4c3d2405ed9a7c7b2983a4725903d06e4a1dbe2e6df9b48e72dcc845d4e02c",
+      "size_bytes": 12517
     },
     {
       "path": "backend/app/workers/__init__.py",
@@ -486,9 +486,49 @@
       "size_bytes": 3923
     },
     {
-      "path": "frontend/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "size_bytes": 0
+      "path": "frontend/eslint.config.js",
+      "sha256": "b4d41c50156eb5e311bde94fd36ff7a51663a67005b02acc582430ac951f318e",
+      "size_bytes": 575
+    },
+    {
+      "path": "frontend/index.html",
+      "sha256": "c4ba3cbaaeaf76458c62d1dde690f7a1f2674fdfec51371e61021670e666e734",
+      "size_bytes": 324
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "38f4ac21591e5fddd58daeb364f2b9ad6ca6f8288a645a8e138e4559500ac3e8",
+      "size_bytes": 722
+    },
+    {
+      "path": "frontend/pnpm-lock.yaml",
+      "sha256": "1dc2990a579ee48710d00207b1a645e4044d6f9815c2248a265878bb063bf24b",
+      "size_bytes": 62884
+    },
+    {
+      "path": "frontend/src/App.test.tsx",
+      "sha256": "22ba4a8ba6688eb1c786488500a124995bf2eaba0dc4c3dee61554d5d71637ba",
+      "size_bytes": 598
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "sha256": "e2635fa454fac5e23057e4f53e1cac8a6bb030410dadcbd7940143b1e7a0dec0",
+      "size_bytes": 534
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "sha256": "b04dda76cd03adeb06601989e5a1d539e6dbb7b84d43900a1bc35a0aca777066",
+      "size_bytes": 324
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "sha256": "9d02b9e3d70814948f060a80d6026287379dfe1bd5f6872923898064b3d41f54",
+      "size_bytes": 418
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "sha256": "539ba56e87b7f743c871cdd6b3b29e7137a2fc7318b994164cf3c8b89fddd973",
+      "size_bytes": 407
     },
     {
       "path": "schemas/.gitkeep",
@@ -517,8 +557,8 @@
     },
     {
       "path": "tools/secret_scan.py",
-      "sha256": "29518b09ed52780de9c3e31af3452234cfcf04c4b2c9e8a1d7047cb976d3803b",
-      "size_bytes": 14879
+      "sha256": "1940ad52f91ce36c6b214d4d1b7177be4b3e29e80fb60ca8823eca21ddeb33eb",
+      "size_bytes": 15691
     }
   ]
 }
