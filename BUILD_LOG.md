@@ -1722,3 +1722,60 @@ since Phase 0.2; no dependency added in Phase 0.5.
 `[~]` (typed-contract unblock belongs to Milestone 2 or later). **Milestone 0 is NOT
 accepted and NOT exited; no Phase 0.4, Phase 0.5, or Milestone 0 acceptance tag exists
 or may be created; Milestone 1 has not begun. Manual approvals remain enabled.**
+
+## 2026-07-19 — Phase 0.5 supplemental (LOCAL): frontend skeleton delivered, scanner suffixes, CI frozen-install — 0.5.3 → `[x]`; 0.5.4/0.5.5 remain `[~]`
+
+Three independently reviewable commits landed after the 2026-07-16 close-out. This is a
+documentation-only evidence record; no workflow, frontend, scanner, backend, manifest,
+architecture, or frozen-authority file is modified by this entry.
+
+### Commits recorded
+
+| Commit | Scope |
+|---|---|
+| `57bc29d51fce5b14c5bfeb7c5869b3956dc01185` | secret scanner classifies frontend source suffixes (`.ts/.tsx/.js/.jsx/.mjs/.cjs/.html` added to `_TEXT_SUFFIXES` — SCANNED by rules R1–R4, never skipped/allowlisted; `.css` deliberately still fails closed). No frontend file added; no secret rule, allowlist entry, or fail-closed guarantee weakened. |
+| `ceed9b17a359c12504d28286b8ad753b7ca669e2` | frontend skeleton + genuine pnpm lockfile (React 19 + TypeScript + Vite). Ten paths (supersedes `frontend/.gitkeep`): `package.json`, `tsconfig.json`, `vite.config.ts`, `eslint.config.js`, `index.html`, `src/main.tsx`, `src/App.tsx`, `src/App.test.tsx`, `pnpm-lock.yaml`. `packageManager pnpm@10.12.1`; `engines.node ">=24.18.0 <25.0.0"`; exact pins; no install lifecycle scripts; lockfile has 204 registry-only integrity resolutions (`registry.npmjs.org` only; no git/file/link/workspace/local/credential/floating source); no WebGL/charting/canvas/router/state/API-client/CSS-framework/auth/telemetry/browser-DOM dependency. |
+| `2505a91fa27d247bfa2730d77be493e213fd46c7` | CI installs frontend dependencies from the frozen lockfile before the Make gates (gates job only, +25 insertions, `migration-postgres` byte-identical): `actions/setup-node@v4` pinned Node `24.18.0` (no cache), Corepack `pnpm@10.12.1`, a fail-closed version assertion, then `pnpm install --frozen-lockfile --ignore-scripts` before the first Make gate; no duplicate frontend lint/type/test commands. |
+
+### Freshly measured local results (offline-capable; measurements, not invariants)
+
+- frontend lint: **PASS**
+- frontend typecheck: **PASS**
+- frontend test: **1 file, 1 test passed**
+- frontend build: **PASS**
+- `make secret-scan`: **PASS — 832 tracked text files scanned, 13 allowlisted matches**
+- `make lint`: **PASS** (ruff clean; 56 files format-clean; import-linter 7 kept / 0 broken)
+- `make type`: **PASS** (mypy strict, 55 source files)
+- `make test`: **942 backend tests passed, 12 skipped, plus 1 frontend test**
+- coverage: **93.33%, above the 90% floor** (`Required test coverage of 90.0% reached`)
+- `make migration-check`: **PASS** (1 migration complies)
+- `make docs-validate`: **PASS — 14 referenced IDs against 211 authority declarations**
+- workflow structural validation: **40/40 assertions passed**
+
+The 12 backend skips are the eleven live-PostgreSQL integration tests skipping for the
+correct reason (`MIGTEST_POSTGRES_ADMIN_URL` not set) plus the one dormant
+domain-independence forward guard. Nothing was deselected; the full suite was collected.
+
+### Evidence boundary (explicit)
+
+- The results above are **freshly measured offline-capable local evidence**.
+- The committed hosted workflow contains **Node 24.18.0, pnpm 10.12.1, and
+  `pnpm install --frozen-lockfile --ignore-scripts`** before all existing Make gates.
+- **The frozen-install runtime has not yet been exercised on GitHub-hosted runners.**
+- **No genuine hosted fail-closed negative run exists yet.**
+- **No genuine hosted PR-green run exists yet.**
+- **Local validation does not satisfy 0.5.4 or 0.5.5.**
+- **Phase 0.5 remains PARTIAL/BLOCKED.**
+- **Phase 0.4 remains PARTIAL/BLOCKED with 0.4.4 `[~]`.**
+- **Milestone 0 is not accepted or exited.**
+- **Milestone 1 has not begun.**
+- **No acceptance tag may be created.**
+
+### Checklist effect
+
+Task **0.5.3** (author frontend skeleton) is upgraded `[~]` → `[x]`: the skeleton files,
+a genuine reviewed `pnpm-lock.yaml`, the recorded frozen-lockfile install, and passing
+frontend gates now genuinely satisfy its criterion. **0.5.4 and 0.5.5 remain `[~]`**
+because a genuine hosted GitHub Actions negative run and PR-green run still do not exist.
+0.5.6, GAP-001, E-1–E-7, Milestone 0, and Phase 0.5 are **not** closed. `backend/uv.lock`
+SHA-256 `7e9f5a2a…435c27` — unchanged; no dependency added.

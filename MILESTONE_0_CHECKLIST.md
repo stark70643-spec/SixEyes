@@ -408,35 +408,52 @@ Evidence: `docs/verification/PHASE_0_4_VERIFICATION.md`.
       (unresolved ID / malformed or conflicting declarations / unreadable inputs /
       vacuous discovery); Makefile `docs-validate` repaired; 14 dedicated unit tests;
       gate PASS (14 referenced IDs / 211 authority declarations at close-out).
-- [~] 0.5.3 Author frontend skeleton (`package.json`, `tsconfig.json`,
+- [x] 0.5.3 Author frontend skeleton (`package.json`, `tsconfig.json`,
       `vite.config.ts`, `eslint.config.js`, minimal `src/`; no WebGL libs).
-      **PARTIAL/BLOCKED — no frontend file was created.** Unblock: approved Node/pnpm
-      versions; a genuine generated-and-reviewed `pnpm-lock.yaml`; frozen-lockfile
-      installation; passing frontend gates. Nothing was faked.
+      **Done (LOCAL, `ceed9b17`).** Ten paths added (superseding `frontend/.gitkeep`):
+      `package.json`, `tsconfig.json`, `vite.config.ts`, `eslint.config.js`,
+      `index.html`, `src/main.tsx`, `src/App.tsx`, `src/App.test.tsx`, and a genuine
+      pnpm-generated `pnpm-lock.yaml` (62,884 B; 204 registry-only integrity
+      resolutions; no git/file/link/workspace/local/credential/floating source). All
+      four unblock conditions satisfied: approved versions pinned (Node
+      `>=24.18.0 <25.0.0`, `packageManager pnpm@10.12.1`); genuine reviewed lockfile;
+      frozen-lockfile install recorded at delivery; frontend gates lint / typecheck /
+      test / build all PASS (freshly re-measured 2026-07-19). No
+      WebGL/charting/canvas/router/state/API-client/CSS-framework/auth/telemetry/
+      browser-DOM dependency. This is the LOCAL authoring task; hosted frozen-install
+      execution belongs to 0.5.4/0.5.5. Nothing was faked.
 - [~] 0.5.4 CI fails closed on boundary violation, secret, or type error.
-      **Evidence boundary: command-level proof exists; the live negative CI run is
-      absent.** Proven locally with trap-cleaned, byte-restored probes (`95f124d`
-      evidence): `make lint` exit 2 naming the import-linter contract "Core does not
-      depend on domain/services/api" BROKEN; `make type` exit 2 on a genuine
-      incompatible-return type; `make secret-scan` exit 2 on a planted token via a
-      temporary ALTERNATE git index, diagnostics redacted, real index byte-identical.
-      The committed workflow structurally invokes exactly those commands. A genuine
-      GitHub Actions negative run has never been observed (blocked: network) — same
-      unblock event as 0.5.5.
-- [~] 0.5.5 Live verification: CI green on a PR (blocked: network). No GitHub Actions
-      run of any kind exists; nothing is claimed.
+      **Evidence boundary: command-level + workflow-structural proof only; the live
+      negative CI run is absent.** Proven locally with trap-cleaned, byte-restored
+      probes (`95f124d` evidence): `make lint` exit 2 naming the import-linter contract
+      "Core does not depend on domain/services/api" BROKEN; `make type` exit 2 on a
+      genuine incompatible-return type; `make secret-scan` exit 2 on a planted token via
+      a temporary ALTERNATE git index, diagnostics redacted, real index byte-identical.
+      The scanner now also classifies frontend `.ts/.tsx/.js/.jsx/.mjs/.cjs/.html`
+      suffixes as scanned text (`57bc29d`), and the committed workflow installs frontend
+      deps from the frozen lockfile before those gates (`2505a91`; structural validation
+      40/40, freshly re-measured 2026-07-19). The committed workflow structurally invokes
+      exactly those commands. A genuine GitHub Actions negative run has still never been
+      observed (blocked: network) — same unblock event as 0.5.5.
+- [~] 0.5.5 Live verification: CI green on a PR (blocked: network). The workflow is now
+      fully authored and locally/structurally validated (including the frontend
+      frozen-install step, `2505a91`), but **no GitHub Actions run of any kind exists**;
+      nothing is claimed.
 - [~] 0.5.6 Update gap register: GAP-001 evidence-backed; Stage-1 items proven.
       **The frozen GAP-001 record remains unchanged. Phase 0.5 records implementation
       evidence and current disposition in the live verification layer.** Evidence-backed
       against the frozen resolution text: executable backend monorepo (gates green),
       committed dependency lock (`backend/uv.lock`), local dev environment, authored and
-      locally validated CI. NOT proven: the frontend half and its lockfile (0.5.3 `[~]`)
-      and live CI execution (0.5.5 `[~]`). **GAP-001 is NOT closed; E-6 unchanged.**
+      locally validated CI, and the frontend skeleton with its genuine committed
+      `pnpm-lock.yaml` (0.5.3 `[x]`, LOCAL). NOT proven: live CI execution (0.5.5 `[~]`)
+      — no hosted GitHub Actions run of any kind exists. **GAP-001 is NOT closed; E-6
+      unchanged. 0.5.6 remains `[~]`; Stage-1 proof incomplete.**
 
 **Phase 0.5 close-out: PARTIAL/BLOCKED — not accepted; no acceptance tag. Milestone 0 is
-not exited (E-1 unmet at minimum while 0.4.4 and the 0.5.3/0.5.4/0.5.5 blockers remain
-`[~]`). Milestone 1 has not begun.** Artifact: `SixEyes_Phase_0_5_PARTIAL.zip` —
-produced outside the repository, untracked, PARTIAL, never COMPLETED.
+not exited (E-1 unmet at minimum while 0.4.4 and the 0.5.4/0.5.5 blockers remain `[~]`;
+0.5.3 upgraded to `[x]` on 2026-07-19 — see BUILD_LOG). Milestone 1 has not begun.**
+Artifact: `SixEyes_Phase_0_5_PARTIAL.zip` — produced outside the repository, untracked,
+PARTIAL, never COMPLETED.
 
 ---
 
