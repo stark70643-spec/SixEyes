@@ -1,441 +1,564 @@
 {
-  "artifact": "SixEyes Milestone 0 — Phase 0.3 Rev4 (third post-audit correction) COMPLETED",
+  "artifact": "SixEyes Milestone 0 — Phase 0.5 PARTIAL (CI/CD pipeline and docs validation)",
   "root": "SixEyes/",
-  "status": "Phases 0.1 and 0.2 COMPLETE and ACCEPTED. Phase 0.3 Rev4 COMPLETED: all audit findings F0-F7 resolved, including live isolated-PostgreSQL verification. Phase 0.4 NOT started.",
+  "status": "Phases 0.1-0.3 COMPLETE and ACCEPTED. Phase 0.4 PARTIAL / BLOCKED — 0.4.4 (contract/JSON-Schema parity) is UNRESOLVED and remains [~]. Phase 0.5 PARTIAL / BLOCKED — 0.5.5 (live CI green) is UNRESOLVED and remains [~]; 0.5.4 carries a live-CI evidence residual and remains [~]; 0.5.3 (frontend skeleton) is DONE [x] (LOCAL authoring: committed skeleton + genuine pnpm-lock.yaml; frozen-lockfile install recorded; frontend gates pass). This artifact is NOT accepted, NOT certified, NOT complete, and NOT release-ready. No Phase 0.4 or Phase 0.5 acceptance tag exists. Milestone 0 NOT exited. Milestone 1 NOT begun.",
   "generated_note": "FILE_MANIFEST.json enumerates every deliverable file except itself.",
-  "manifest_entry_count": 80,
-  "total_files_including_manifest": 81,
+  "manifest_entry_count": 102,
+  "total_files_including_manifest": 103,
   "checksum_algorithm": "SHA-256",
   "excludes_from_entries": [
     "FILE_MANIFEST.json"
   ],
   "deliverable_exclusions": {
-    "note": "The deliverable tree excludes .env and .env.* (including .env.example, per the Rev4 close-out exclusion rules), .git/, backend/.venv/, all Python/type/lint/test/coverage caches, node_modules, OS/editor junk, the local-only docs/verification/evidence/f7-live-run-local.txt, and Claude job/temporary files.",
-    "env_example_excluded": true
+    "note": "Excluded: .env and .env.* (including .env.example); CLAUDE.md and the frozen authority trees (00_MASTER/, 22_CLAUDE_HANDOFF/, 14_DATA_BACKEND/, 17_TESTS_CERTIFICATION/, ...) which are INPUTS not deliverables; .git/; backend/.venv/; all Python/type/lint/test caches; coverage artifacts; node_modules; OS/editor junk; probe/temporary files; and the local-only docs/verification/evidence/f7-live-run-local.txt.",
+    "env_example_excluded": true,
+    "f7_local_evidence_excluded": true
   },
   "lockfile": {
     "path": "backend/uv.lock",
     "sha256": "7e9f5a2a81791e8c19ed6298bdfa9575bc619649edc8ca221b33c8dddf435c27",
     "unmodified_since_phase_0_2": true,
-    "note": "No dependency added in Rev4. Migration guard remains pure-stdlib."
+    "note": "No dependency added in Phase 0.4 or Phase 0.5."
   },
-  "phase_0_3_rev4": {
-    "audit_response": "all findings F0-F7 addressed; no ACR required",
-    "F0": "two-tier protected-table registry (16 destruction-protected / 13 append-only) + money-policy drift removed",
-    "F1": "guard rejects in-place UPDATE/MERGE/ON CONFLICT DO UPDATE/COPY on append-only tables (SIXEYES-DATA-DB-001 §8)",
-    "F2": "fail-closed raw-SQL policy: positive function allowlist, narrow templates, no arbitrary cast/operator/CTE/SET",
-    "F2_reflection_correction": "online listener additionally permits 9 reviewed read-only pg_catalog introspection functions SQLAlchemy emits, so real alembic upgrade works; destructive catalog functions still rejected",
-    "F3": "static AST: import allowlist, bind-escape, dynamic-execution and indirection rejected",
-    "F4": "alter_column/Column type enforcement: positive money (§7) and UTC (§6) allowlists, recursive, fail-closed on unresolved",
-    "F5": "integration harness repaired (dead helper removed, complete env, guaranteed throwaway-DB cleanup)",
-    "F6": "every non-live quality gate runnable and green from the repository root; nonzero exit propagation proven",
-    "F7": "live isolated-PostgreSQL verification: 23 integration tests passed against real PostgreSQL in disposable sixeyes_migtest_* databases; 0 leftover throwaways; application database and persistence marker untouched",
-    "evidence": "docs/verification/evidence/f7-live-run-redacted.txt (redacted; no credentials)"
+  "phase_0_4": {
+    "status": "PARTIAL / BLOCKED — 0.4.4 unresolved",
+    "0.4.1": "[x] pytest layout, fixtures, coverage floor 60 -> 90 (DECISION D-8)",
+    "0.4.2": "[x] import-linter: 5 -> 7 contracts kept, 0 broken (layers + api/infrastructure)",
+    "0.4.3": "[x] non-execution guard, MILESTONE-0 SCOPE ONLY (DECISION D-9): absence of capability proven; behavioural guards belong to Milestones 7/9",
+    "0.4.4": "[~] PARTIAL / BLOCKED — property-name, required-field, unknown-field-rejection and type/constraint parity cannot be proven without a typed Python contract for the six research_identity fields. None exists. Deliberately NOT faked.",
+    "0.4.5": "[x] tests for adopted deterministic helpers; coverage 91.87% -> 93.33%",
+    "0.4.6": "[x] make test: 899 passed, 12 skipped, 93.33%, fail_under=90 reached, exit 0",
+    "unblock_condition_0_4_4": "A genuine canonical typed Python contract representing all six research_identity fields (genome_id, campaign_id, generation_id, genome_record_id, campaign_record_id, generation_record_id) supporting ALL FOUR blockers. Adopted in its authorized phase (contract adoption, Milestone 2+ — NOT Phase 0.4).",
+    "acceptance_tag": "NONE — Phase 0.4 is not accepted",
+    "evidence": "docs/verification/PHASE_0_4_VERIFICATION.md"
+  },
+  "phase_0_5": {
+    "schema_extension_note": "phase_0_5 is the single narrowly reviewed ADDITIVE metadata extension over the Phase 0.4 manifest schema. Every pre-existing top-level key and its meaning is preserved (phase_0_4 retained verbatim as historical record). The schema is NOT claimed unchanged.",
+    "status": "PARTIAL / BLOCKED — 0.5.5 unresolved; 0.5.4 live-CI residual",
+    "0.5.1": "[x] .github/workflows/ci.yml authored: gates + migration-postgres (postgres:16.4), minimum permissions, structurally and locally validated. Evidence boundary: live green belongs to 0.5.5 and does not exist.",
+    "0.5.2": "[x] tools/docs_validation.py: stdlib, fail-closed, 14 dedicated tests; gate PASS (14 referenced IDs / 211 declarations at close-out).",
+    "0.5.3": "[x] frontend skeleton + genuine pnpm-lock.yaml (ceed9b17); frozen-lockfile install recorded at delivery; frontend gates lint/typecheck/test/build pass. LOCAL authoring done; hosted execution belongs to 0.5.4/0.5.5.",
+    "0.5.4": "[~] command-level fail-closed proof exists (boundary/type/secret probes, byte-restored, zero residue) and the workflow structurally invokes those commands; a genuine GitHub Actions negative run is absent (blocked: network).",
+    "0.5.5": "[~] blocked: network — no GitHub Actions run of any kind exists; nothing claimed.",
+    "0.5.6": "[~] The frozen GAP-001 record remains unchanged. Phase 0.5 records implementation evidence and current disposition in the live verification layer. GAP-001 is NOT closed; E-6 unchanged."
   },
   "tracked_beyond_milestone_0": [
-    "Extend protected_tables.py with the funded-rule version-history table when the Accounts schema defines it (name deliberately NOT invented)."
+    "Extend protected_tables.py with the funded-rule version-history table when the Accounts schema defines it (name deliberately NOT invented).",
+    "Close 0.4.4's four blocked parity properties when a typed Python contract for research_identity is adopted (Milestone 2+).",
+    "Place app.models / app.schemas / app.repositories / app.workers in the import-linter layer order when the owning milestone defines their contents (empty today; ordering them now would invent architecture).",
+    "Add an import-linter `independence` contract for domain subpackages once a second domain exists (a one-module independence contract proves nothing)."
   ],
   "open_acrs": "none",
   "files": [
     {
       "path": ".editorconfig",
-      "size_bytes": 338,
-      "sha256": "c2399dca25bd93d988b0239198b62a48efa80d7bdec258db84208bd3380f931f"
+      "sha256": "c2399dca25bd93d988b0239198b62a48efa80d7bdec258db84208bd3380f931f",
+      "size_bytes": 338
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "019d954bce7cae7d7b032e799cb9ea2c6c267109fc12f28d2426647cee72f732",
+      "size_bytes": 6832
     },
     {
       "path": ".gitignore",
-      "size_bytes": 766,
-      "sha256": "b08a2af74949e2eb95784796494b7e9ed529048d88227e01d9ed6ceb6c204a96"
+      "sha256": "b08a2af74949e2eb95784796494b7e9ed529048d88227e01d9ed6ceb6c204a96",
+      "size_bytes": 766
     },
     {
       "path": ".pre-commit-config.yaml",
-      "size_bytes": 842,
-      "sha256": "97e885ef09045c88876596806388df639297ac0ced8b3a6a9dbcc1230510300a"
+      "sha256": "97e885ef09045c88876596806388df639297ac0ced8b3a6a9dbcc1230510300a",
+      "size_bytes": 842
     },
     {
       "path": "BUILD_LOG.md",
-      "size_bytes": 72002,
-      "sha256": "1517278246cf1b6180d181d23881c39150397ff42d26dd6ad135d95b5c862fad"
+      "sha256": "f96eb5dffb03c3c553e4740a88547a87e88b2ad6b0c81555e29a0f45f32653bd",
+      "size_bytes": 101301
     },
     {
       "path": "CONTRIBUTING.md",
-      "size_bytes": 2376,
-      "sha256": "2991d69303df4c3eb8f9886ee68c555ef29a91a8376cb93c481aef84daf0741d"
+      "sha256": "2991d69303df4c3eb8f9886ee68c555ef29a91a8376cb93c481aef84daf0741d",
+      "size_bytes": 2376
     },
     {
       "path": "MILESTONE_0_CHECKLIST.md",
-      "size_bytes": 23460,
-      "sha256": "c8e13763ce4d5c198fd9a0947dd60a773d80f069641a4c03a7202093fc79b41c"
+      "sha256": "1299b8ac1ab1429d8e042cab31b5b37a7bcb4c7052b52559d43c07ad9d820405",
+      "size_bytes": 38847
     },
     {
       "path": "Makefile",
-      "size_bytes": 4440,
-      "sha256": "49af8d5187d10e1f4dc4098bc13eeb68066cf6b62a3235e09fe83d0ea546dde0"
+      "sha256": "ffe7a52e54862cf9139d9f9a9811e4faa34e02ef20505a4700232ca60cb5f61d",
+      "size_bytes": 5974
     },
     {
       "path": "README.md",
-      "size_bytes": 2591,
-      "sha256": "369b244565f8223cc9a6d9245ccb08e0aefc8a2774d2e86d135ef0a85262ad34"
+      "sha256": "369b244565f8223cc9a6d9245ccb08e0aefc8a2774d2e86d135ef0a85262ad34",
+      "size_bytes": 2591
     },
     {
       "path": "TREE.txt",
-      "size_bytes": 4351,
-      "sha256": "f870e05841aeb5bd12c3f1f806c396a1b5624f03835161aa8e7a40bc063645cd"
+      "sha256": "b594254fdf12af53498ffe7861eccb494fe3f2e6e47c108b060c90d0144fa604",
+      "size_bytes": 5358
     },
     {
       "path": "backend/alembic.ini",
-      "size_bytes": 2240,
-      "sha256": "fb23a61a9612265d82ee312d67ba6617ee7afd236dca5b7dbc4f0c3e3e287cbd"
+      "sha256": "fb23a61a9612265d82ee312d67ba6617ee7afd236dca5b7dbc4f0c3e3e287cbd",
+      "size_bytes": 2240
     },
     {
       "path": "backend/app/__init__.py",
-      "size_bytes": 46,
-      "sha256": "5e649aa7bc9e069c3aaf2f6fe5e63809a3a7e43582534a7facc1b8cff415a5fb"
+      "sha256": "5e649aa7bc9e069c3aaf2f6fe5e63809a3a7e43582534a7facc1b8cff415a5fb",
+      "size_bytes": 46
     },
     {
       "path": "backend/app/api/__init__.py",
-      "size_bytes": 93,
-      "sha256": "1f6639208d80810dc5b89b29b904248d5bc61c5c80918b208d9b95721d6fa55b"
+      "sha256": "1f6639208d80810dc5b89b29b904248d5bc61c5c80918b208d9b95721d6fa55b",
+      "size_bytes": 93
     },
     {
       "path": "backend/app/core/__init__.py",
-      "size_bytes": 94,
-      "sha256": "909c10549fd39e5958962827c1b5d6cbb06d33c3a07cf34f583b005083265de4"
+      "sha256": "909c10549fd39e5958962827c1b5d6cbb06d33c3a07cf34f583b005083265de4",
+      "size_bytes": 94
     },
     {
       "path": "backend/app/core/clock.py",
-      "size_bytes": 1216,
-      "sha256": "785d928c1377dcfbb50b80439aad0f9877d9814a9b83a3c522185dda38479e90"
+      "sha256": "785d928c1377dcfbb50b80439aad0f9877d9814a9b83a3c522185dda38479e90",
+      "size_bytes": 1216
     },
     {
       "path": "backend/app/core/config.py",
-      "size_bytes": 8682,
-      "sha256": "0ceda35a897d8356485e55271747b4076a0643f49e31df74e45554f0a1fd1edf"
+      "sha256": "0ceda35a897d8356485e55271747b4076a0643f49e31df74e45554f0a1fd1edf",
+      "size_bytes": 8682
     },
     {
       "path": "backend/app/core/env_keys.py",
-      "size_bytes": 4162,
-      "sha256": "a75567c2a70ba0765d5cc14c86871d0f9ff5d3de044989d03612f414b07e3194"
+      "sha256": "a75567c2a70ba0765d5cc14c86871d0f9ff5d3de044989d03612f414b07e3194",
+      "size_bytes": 4162
     },
     {
       "path": "backend/app/core/errors.py",
-      "size_bytes": 629,
-      "sha256": "164d5cbdf123343a35a11e50f071a266d75332fae396ffa31b7e9ddf089fd9f2"
+      "sha256": "164d5cbdf123343a35a11e50f071a266d75332fae396ffa31b7e9ddf089fd9f2",
+      "size_bytes": 629
     },
     {
       "path": "backend/app/core/ids.py",
-      "size_bytes": 4214,
-      "sha256": "4a5572a372dd0a3799dc9cff4818b799ad71c09f7c472320c1780484c44592e3"
+      "sha256": "4a5572a372dd0a3799dc9cff4818b799ad71c09f7c472320c1780484c44592e3",
+      "size_bytes": 4214
     },
     {
       "path": "backend/app/core/references.py",
-      "size_bytes": 4584,
-      "sha256": "12e94ddfc8ec0662f082870098b17f97bca19cdbf343200bdcb002f0d4bf3015"
+      "sha256": "12e94ddfc8ec0662f082870098b17f97bca19cdbf343200bdcb002f0d4bf3015",
+      "size_bytes": 4584
     },
     {
       "path": "backend/app/domain/__init__.py",
-      "size_bytes": 96,
-      "sha256": "eb837459a63c87a10facb4270b7e3b79e76226e676cf1e28f4bbf4b9e71bcfe8"
+      "sha256": "eb837459a63c87a10facb4270b7e3b79e76226e676cf1e28f4bbf4b9e71bcfe8",
+      "size_bytes": 96
     },
     {
       "path": "backend/app/domain/research/__init__.py",
-      "size_bytes": 99,
-      "sha256": "219942dfdeb1a59d0a15add61bb50327b0cd984303e9c5bbf5bdf139bb5451a8"
+      "sha256": "219942dfdeb1a59d0a15add61bb50327b0cd984303e9c5bbf5bdf139bb5451a8",
+      "size_bytes": 99
     },
     {
       "path": "backend/app/domain/research/identity.py",
-      "size_bytes": 4864,
-      "sha256": "10f441310c862d983f7e03710c0e2b3e3e5274dd1d0f7637f7153a52f17e9741"
+      "sha256": "10f441310c862d983f7e03710c0e2b3e3e5274dd1d0f7637f7153a52f17e9741",
+      "size_bytes": 4864
     },
     {
       "path": "backend/app/infrastructure/__init__.py",
-      "size_bytes": 63,
-      "sha256": "b2bc016abd4eec8f74a1de4374886dbfba16883a49e709bd47d0275617d493d7"
+      "sha256": "b2bc016abd4eec8f74a1de4374886dbfba16883a49e709bd47d0275617d493d7",
+      "size_bytes": 63
     },
     {
       "path": "backend/app/infrastructure/database/__init__.py",
-      "size_bytes": 86,
-      "sha256": "36c7725678c977166291a29d782625efc30826c8603214b418e11154d8d9ab75"
+      "sha256": "36c7725678c977166291a29d782625efc30826c8603214b418e11154d8d9ab75",
+      "size_bytes": 86
     },
     {
       "path": "backend/app/infrastructure/database/column_policy.py",
-      "size_bytes": 3014,
-      "sha256": "9f69ae1d8eadab56a776982f0a3fca4756cc9fba38bb99cfb0880c572b78fa90"
+      "sha256": "9f69ae1d8eadab56a776982f0a3fca4756cc9fba38bb99cfb0880c572b78fa90",
+      "size_bytes": 3014
     },
     {
       "path": "backend/app/infrastructure/database/migration_guard.py",
-      "size_bytes": 48612,
-      "sha256": "152948a8f3495c41fcd0a0e213672ffbba285cfc55c3eda7d84dff483e8dd49c"
+      "sha256": "152948a8f3495c41fcd0a0e213672ffbba285cfc55c3eda7d84dff483e8dd49c",
+      "size_bytes": 48612
     },
     {
       "path": "backend/app/infrastructure/database/migration_policy.py",
-      "size_bytes": 45592,
-      "sha256": "9a7569232678aac9acbaac17873b61aa914a54e115b41aa007679727da2099bb"
+      "sha256": "9a7569232678aac9acbaac17873b61aa914a54e115b41aa007679727da2099bb",
+      "size_bytes": 45592
     },
     {
       "path": "backend/app/infrastructure/database/migration_preflight.py",
-      "size_bytes": 2182,
-      "sha256": "1d19f8d1132e092d218b76b78a868533e0c9c25ef2fce187bc9773f0060b1579"
+      "sha256": "1d19f8d1132e092d218b76b78a868533e0c9c25ef2fce187bc9773f0060b1579",
+      "size_bytes": 2182
     },
     {
       "path": "backend/app/infrastructure/database/naming.py",
-      "size_bytes": 1278,
-      "sha256": "d10e9c6791854c62e9fb00138cec05a14a656fb87652186fac9fef7fe92c9507"
+      "sha256": "d10e9c6791854c62e9fb00138cec05a14a656fb87652186fac9fef7fe92c9507",
+      "size_bytes": 1278
     },
     {
       "path": "backend/app/infrastructure/database/protected_tables.py",
-      "size_bytes": 9698,
-      "sha256": "e7958182b5fd02f6379e99dd234a1aeff0b454dd6be9951f7a1a6cd7bd925300"
+      "sha256": "e7958182b5fd02f6379e99dd234a1aeff0b454dd6be9951f7a1a6cd7bd925300",
+      "size_bytes": 9698
     },
     {
       "path": "backend/app/infrastructure/secrets/__init__.py",
-      "size_bytes": 59,
-      "sha256": "72e606a0f0a38b3ff35c6fd7d68c6723ab32056a73f36cbeaa8ec9c46aab20c4"
+      "sha256": "72e606a0f0a38b3ff35c6fd7d68c6723ab32056a73f36cbeaa8ec9c46aab20c4",
+      "size_bytes": 59
     },
     {
       "path": "backend/app/infrastructure/secrets/resolver.py",
-      "size_bytes": 3405,
-      "sha256": "61b9d200e7182c588e8462282a740559f83db22ce02acb717c81f3918d1d8220"
+      "sha256": "61b9d200e7182c588e8462282a740559f83db22ce02acb717c81f3918d1d8220",
+      "size_bytes": 3405
     },
     {
       "path": "backend/app/models/__init__.py",
-      "size_bytes": 96,
-      "sha256": "914f86ed769a32439dba4cde7090d0a0833315e438ff353f3142d0d350e23e9b"
+      "sha256": "914f86ed769a32439dba4cde7090d0a0833315e438ff353f3142d0d350e23e9b",
+      "size_bytes": 96
     },
     {
       "path": "backend/app/repositories/__init__.py",
-      "size_bytes": 102,
-      "sha256": "534dd56158787884907de0da6106c469e7771e08cf6f567c0d48fd8c43433f62"
+      "sha256": "534dd56158787884907de0da6106c469e7771e08cf6f567c0d48fd8c43433f62",
+      "size_bytes": 102
     },
     {
       "path": "backend/app/schemas/__init__.py",
-      "size_bytes": 97,
-      "sha256": "a48e5609138acc1b1d43b6d4fd2fe0bc2ec95fdaa73e67a84022f5df7e12a041"
+      "sha256": "a48e5609138acc1b1d43b6d4fd2fe0bc2ec95fdaa73e67a84022f5df7e12a041",
+      "size_bytes": 97
     },
     {
       "path": "backend/app/services/__init__.py",
-      "size_bytes": 98,
-      "sha256": "0b4bf28bc884c4765df2a015da810b5bc18278583671ba2d32ef26913d54be2c"
+      "sha256": "0b4bf28bc884c4765df2a015da810b5bc18278583671ba2d32ef26913d54be2c",
+      "size_bytes": 98
     },
     {
       "path": "backend/app/tests/__init__.py",
-      "size_bytes": 37,
-      "sha256": "8612e2841d78bff63e29d60d129924bd485473939f37a087b23852bb05d64b26"
+      "sha256": "8612e2841d78bff63e29d60d129924bd485473939f37a087b23852bb05d64b26",
+      "size_bytes": 37
     },
     {
       "path": "backend/app/tests/architecture/__init__.py",
-      "size_bytes": 26,
-      "sha256": "2d8a7a9dd6c061f429bb4ca214cc2a9335e64221211505ea7e6f999b2f1e95cf"
+      "sha256": "2d8a7a9dd6c061f429bb4ca214cc2a9335e64221211505ea7e6f999b2f1e95cf",
+      "size_bytes": 26
+    },
+    {
+      "path": "backend/app/tests/architecture/test_layer_boundaries.py",
+      "sha256": "5b59d515817ee7ebaed5c05da8f9cc998cbffaced5c28b1709804b7e3c474ce7",
+      "size_bytes": 15010
+    },
+    {
+      "path": "backend/app/tests/architecture/test_non_execution_boundary.py",
+      "sha256": "985f16f217d7cbbcb9daa8a1bc11818a03671fa19e3d9010057b182b296af84e",
+      "size_bytes": 39074
     },
     {
       "path": "backend/app/tests/architecture/test_research_id_guards.py",
-      "size_bytes": 1705,
-      "sha256": "e8c9bc6237cbfad1167f5924587cefb29d70e82f64e4969edc1f51a72b101c36"
+      "sha256": "e8c9bc6237cbfad1167f5924587cefb29d70e82f64e4969edc1f51a72b101c36",
+      "size_bytes": 1705
+    },
+    {
+      "path": "backend/app/tests/architecture/test_test_taxonomy.py",
+      "sha256": "b63625de48407e03d68f4b1c2578fa19bae1f1da2b7e76be910413da006a2785",
+      "size_bytes": 8707
+    },
+    {
+      "path": "backend/app/tests/conftest.py",
+      "sha256": "3bdd87e975aba3be3f1ebcd4efde0a26ab9988a72ca1d42461878ffaabb85921",
+      "size_bytes": 1387
     },
     {
       "path": "backend/app/tests/contract/__init__.py",
-      "size_bytes": 22,
-      "sha256": "773567ac711f72d29719463c411bc669b09c7b7ba0d981fd2aaa8e3342e76175"
+      "sha256": "773567ac711f72d29719463c411bc669b09c7b7ba0d981fd2aaa8e3342e76175",
+      "size_bytes": 22
     },
     {
       "path": "backend/app/tests/contract/test_research_identity_schema_parity.py",
-      "size_bytes": 3350,
-      "sha256": "98c4875ae96fcd538c6cd722cf1247e1a7375e0e33af1c0fefacd41e8855b4fc"
+      "sha256": "98c4875ae96fcd538c6cd722cf1247e1a7375e0e33af1c0fefacd41e8855b4fc",
+      "size_bytes": 3350
+    },
+    {
+      "path": "backend/app/tests/contract/test_schema_parity.py",
+      "sha256": "659e894991e985eac7b73df2c327b4153a2f6ba90b518c8b1262c5a222fbeb3b",
+      "size_bytes": 21687
     },
     {
       "path": "backend/app/tests/integration/__init__.py",
-      "size_bytes": 25,
-      "sha256": "9b2ca0b32cc3b595848682e6ced8e87a76f93e029c434b56ec733f8edef06357"
+      "sha256": "9b2ca0b32cc3b595848682e6ced8e87a76f93e029c434b56ec733f8edef06357",
+      "size_bytes": 25
     },
     {
       "path": "backend/app/tests/integration/test_migrations_postgres.py",
-      "size_bytes": 25951,
-      "sha256": "77faee69cef6efd9a5759f99fb37a9fad8762f5530489eee7eeb7054fd4f77b3"
+      "sha256": "77faee69cef6efd9a5759f99fb37a9fad8762f5530489eee7eeb7054fd4f77b3",
+      "size_bytes": 25951
     },
     {
       "path": "backend/app/tests/unit/__init__.py",
-      "size_bytes": 18,
-      "sha256": "71ea5ca4145ccab694d1c7b4f426289b2fea907b022413bd89e3e8ad9564c419"
+      "sha256": "71ea5ca4145ccab694d1c7b4f426289b2fea907b022413bd89e3e8ad9564c419",
+      "size_bytes": 18
     },
     {
       "path": "backend/app/tests/unit/test_clock.py",
-      "size_bytes": 1489,
-      "sha256": "33a40c9a3eba8e37cf6ef4506f08328e230defe21275f1f4db27e907cba58a64"
+      "sha256": "da28a4248337a2cfa9bf3fa8ef7de1010f6eabf9c6f69eac818ddedbe8d99054",
+      "size_bytes": 4955
     },
     {
       "path": "backend/app/tests/unit/test_config.py",
-      "size_bytes": 4178,
-      "sha256": "151ae5322fe40d86ffccb98931086fdcf81ac5523d94658790fb5e28e65df679"
+      "sha256": "5f79c3bd1c1f8a3a261f4cbb3ff77ff8e4d25610eaf4dbc265d60391cc16872b",
+      "size_bytes": 7611
+    },
+    {
+      "path": "backend/app/tests/unit/test_docs_validation.py",
+      "sha256": "8cc220ec7b834ec9de86faca0433b297ff9f5e49590cd1ba2cd2f5c2d8aaaebe",
+      "size_bytes": 8391
     },
     {
       "path": "backend/app/tests/unit/test_env_keys.py",
-      "size_bytes": 3502,
-      "sha256": "d588f1dd3e0508c15f9e1d87a3f3883344a5626623ac348ef41a7d4af6a29dea"
+      "sha256": "d588f1dd3e0508c15f9e1d87a3f3883344a5626623ac348ef41a7d4af6a29dea",
+      "size_bytes": 3502
+    },
+    {
+      "path": "backend/app/tests/unit/test_errors.py",
+      "sha256": "2193f99000439a3d00a445b5e5937d23e4e5e660065c89cc9f8a88042fad4049",
+      "size_bytes": 2836
     },
     {
       "path": "backend/app/tests/unit/test_ids.py",
-      "size_bytes": 3375,
-      "sha256": "d68b14b51e1968ed29b8b856a1f488bc6370bc0e8107b23ded25186368595e31"
+      "sha256": "b106eaed576ad1b203f5e76e267d4931881b7b675e5e3c0a4abf415df92c3d66",
+      "size_bytes": 8933
     },
     {
       "path": "backend/app/tests/unit/test_migration_config.py",
-      "size_bytes": 4011,
-      "sha256": "e547d20ae425d176e9cb6a186815580c08bccf106a7031a864d8c2ec94b8f0bf"
+      "sha256": "e547d20ae425d176e9cb6a186815580c08bccf106a7031a864d8c2ec94b8f0bf",
+      "size_bytes": 4011
     },
     {
       "path": "backend/app/tests/unit/test_migration_guard.py",
-      "size_bytes": 18763,
-      "sha256": "c04c6af693e8a0e9630868a0bfcfb5f911b913ee8763f9ef779875e2b38151b4"
+      "sha256": "c04c6af693e8a0e9630868a0bfcfb5f911b913ee8763f9ef779875e2b38151b4",
+      "size_bytes": 18763
     },
     {
       "path": "backend/app/tests/unit/test_migration_policy.py",
-      "size_bytes": 30650,
-      "sha256": "e9213247e0ca9b5c62d8f08f772ec435942abd34d56a51b1fbc1324821fa1ca7"
+      "sha256": "e9213247e0ca9b5c62d8f08f772ec435942abd34d56a51b1fbc1324821fa1ca7",
+      "size_bytes": 30650
+    },
+    {
+      "path": "backend/app/tests/unit/test_migration_preflight.py",
+      "sha256": "3b01620a9c825b91c612b765bb275c5aec9720ba58714287835f067d8f458af8",
+      "size_bytes": 5470
     },
     {
       "path": "backend/app/tests/unit/test_migration_rawsql_policy.py",
-      "size_bytes": 14520,
-      "sha256": "8b4a091a8eba0ee88c94dc6891c2e67cd930c12f47913d7ab41a13da5dd3d8b0"
+      "sha256": "8b4a091a8eba0ee88c94dc6891c2e67cd930c12f47913d7ab41a13da5dd3d8b0",
+      "size_bytes": 14520
     },
     {
       "path": "backend/app/tests/unit/test_references.py",
-      "size_bytes": 3422,
-      "sha256": "5d0d64cc3391381faad63a9e14232557cf52ece37ab0d05369e4fe48fb83cb4e"
+      "sha256": "5d0d64cc3391381faad63a9e14232557cf52ece37ab0d05369e4fe48fb83cb4e",
+      "size_bytes": 3422
     },
     {
       "path": "backend/app/tests/unit/test_research_identity.py",
-      "size_bytes": 3522,
-      "sha256": "68782e0eda0b5b0154ec70c77d323aa8e7c235f9738b0e2355b7064fa5b75739"
+      "sha256": "68782e0eda0b5b0154ec70c77d323aa8e7c235f9738b0e2355b7064fa5b75739",
+      "size_bytes": 3522
+    },
+    {
+      "path": "backend/app/tests/unit/test_secret_scan.py",
+      "sha256": "2a4c3d2405ed9a7c7b2983a4725903d06e4a1dbe2e6df9b48e72dcc845d4e02c",
+      "size_bytes": 12517
     },
     {
       "path": "backend/app/workers/__init__.py",
-      "size_bytes": 97,
-      "sha256": "4e2df3cd6e1a041ace5bf5d45af891c4a083a37567118ed7317b4f500ec14717"
+      "sha256": "4e2df3cd6e1a041ace5bf5d45af891c4a083a37567118ed7317b4f500ec14717",
+      "size_bytes": 97
     },
     {
       "path": "backend/migrations/env.py",
-      "size_bytes": 5588,
-      "sha256": "5afad1ac1b5d9dae4290650ab2f88934f7bb05bb59f9c90b6b116424a8c3eb64"
+      "sha256": "5afad1ac1b5d9dae4290650ab2f88934f7bb05bb59f9c90b6b116424a8c3eb64",
+      "size_bytes": 5588
     },
     {
       "path": "backend/migrations/script.py.mako",
-      "size_bytes": 1679,
-      "sha256": "c7ceeba833d00015afc727fb175de7d02c5c79cbff53581269e482f6480a9b77"
+      "sha256": "c7ceeba833d00015afc727fb175de7d02c5c79cbff53581269e482f6480a9b77",
+      "size_bytes": 1679
     },
     {
       "path": "backend/migrations/versions/0001_baseline.py",
-      "size_bytes": 1959,
-      "sha256": "09dc333954e0f1d30e4ae22b55bfc04210b904070d539f93576643228319cf57"
+      "sha256": "09dc333954e0f1d30e4ae22b55bfc04210b904070d539f93576643228319cf57",
+      "size_bytes": 1959
     },
     {
       "path": "backend/pyproject.toml",
-      "size_bytes": 4969,
-      "sha256": "51657eae439cd89d60a3b2d8b702ca48d15395a4f8b76731004fbde7934bc6e5"
+      "sha256": "3a15e4309b384486332e10a3dcc645386edf4d3139bab7c986a60f6aaa8c70f9",
+      "size_bytes": 7889
     },
     {
       "path": "backend/uv.lock",
-      "size_bytes": 182745,
-      "sha256": "7e9f5a2a81791e8c19ed6298bdfa9575bc619649edc8ca221b33c8dddf435c27"
+      "sha256": "7e9f5a2a81791e8c19ed6298bdfa9575bc619649edc8ca221b33c8dddf435c27",
+      "size_bytes": 182745
     },
     {
       "path": "docker-compose.yml",
-      "size_bytes": 2438,
-      "sha256": "215e77ef9e37689d0fbc1e6acb661a2c8e73b64315a76d8913311786d8d5279d"
+      "sha256": "215e77ef9e37689d0fbc1e6acb661a2c8e73b64315a76d8913311786d8d5279d",
+      "size_bytes": 2438
     },
     {
       "path": "docs/ARCHITECTURE_LINKS.md",
-      "size_bytes": 3419,
-      "sha256": "0cc109e70cbb8a542cb747c05ccc5669be3795d33b123ca40ffa7a6da7d5129a"
+      "sha256": "87ceb068ff88ffd605f91d7f89c403700382dd65177da0b04190a179431e6572",
+      "size_bytes": 7504
     },
     {
       "path": "docs/MIGRATION_POLICY.md",
-      "size_bytes": 20893,
-      "sha256": "57d478137f3fe2ad4e8a725886576da4f38d8c0f5b78c029c7dde1733db7e6cc"
+      "sha256": "57d478137f3fe2ad4e8a725886576da4f38d8c0f5b78c029c7dde1733db7e6cc",
+      "size_bytes": 20893
     },
     {
       "path": "docs/adr/0001-milestone-0-foundation-decisions.md",
-      "size_bytes": 2946,
-      "sha256": "f5eb59dd655fdc26e68bd48c8ad36461d50de91094ccf2e450ada59dbff1645f"
+      "sha256": "f5eb59dd655fdc26e68bd48c8ad36461d50de91094ccf2e450ada59dbff1645f",
+      "size_bytes": 2946
     },
     {
       "path": "docs/adr/ACR-0001-id-namespace-reconciliation.md",
-      "size_bytes": 9433,
-      "sha256": "46935f5f7145a62df182f44e84b86b1fb1af9862e3cce696b5d2e12fbe31aeb1"
+      "sha256": "46935f5f7145a62df182f44e84b86b1fb1af9862e3cce696b5d2e12fbe31aeb1",
+      "size_bytes": 9433
     },
     {
       "path": "docs/verification/DOCKER_VERIFICATION.md",
-      "size_bytes": 4734,
-      "sha256": "0e356c5d5029f6783d94bf4d7825fbeef5a947c4ae009930eadae1b02497f520"
+      "sha256": "0e356c5d5029f6783d94bf4d7825fbeef5a947c4ae009930eadae1b02497f520",
+      "size_bytes": 4734
     },
     {
       "path": "docs/verification/PHASE_0_3_VERIFICATION.md",
-      "size_bytes": 10598,
-      "sha256": "f7718948be87e29f9a8f58e9060f18311b25862bc968f62504b599d65539ad96"
+      "sha256": "f7718948be87e29f9a8f58e9060f18311b25862bc968f62504b599d65539ad96",
+      "size_bytes": 10598
+    },
+    {
+      "path": "docs/verification/PHASE_0_4_VERIFICATION.md",
+      "sha256": "6691977702ccb588e3c960e7513a1733f916a4ffd44cb00139fff0cf79dcd523",
+      "size_bytes": 13210
+    },
+    {
+      "path": "docs/verification/PHASE_0_5_VERIFICATION.md",
+      "sha256": "7b55c74081e1ac0732ea084895283f4f0e4920630541f6910aa7c8c44f6a2b28",
+      "size_bytes": 10730
     },
     {
       "path": "docs/verification/evidence/f7-live-run-redacted.txt",
-      "size_bytes": 1184,
-      "sha256": "aacfe795efe7bd24ad2517bbe6d8726732288959e2cdb4c51bf90ae513114ec4"
+      "sha256": "aacfe795efe7bd24ad2517bbe6d8726732288959e2cdb4c51bf90ae513114ec4",
+      "size_bytes": 1184
     },
     {
       "path": "docs/verification/evidence/phase02-compose-ps-after-restart.txt",
-      "size_bytes": 728,
-      "sha256": "fd46dcee42bd1d18cc41e3c59a0efd04d6c2cbaad074eaed2d633a861822c992"
+      "sha256": "fd46dcee42bd1d18cc41e3c59a0efd04d6c2cbaad074eaed2d633a861822c992",
+      "size_bytes": 728
     },
     {
       "path": "docs/verification/evidence/phase02-compose-ps-before-restart.txt",
-      "size_bytes": 720,
-      "sha256": "93a0cb7dc5415a6da1b1d58607c3a075702f6473b87df6c40067e9df10efb70c"
+      "sha256": "93a0cb7dc5415a6da1b1d58607c3a075702f6473b87df6c40067e9df10efb70c",
+      "size_bytes": 720
     },
     {
       "path": "docs/verification/evidence/phase02-persistence-proof.txt",
-      "size_bytes": 1831,
-      "sha256": "8733a09f1041199a4f847651b14e706aec6ab56f2f9de55efd9e183be05f3948"
+      "sha256": "8733a09f1041199a4f847651b14e706aec6ab56f2f9de55efd9e183be05f3948",
+      "size_bytes": 1831
     },
     {
       "path": "docs/verification/evidence/phase02-service-logs-after-restart.txt",
-      "size_bytes": 11537,
-      "sha256": "7fcafd2da4765807821920eeafa1c7499d08a932f3d2922dd04f799fbd7d89df"
+      "sha256": "7fcafd2da4765807821920eeafa1c7499d08a932f3d2922dd04f799fbd7d89df",
+      "size_bytes": 11537
     },
     {
       "path": "docs/verification/evidence/phase02-service-logs.txt",
-      "size_bytes": 6077,
-      "sha256": "35529a71802cf68df0c753ce80c4d31b6e3e751da1a42cad7f94d7d28ff00073"
+      "sha256": "35529a71802cf68df0c753ce80c4d31b6e3e751da1a42cad7f94d7d28ff00073",
+      "size_bytes": 6077
     },
     {
       "path": "docs/verification/verify_migrations.sh",
-      "size_bytes": 1854,
-      "sha256": "5ecfc40acf5b03b8bda31974f77f6447e5964dd91a2dcffe4dcaeda2e08b1176"
+      "sha256": "5ecfc40acf5b03b8bda31974f77f6447e5964dd91a2dcffe4dcaeda2e08b1176",
+      "size_bytes": 1854
     },
     {
       "path": "docs/verification/verify_persistence.sh",
-      "size_bytes": 3923,
-      "sha256": "6fe64f0dfbf8f5bdb158ff99226f7fec33dc376009e5011a02071466fc48314b"
+      "sha256": "6fe64f0dfbf8f5bdb158ff99226f7fec33dc376009e5011a02071466fc48314b",
+      "size_bytes": 3923
     },
     {
-      "path": "frontend/.gitkeep",
-      "size_bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "path": "frontend/eslint.config.js",
+      "sha256": "b4d41c50156eb5e311bde94fd36ff7a51663a67005b02acc582430ac951f318e",
+      "size_bytes": 575
+    },
+    {
+      "path": "frontend/index.html",
+      "sha256": "c4ba3cbaaeaf76458c62d1dde690f7a1f2674fdfec51371e61021670e666e734",
+      "size_bytes": 324
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "38f4ac21591e5fddd58daeb364f2b9ad6ca6f8288a645a8e138e4559500ac3e8",
+      "size_bytes": 722
+    },
+    {
+      "path": "frontend/pnpm-lock.yaml",
+      "sha256": "1dc2990a579ee48710d00207b1a645e4044d6f9815c2248a265878bb063bf24b",
+      "size_bytes": 62884
+    },
+    {
+      "path": "frontend/src/App.test.tsx",
+      "sha256": "22ba4a8ba6688eb1c786488500a124995bf2eaba0dc4c3dee61554d5d71637ba",
+      "size_bytes": 598
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "sha256": "e2635fa454fac5e23057e4f53e1cac8a6bb030410dadcbd7940143b1e7a0dec0",
+      "size_bytes": 534
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "sha256": "b04dda76cd03adeb06601989e5a1d539e6dbb7b84d43900a1bc35a0aca777066",
+      "size_bytes": 324
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "sha256": "9d02b9e3d70814948f060a80d6026287379dfe1bd5f6872923898064b3d41f54",
+      "size_bytes": 418
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "sha256": "539ba56e87b7f743c871cdd6b3b29e7137a2fc7318b994164cf3c8b89fddd973",
+      "size_bytes": 407
     },
     {
       "path": "schemas/.gitkeep",
-      "size_bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
     },
     {
       "path": "schemas/research_identity.schema.json",
-      "size_bytes": 1554,
-      "sha256": "75b231e0b839c6fea346bead7e24531f3ecf49c1afee1a826a5eebcb551dd271"
+      "sha256": "75b231e0b839c6fea346bead7e24531f3ecf49c1afee1a826a5eebcb551dd271",
+      "size_bytes": 1554
     },
     {
       "path": "tools/.gitkeep",
-      "size_bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "tools/docs_validation.py",
+      "sha256": "391e5dac98272f057cc3f3533f927878c81ed89c5b3b670d020de7b8587d90b9",
+      "size_bytes": 10953
     },
     {
       "path": "tools/migration_check.py",
-      "size_bytes": 2110,
-      "sha256": "2b6beb53fbffedfcaf5f42a8000808df140b10bb3b007286a2aed0fc9d44c7b6"
+      "sha256": "2b6beb53fbffedfcaf5f42a8000808df140b10bb3b007286a2aed0fc9d44c7b6",
+      "size_bytes": 2110
+    },
+    {
+      "path": "tools/secret_scan.py",
+      "sha256": "1940ad52f91ce36c6b214d4d1b7177be4b3e29e80fb60ca8823eca21ddeb33eb",
+      "size_bytes": 15691
     }
   ]
 }

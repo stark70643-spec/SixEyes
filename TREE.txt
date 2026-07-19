@@ -1,4 +1,7 @@
 SixEyes/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── backend/
 │   ├── app/
 │   │   ├── api/
@@ -40,10 +43,14 @@ SixEyes/
 │   │   ├── tests/
 │   │   │   ├── architecture/
 │   │   │   │   ├── __init__.py
-│   │   │   │   └── test_research_id_guards.py
+│   │   │   │   ├── test_layer_boundaries.py
+│   │   │   │   ├── test_non_execution_boundary.py
+│   │   │   │   ├── test_research_id_guards.py
+│   │   │   │   └── test_test_taxonomy.py
 │   │   │   ├── contract/
 │   │   │   │   ├── __init__.py
-│   │   │   │   └── test_research_identity_schema_parity.py
+│   │   │   │   ├── test_research_identity_schema_parity.py
+│   │   │   │   └── test_schema_parity.py
 │   │   │   ├── integration/
 │   │   │   │   ├── __init__.py
 │   │   │   │   └── test_migrations_postgres.py
@@ -51,15 +58,20 @@ SixEyes/
 │   │   │   │   ├── __init__.py
 │   │   │   │   ├── test_clock.py
 │   │   │   │   ├── test_config.py
+│   │   │   │   ├── test_docs_validation.py
 │   │   │   │   ├── test_env_keys.py
+│   │   │   │   ├── test_errors.py
 │   │   │   │   ├── test_ids.py
 │   │   │   │   ├── test_migration_config.py
 │   │   │   │   ├── test_migration_guard.py
 │   │   │   │   ├── test_migration_policy.py
+│   │   │   │   ├── test_migration_preflight.py
 │   │   │   │   ├── test_migration_rawsql_policy.py
 │   │   │   │   ├── test_references.py
-│   │   │   │   └── test_research_identity.py
-│   │   │   └── __init__.py
+│   │   │   │   ├── test_research_identity.py
+│   │   │   │   └── test_secret_scan.py
+│   │   │   ├── __init__.py
+│   │   │   └── conftest.py
 │   │   ├── workers/
 │   │   │   └── __init__.py
 │   │   └── __init__.py
@@ -85,18 +97,31 @@ SixEyes/
 │   │   │   └── phase02-service-logs.txt
 │   │   ├── DOCKER_VERIFICATION.md
 │   │   ├── PHASE_0_3_VERIFICATION.md
+│   │   ├── PHASE_0_4_VERIFICATION.md
+│   │   ├── PHASE_0_5_VERIFICATION.md
 │   │   ├── verify_migrations.sh
 │   │   └── verify_persistence.sh
 │   ├── ARCHITECTURE_LINKS.md
 │   └── MIGRATION_POLICY.md
 ├── frontend/
-│   └── .gitkeep
+│   ├── src/
+│   │   ├── App.test.tsx
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package.json
+│   ├── pnpm-lock.yaml
+│   ├── tsconfig.json
+│   └── vite.config.ts
 ├── schemas/
 │   ├── .gitkeep
 │   └── research_identity.schema.json
 ├── tools/
 │   ├── .gitkeep
-│   └── migration_check.py
+│   ├── docs_validation.py
+│   ├── migration_check.py
+│   └── secret_scan.py
 ├── .editorconfig
 ├── .gitignore
 ├── .pre-commit-config.yaml

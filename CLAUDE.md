@@ -33,11 +33,20 @@ Architecture complete != production complete
 
 ## Current work
 
-Current baseline: Phase 0.3 Rev3.
+Accepted baseline remains Phase 0.3 Rev4 (accepted; tag phase-0.3-rev4-accepted, commit 03dfe45).
 
-Work only on the unresolved Phase 0.3 audit findings.
+Phase 0.3 files, evidence, and artifacts are accepted and must not be rewritten.
 
-Do not begin Phase 0.4.
+Phase 0.4 (test harness and architecture guards) is delivered PARTIAL/BLOCKED: 0.4.4
+(contract/JSON-Schema parity) is unresolved and remains [~]. Its typed-contract unblock
+belongs to Milestone 2 or later and is not authorized during Phase 0.5. Phase 0.4 is NOT
+accepted; no Phase 0.4 acceptance tag exists or may be created.
+
+Work only on Phase 0.5 (CI/CD pipeline and docs validation).
+
+Beginning Phase 0.5 does NOT constitute Phase 0.4 acceptance and does not close 0.4.4.
+
+Do not begin Milestone 1.
 
 ## Repository safety
 
@@ -76,4 +85,4 @@ Before completion:
 - Regenerate TREE.txt.
 - Regenerate FILE_MANIFEST.json.
 - Confirm .env, .git, .venv, caches, and secrets are excluded from artifacts.
-- Stop before Phase 0.4.
+- Stop before Milestone 1.

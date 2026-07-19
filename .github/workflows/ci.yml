@@ -1,0 +1,150 @@
+# SixEyes CI — Phase 0.5 task 0.5.1 (DECISION D-4: GitHub Actions).
+#
+# PRECISION — do not overstate what this file proves:
+# - Authoring and locally validating this workflow does NOT satisfy E-5 or 0.5.5.
+#   The full offline suite below CONTAINS the architecture + non-execution guard
+#   tests, but enforcement evidence requires a genuine PR-green run on GitHub
+#   Actions, which remains [~] blocked: network (0.5.5).
+# - Phase 0.4 remains PARTIAL/BLOCKED with 0.4.4 [~]; no Phase 0.4 acceptance
+#   tag may be created; Milestone 1 has not begun.
+#
+# SECURITY POSTURE:
+# - Top-level permissions grant contents:read only; no write scopes, no id-token,
+#   no secret access anywhere in this workflow.
+# - pull_request only — never its elevated-permissions "_target" variant — so PR
+#   code runs with a read-only token and without secret access.
+# - Only GitHub-owned actions (actions/checkout, actions/setup-python) are used,
+#   referenced by major-version tag. Major tags are MUTABLE references, not
+#   cryptographic pins — a reviewed P3 engineering choice. Immutable action-SHA
+#   verification remains unproven until genuine upstream SHAs can be obtained
+#   and reviewed in an authorized networked environment.
+# - uv is installed exact-version-pinned from PyPI through the selected Python
+#   interpreter rather than via a third-party action.
+# - No cache in v1: cross-branch cache restore is a poisoning surface; uv
+#   installs deterministically from the committed lock, verified unchanged by
+#   `uv lock --check` before every sync.
+# - The PostgreSQL credentials below are workflow-literal, DISPOSABLE and
+#   NON-SECRET by design (the service container lives only for the job) and are
+#   deliberately not stored in the repository secret store. The DSN is never
+#   echoed by any step; the integration harness masks passwords in all
+#   reprs/tracebacks.
+# - The `on` trigger key is quoted because YAML 1.1 resolvers otherwise read the
+#   bare token as boolean true.
+# - No deployment or publishing step exists; cancel-in-progress is therefore safe.
+
+name: CI
+
+'on':
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: Offline gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # No Git operation needs the token after checkout; do not leave
+          # credentials persisted in the repository configuration.
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned uv
+        run: python -m pip install --disable-pip-version-check uv==0.11.28
+      - name: Locked dependency verification and sync
+        run: |
+          cd backend
+          uv lock --check
+          uv sync --locked --all-extras --dev
+      # Frontend toolchain (Phase 0.5, DECISION D-5). GitHub-owned setup-node only;
+      # Node is exact-version-pinned (not a floating major) and no dependency cache
+      # is enabled in this revision — cross-branch cache restore is a poisoning
+      # surface, consistent with the uv "no cache in v1" posture above. pnpm is
+      # activated at its exact committed version through Corepack (bundled with
+      # Node), not a third-party action. The committed frozen pnpm-lock.yaml is the
+      # sole resolution authority; --ignore-scripts blocks lifecycle-script
+      # execution during install. The existing Make gates below remain the single
+      # CI authority for lint/type/test — no duplicate frontend commands are added.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.18.0"
+      - name: Activate pinned pnpm via Corepack
+        run: corepack enable && corepack prepare pnpm@10.12.1 --activate
+      - name: Assert pinned Node and pnpm toolchain versions
+        run: |
+          node_v="$(node --version)"
+          pnpm_v="$(pnpm --version)"
+          test "$node_v" = "v24.18.0" || { echo "Node $node_v != v24.18.0"; exit 1; }
+          test "$pnpm_v" = "10.12.1" || { echo "pnpm $pnpm_v != 10.12.1"; exit 1; }
+          echo "node=$node_v pnpm=$pnpm_v"
+      - name: Install frontend dependencies (frozen committed lockfile, no scripts)
+        run: |
+          cd frontend
+          pnpm install --frozen-lockfile --ignore-scripts
+      - name: Secret scan (fail closed on plaintext credentials in tracked files)
+        run: make secret-scan
+      - name: Lint (ruff check + format check + import-linter boundary contracts)
+        run: make lint
+      - name: Type check (mypy strict on app + migrations)
+        run: make type
+      - name: Test (complete offline suite once, with coverage floor; includes architecture + non-execution guards)
+        run: make test
+      - name: Migration policy gate (static)
+        run: make migration-check
+      - name: Docs validation (cited architecture IDs resolve against frozen authority)
+        run: make docs-validate
+
+  migration-postgres:
+    name: Migrations vs real PostgreSQL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        # Exact image authority: committed docker-compose.yml (postgres:16.4).
+        image: postgres:16.4
+        env:
+          POSTGRES_USER: sixeyes_ci
+          POSTGRES_PASSWORD: ci-disposable-not-a-secret
+          # Maintenance database, per the Makefile migration-test contract.
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sixeyes_ci -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Exact format documented in the Makefile: admin URL pointing at the
+      # *maintenance* database, deliberately NON-SIXEYES_ so it never enters the
+      # runtime profile. Disposable, non-secret, scoped to this job only, and
+      # never echoed. The integration tests create and drop throwaway
+      # migtest_* databases with fail-closed guards against system databases.
+      MIGTEST_POSTGRES_ADMIN_URL: postgresql+psycopg://sixeyes_ci:ci-disposable-not-a-secret@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned uv
+        run: python -m pip install --disable-pip-version-check uv==0.11.28
+      - name: Locked dependency verification and sync
+        run: |
+          cd backend
+          uv lock --check
+          uv sync --locked --all-extras --dev
+      - name: Migration integration tests (alembic upgrade/downgrade round-trip on throwaway databases)
+        run: make migration-test

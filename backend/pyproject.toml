@@ -111,8 +111,14 @@ omit = ["app/tests/*", "migrations/*"]
 
 [tool.coverage.report]
 show_missing = true
-# Floor ratchets upward per milestone. Foundation baseline; raised as domain lands.
-fail_under = 60
+# DECISION D-8 (BUILD_LOG.md): operator-approved engineering decision, not a
+# frozen requirement; the RC1 architecture specifies no numeric coverage floor.
+# Raised from 60 to 90 in Phase 0.4. At measured coverage of 93.33%, the old
+# floor tolerated about 33.33 percentage points of regression before failing.
+# A 90% floor leaves 3.33 percentage points of headroom while making meaningful
+# coverage regression fail the gate. Ratchet upward only through a separately
+# reviewed milestone decision.
+fail_under = 90
 
 # --------------------------------------------------------------------------- #
 # import-linter — enforce DEPENDENCY_RULES / REPOSITORY_TOPOLOGY §5 as tests
@@ -152,3 +158,52 @@ name = "Core does not depend on domain/services/api"
 type = "forbidden"
 source_modules = ["app.core"]
 forbidden_modules = ["app.domain", "app.services", "app.api", "app.infrastructure"]
+
+# --------------------------------------------------------------------------- #
+# Phase 0.4 (0.4.2) additions. Every contract below is derived from frozen text;
+# nothing here invents a layer position.
+#
+# DEFERRED (tracked): `app.models`, `app.schemas`, `app.repositories` and
+# `app.workers` are NOT placed in the layers contract. §5 DOES allow
+# "Domain Service → Repository Interface", but it does not establish whether the
+# live `app.repositories` package holds interfaces or implementations, nor where
+# `models`, `schemas`, `repositories` and `workers` belong in a total package
+# order. §4 defines package contents for core/domain/infrastructure/services
+# only. All four are empty packages today, so ordering them would invent
+# architecture (CLAUDE_DO_NOT_INVENT). They are contracted when the owning
+# milestone defines their contents. See MILESTONE_0_CHECKLIST (tracked).
+#
+# NOT CONTRACTED, deliberately: `app.domain -> app.repositories` is ALLOWED by
+# SIXEYES-ARCH-REPO-001 §5 ("Domain Service → Repository Interface"). It must not
+# be forbidden.
+#
+# DEFERRED (tracked): an `independence` contract for §2 ("No circular domain
+# dependencies") is NOT added yet. `app.domain.research` is the only domain
+# subpackage, and a one-module independence contract proves nothing. Add it once
+# at least two domain subpackages exist.
+# --------------------------------------------------------------------------- #
+
+# SIXEYES-ARCH-REPO-001 §5 Allowed: "API → Application Service",
+# "Application Service → Domain Interface"; §3: the presentation layer cannot
+# bypass application services. Higher layers may import lower ones, never the
+# reverse. This is the only contract type that detects a cycle or an inverted
+# `services -> api` import; the `forbidden` contracts above cannot.
+[[tool.importlinter.contracts]]
+name = "Canonical layer order (api > services > domain > core)"
+type = "layers"
+layers = [
+    "app.api",
+    "app.services",
+    "app.domain",
+    "app.core",
+]
+
+# SIXEYES-ARCH-REPO-001 §3 ("presentation layer cannot bypass application
+# services") + DEPENDENCY_RULES ("API routers remain thin"). Contract 4 forbids
+# only sqlalchemy/app.models, so a router importing app.infrastructure directly
+# (e.g. a secrets resolver or a database module) currently passes.
+[[tool.importlinter.contracts]]
+name = "API does not reach infrastructure directly (must go through services)"
+type = "forbidden"
+source_modules = ["app.api"]
+forbidden_modules = ["app.infrastructure"]

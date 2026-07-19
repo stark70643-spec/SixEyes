@@ -252,24 +252,208 @@ and its guardrails.
       `secrets/` gitignore rule had left untracked — is now tracked and packaged. Cumulative Phase 0.3
       Rev4 COMPLETED ZIP produced. **Phase 0.4 NOT started.**
 
-## Phase 0.4 — Test harness and architecture guards  *(not started)*
+## Phase 0.4 — Test harness and architecture guards  *(PARTIAL / BLOCKED — 0.4.4 unresolved)*
 
-- [ ] 0.4.1 Wire `pytest` layout, fixtures, coverage floor.
-- [ ] 0.4.2 Author `import-linter` contracts enforcing dependency direction.
-- [ ] 0.4.3 Author non-execution guard test per `PROJECT_CONSTITUTION §2`.
-- [ ] 0.4.4 Author contract/JSON-Schema parity test.
-- [ ] 0.4.5 Author unit tests for adopted deterministic scaffold helpers.
-- [ ] 0.4.6 In-session verification: full `pytest` suite green offline.
+**Phase 0.4 is NOT complete and NOT accepted.** Five of six tasks are done and verified; **0.4.4
+remains `[~]` PARTIAL/BLOCKED** because four parity properties cannot be proven without a typed
+Python contract that does not exist, and were deliberately not faked. Artifact:
+`SixEyes_Phase_0_4_PARTIAL.zip` — **no acceptance tag; Phase 0.5 not started.**
+Evidence: `docs/verification/PHASE_0_4_VERIFICATION.md`.
 
-## Phase 0.5 — CI/CD pipeline and docs validation  *(not started)*
+- [x] 0.4.1 Wire `pytest` layout, fixtures, coverage floor.
+      **Layout + markers** shipped in Phase 0.1 and are now *enforced* rather than merely
+      conventional: `app/tests/architecture/test_test_taxonomy.py` fails if a module in a
+      category directory carries no matching marker — such a module is selected by NO gate and
+      silently never runs.
+      **Fixtures:** `app/tests/conftest.py`, the repository's first conftest. Exactly one
+      fixture, `backend_root`, with two real consumers. No autouse fixtures and none that
+      mutate the environment: `test_migrations_postgres.py` owns its own autouse `SIXEYES_*`
+      scrub and is live-verified (Phase 0.3 F7); a root autouse fixture would silently apply to
+      it. `repo_root` was deliberately **not** added — it would have had a single consumer, and
+      an unused fixture is dead code that looks load-bearing.
+      **Coverage floor:** `fail_under` **60 → 90** (`backend/pyproject.toml`
+      `[tool.coverage.report]`, the only place it is defined), recorded as **DECISION D-8** in
+      `BUILD_LOG.md`. The frozen architecture specifies **no numeric coverage floor** (searched
+      across the authority trees; no matches), so 90 is an **operator-approved engineering
+      decision, not frozen authority**, and is not claimed to be mathematically optimal. At the
+      measured **93.33%**, the old floor of 60 tolerated roughly **33.33 percentage points** of
+      regression before failing; 90 leaves **3.33 points** of headroom while making a
+      meaningful regression fail the gate.
+      **Enforcement proven, without touching a single test** (no test deleted, renamed,
+      skipped, deselected, or edited): committed floor 90 → **exit 0**
+      ("Required test coverage of 90.0% reached. Total coverage: 93.33%"); temporary CLI
+      `--cov-fail-under=94`, strictly above the measured coverage → **exit 1**
+      ("Coverage failure: total of 93 is less than fail-under=94") with **899 passed, 0
+      failed**, so the failure is attributable solely to coverage; committed configuration
+      rerun → **exit 0**.
+- [x] 0.4.2 Author `import-linter` contracts enforcing dependency direction.
+      5 → **7 contracts kept, 0 broken**. Both additions are authority-backed
+      (`SIXEYES-ARCH-REPO-001 §5`, `§3`): a **`layers`** contract
+      (`api > services > domain > core`) and a **`forbidden`** contract
+      (`app.api ↛ app.infrastructure` — routers must go through services). The five
+      pre-existing contracts are all pairwise `forbidden` and structurally **cannot** detect a
+      cycle or an inverted `services → api` import; a planted probe proved that edge breaks
+      **only** the new layers contract (6 kept, 1 broken) and is invisible to every
+      pre-Phase-0.4 contract.
+      **Deliberately not contracted:** `app.domain → app.repositories` is **allowed** by §5
+      ("Domain Service → Repository Interface") and must not be forbidden. `app.models`,
+      `app.schemas`, `app.repositories`, `app.workers` are **not** placed in the layer order —
+      §4 defines package contents for core/domain/infrastructure/services only, and §5 never
+      says whether `app.repositories` holds interfaces or implementations. All four are empty
+      today, so ordering them would invent architecture (`CLAUDE_DO_NOT_INVENT`). Tracked as a
+      deferral, and `test_layer_boundaries.py` fails if a deferred package **gains production
+      content** — the exemption cannot outlive its justification.
+- [x] 0.4.3 Author non-execution guard test per `PROJECT_CONSTITUTION §2`.
+      **[~] MILESTONE-0 SCOPE ONLY — see caveat.** `test_non_execution_boundary.py`, 82 tests,
+      six fail-closed controls (**DECISION D-9**): direct capability scan; reflective-lookup
+      scan with alias tracking; dynamic import / `eval` / `exec` / `compile` rejection;
+      declared-distribution allowlist; production import-root mapping; execution ID-prefix
+      guard. Anchored verbatim to §2 *and* §12, so guard and constitution cannot drift apart.
+      Two rulings the frozen text forced: **§2 forbids these actions AUTOMATICALLY, not at
+      all** — Milestone 9 exists to close trades and move stops under human authorization (§7),
+      so the guard bans `auto_close_trade`, not `close_trade`, and a regression test asserts the
+      manual names stay permitted. And **a broker-SDK denylist is unsound** — no broker SDK is
+      execution-only (`ib_insync`, `ccxt`, `alpaca-py` all ship market data *and* order entry),
+      so banning them by name would prohibit read-only integrations the frozen tree permits
+      (Rithmic/dxFeed are approved data providers, GAP-004/005) while missing any SDK not
+      listed; under the capability rule that denylist is provably empty. Inverted to an
+      allowlist. Proven by **33 probes** (23 malicious blocked, 9 benign allowed, 1 unreviewed
+      dependency blocked) plus a probe-free state check: 34 assertions, 0 failures.
+      **CAVEAT:** Milestone 0 has no Signal type, no Trade type, no broker adapter. The guard
+      proves **absence of capability** and **prevents introduction**; it cannot prove
+      behavioural compliance. The behavioural guards ("Non-ACTIVE Signals never show TAKE
+      TRADE", "Runtime states cannot auto-close Trades" — `MASTER_ACCEPTANCE_MATRIX`) belong to
+      Milestones 7/9. Per `CLAUDE_DEFINITION_OF_DONE`, a passing unit test alone is not
+      completion.
+- [~] 0.4.4 Author contract/JSON-Schema parity test. **PARTIAL / BLOCKED — not complete.**
+      Harness delivered: `app/tests/contract/test_schema_parity.py`. **Provable now, and
+      proven:** canonical-schema discovery with a fail-closed registry (an unregistered
+      schema breaks the build); Draft 2020-12 / `$id` / `additionalProperties: false`; `$id`
+      uniqueness; the six declared fields pinned; the three Python patterns identical to the
+      schema; **the schema patterns identical to their FROZEN upstream**
+      (`10_STRATEGY_GENOME_RESEARCH/**`) — closing the loop the existing literal-pinning test
+      cannot; the ACR-0001 C-4 genome conflict resolution pinned (`vault_entry.schema.json`
+      carries the superseded uppercase-only grammar); the `*_record_id` fields still opaque;
+      formatter/validator round-trip against the schema.
+      **BLOCKED — cannot be proven, and is NOT faked:** (1) property-name parity,
+      (2) required-field parity, (3) unknown-field rejection parity, and (4) type/constraint
+      parity for all six fields. All four need a typed Python structure enumerating the six
+      `research_identity` fields. None exists: `app.domain.research.identity` has patterns,
+      validators, a `SequenceRegistry` Protocol and `ResearchCodeAllocator`, but no dataclass,
+      Pydantic model, or TypedDict listing the fields; `app/schemas/` is empty; and the schema
+      declares no `required` array, so for required-field parity *both* sides are absent.
+      Inventing a test-only binding would assert parity with itself and manufacture false
+      confidence. The four are registered as **fail-closed forward guards**: they do not fail
+      today merely because no binding exists, and they fail the moment a candidate typed
+      binding appears unregistered.
+      **UNBLOCK CONDITION:** a genuine canonical typed Python contract representing all six
+      `research_identity` fields (`genome_id`, `campaign_id`, `generation_id`,
+      `genome_record_id`, `campaign_record_id`, `generation_record_id`) supporting **all four**
+      recorded blockers — property-name parity, required-field parity, unknown-field rejection
+      parity, **and type/constraint parity for all six fields**. Adopted in its authorized
+      phase (contract adoption, Milestone 2+ — **not** Phase 0.4). Only when every one of the
+      four is implemented and covered may 0.4.4 become `[x]`.
+- [x] 0.4.5 Author unit tests for adopted deterministic scaffold helpers.
+      Scope: **only** helpers already adopted into `backend/app`. **No frozen scaffold helper was
+      adopted** — `black76`, `trade_math`, `instrument_math`, `core_formulas` all remain
+      unadopted (adopting them would front-run the frozen build order,
+      `SIXEYES-ARCH-REPO-001 §11`).
+      `migration_preflight.py` sat at **0% coverage — and it is a GATE**: it is what
+      `migrations/env.py` calls before *both* the online and offline (`--sql`) run. Nothing
+      proved it worked unless a database happened to be available, because the only tests
+      touching it were integration tests that skip without PostgreSQL. Now **100%**, offline.
+      `errors.py` had no test file; coverage was already 100% (classes execute on import), so
+      the untested thing was the **contract** — `SIXEYES-CONFIG-DI-001` requires startup to fail
+      closed, which is only keepable if a caller can catch every SixEyes failure in one place.
+      `versioned_config_file()` was named in `PRECEDENCE` but had never been exercised directly
+      by unit tests (90% → **100%**). `ids.py` negative-epoch branch covered (91% → **95%**).
+      **10 Hypothesis properties**, 100 examples each, **0 invalid**, no `assume()` filtering:
+      `Clock` normalises **any IANA timezone** to UTC at zero offset; `PrefixedIdGenerator`
+      **time-sortability** — chronological order implies *lexicographic* order of the timestamp
+      prefix, the invariant zero-padding exists to guarantee and one a single hardcoded 5 ms
+      example cannot establish. Coverage **91.87% → 93.33%**.
+      `ids.py:102` remains uncovered **by design**: `len(ts_hex) > 12` is unreachable through
+      the public contract (`datetime.max` → 12 hex digits; tripping it needs year 10889). Not
+      covered with a non-conforming duck-type, and no `# pragma: no cover` added — both would
+      bend code or contract to serve a number.
+- [x] 0.4.6 In-session verification: full `pytest` suite green offline.
+      **`make test` → 899 passed, 12 skipped, coverage 93.33%, committed `fail_under = 90`
+      reached, nothing deselected, exit 0.** All gates exit 0: `uv lock --check`,
+      `uv sync --locked --all-extras --dev`, `ruff check`, `ruff format --check`,
+      `mypy app migrations`, `lint-imports` (**7 kept, 0 broken**), `make test-unit` (724),
+      `make test-arch` (103+1 skipped), `make test-architecture`, `make test-contract` (70),
+      `make migration-check`. The one architecture skip is the domain-independence **forward
+      guard**, correctly dormant while `app.domain.research` is the only domain; the eleven
+      others are the live-PostgreSQL tests skipping for the correct reason
+      (`MIGTEST_POSTGRES_ADMIN_URL is not set`). Evidence:
+      `docs/verification/PHASE_0_4_VERIFICATION.md`.
+      **Phase 0.4 remains PARTIAL/BLOCKED: 0.4.6 green does not make the phase complete while
+      0.4.4 is unresolved.**
 
-- [ ] 0.5.1 Author `.github/workflows/ci.yml` (full gate + service containers).
-- [ ] 0.5.2 Implement `tools/docs_validation`.
-- [ ] 0.5.3 Author frontend skeleton (`package.json`, `tsconfig.json`,
+## Phase 0.5 — CI/CD pipeline and docs validation  *(PARTIAL/BLOCKED — close-out recorded; see `docs/verification/PHASE_0_5_VERIFICATION.md`)*
+
+- [x] 0.5.1 Author `.github/workflows/ci.yml` (full gate + service containers).
+      Delivered (`8a14277`, hardened `95f124d`): parallel jobs `gates` (locked uv install
+      verified by `uv lock --check`; secret-scan, lint, type, full test with coverage
+      floor, migration-check, docs-validate) and `migration-postgres` (`postgres:16.4`,
+      the exact committed compose image and the ONLY service any gate exercises;
+      `pg_isready` health gate; disposable non-secret job-scoped credentials;
+      `make migration-test` as the sole live-database route). Minimum permissions
+      (`contents: read`), no `pull_request_target`, checkout credentials disabled,
+      GitHub-owned actions only (reviewed mutable major tags, not SHA pins).
+      **Evidence boundary: authored + structurally and locally validated only; a live
+      green run belongs to 0.5.5 and does not exist.**
+- [x] 0.5.2 Implement `tools/docs_validation`.
+      Delivered (`d5d7712`): stdlib-only, CWD-independent, fail-closed validator
+      (unresolved ID / malformed or conflicting declarations / unreadable inputs /
+      vacuous discovery); Makefile `docs-validate` repaired; 14 dedicated unit tests;
+      gate PASS (14 referenced IDs / 211 authority declarations at close-out).
+- [x] 0.5.3 Author frontend skeleton (`package.json`, `tsconfig.json`,
       `vite.config.ts`, `eslint.config.js`, minimal `src/`; no WebGL libs).
-- [ ] 0.5.4 CI fails closed on boundary violation, secret, or type error.
-- [ ] 0.5.5 Live verification: CI green on a PR (blocked: network).
-- [ ] 0.5.6 Update gap register: GAP-001 evidence-backed; Stage-1 items proven.
+      **Done (LOCAL, `ceed9b17`).** Ten paths added (superseding `frontend/.gitkeep`):
+      `package.json`, `tsconfig.json`, `vite.config.ts`, `eslint.config.js`,
+      `index.html`, `src/main.tsx`, `src/App.tsx`, `src/App.test.tsx`, and a genuine
+      pnpm-generated `pnpm-lock.yaml` (62,884 B; 204 registry-only integrity
+      resolutions; no git/file/link/workspace/local/credential/floating source). All
+      four unblock conditions satisfied: approved versions pinned (Node
+      `>=24.18.0 <25.0.0`, `packageManager pnpm@10.12.1`); genuine reviewed lockfile;
+      frozen-lockfile install recorded at delivery; frontend gates lint / typecheck /
+      test / build all PASS (freshly re-measured 2026-07-19). No
+      WebGL/charting/canvas/router/state/API-client/CSS-framework/auth/telemetry/
+      browser-DOM dependency. This is the LOCAL authoring task; hosted frozen-install
+      execution belongs to 0.5.4/0.5.5. Nothing was faked.
+- [~] 0.5.4 CI fails closed on boundary violation, secret, or type error.
+      **Evidence boundary: command-level + workflow-structural proof only; the live
+      negative CI run is absent.** Proven locally with trap-cleaned, byte-restored
+      probes (`95f124d` evidence): `make lint` exit 2 naming the import-linter contract
+      "Core does not depend on domain/services/api" BROKEN; `make type` exit 2 on a
+      genuine incompatible-return type; `make secret-scan` exit 2 on a planted token via
+      a temporary ALTERNATE git index, diagnostics redacted, real index byte-identical.
+      The scanner now also classifies frontend `.ts/.tsx/.js/.jsx/.mjs/.cjs/.html`
+      suffixes as scanned text (`57bc29d`), and the committed workflow installs frontend
+      deps from the frozen lockfile before those gates (`2505a91`; structural validation
+      40/40, freshly re-measured 2026-07-19). The committed workflow structurally invokes
+      exactly those commands. A genuine GitHub Actions negative run has still never been
+      observed (blocked: network) — same unblock event as 0.5.5.
+- [~] 0.5.5 Live verification: CI green on a PR (blocked: network). The workflow is now
+      fully authored and locally/structurally validated (including the frontend
+      frozen-install step, `2505a91`), but **no GitHub Actions run of any kind exists**;
+      nothing is claimed.
+- [~] 0.5.6 Update gap register: GAP-001 evidence-backed; Stage-1 items proven.
+      **The frozen GAP-001 record remains unchanged. Phase 0.5 records implementation
+      evidence and current disposition in the live verification layer.** Evidence-backed
+      against the frozen resolution text: executable backend monorepo (gates green),
+      committed dependency lock (`backend/uv.lock`), local dev environment, authored and
+      locally validated CI, and the frontend skeleton with its genuine committed
+      `pnpm-lock.yaml` (0.5.3 `[x]`, LOCAL). NOT proven: live CI execution (0.5.5 `[~]`)
+      — no hosted GitHub Actions run of any kind exists. **GAP-001 is NOT closed; E-6
+      unchanged. 0.5.6 remains `[~]`; Stage-1 proof incomplete.**
+
+**Phase 0.5 close-out: PARTIAL/BLOCKED — not accepted; no acceptance tag. Milestone 0 is
+not exited (E-1 unmet at minimum while 0.4.4 and the 0.5.4/0.5.5 blockers remain `[~]`;
+0.5.3 upgraded to `[x]` on 2026-07-19 — see BUILD_LOG). Milestone 1 has not begun.**
+Artifact: `SixEyes_Phase_0_5_PARTIAL.zip` — produced outside the repository, untracked,
+PARTIAL, never COMPLETED.
 
 ---
 
